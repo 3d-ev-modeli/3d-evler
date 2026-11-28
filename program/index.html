@@ -361,8 +361,8 @@ button, .open {
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    "three": "https://cdn.jsdelivr.net/npm/three@0.176.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.176.0/examples/jsm/"
   }
 }
 </script>
@@ -1429,11 +1429,9 @@ function initViewer() {
     antialias: true
   });
 
-  renderer.setPixelRatio(
-    Math.min(devicePixelRatio, 2)
-  );
+  renderer.setPixelRatio(window.devicePixelRatio || 1);
 
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = false;
 
   renderer.shadowMap.type =
     THREE.PCFSoftShadowMap;
@@ -1956,13 +1954,8 @@ obj.renderOrder = 10;
         h
       );
 
-      camera.near = Math.max(
-        d / 1000, 0.001
-      );
-
-      camera.far = Math.max(
-        200, baseDistance * 10
-      );
+      camera.near = size.length() / 100;
+      camera.far = size.length() * 100;
 
       camera.updateProjectionMatrix();
 
