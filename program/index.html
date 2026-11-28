@@ -1813,8 +1813,32 @@ model.traverse(obj => {
     );
 
     const data = pixels.data;
+    // GLTFLoader sanitizes node names, removing dots.
+    const lawnDimensions = floorRank(name) === 1 &&
+      /^(styledPlanOverlay[._]?008)$/.test(obj.name) &&
+      img.width === 979 && img.height === 1983;
+    const original = lawnDimensions ? new Uint8ClampedArray(data) : null;
 
     for (let i = 0; i < data.length; i += 4) {
+      if (lawnDimensions) {
+        if (data[i+3] && data[i] < 220 &&
+            Math.abs(data[i]-data[i+1]) <= 8 && Math.abs(data[i]-data[i+2]) <= 8) {
+          const p = i/4, x = p % canvas.width, y = Math.floor(p/canvas.width);
+          let nearWhite = false;
+          for (let dy=-4; dy<=4 && !nearWhite; dy++) {
+            for (let dx=-4; dx<=4; dx++) {
+              const nx=x+dx, ny=y+dy;
+              if(nx<0 || ny<0 || nx>=canvas.width || ny>=canvas.height) continue;
+              const q=4*(ny*canvas.width+nx);
+              if(original[q+3]>100 && original[q]>220 && original[q+1]>220 && original[q+2]>220) {
+                nearWhite=true; break;
+              }
+            }
+          }
+          if (!nearWhite) data[i]=data[i+1]=data[i+2]=225;
+        }
+        continue;
+      }
 
       if (
         data[i] > 220 &&
