@@ -258,8 +258,8 @@
     },
     "ref-0998d": {
       "ref": "0998d",
-      "location": "deneme",
-      "details": "6+1",
+      "location": "Beylikdüzü Adnan Kahveci",
+      "details": "Umut Sitesi 3+1",
       "driveFolderId": "1NlfhCcSYZ0n24RdSdZEMM6EKvxZfxy2I",
       "floors": {
         "zemin-iyilestirilmis.glb": {
@@ -315,8 +315,8 @@
           "stairArrows": []
         }
       },
-      "coverImage": "./covers/0998d-44bd147ff2fb.jpg",
-      "sharePath": "./share/ref-0998d-44bd147ff2fb.html",
+      "coverImage": "./covers/0998d-ff262c943b82.jpg",
+      "sharePath": "./share/ref-0998d-ff262c943b82.html",
       "activeFloors": [
         "zemin-iyilestirilmis.glb"
       ]
