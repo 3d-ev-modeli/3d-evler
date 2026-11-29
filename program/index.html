@@ -374,6 +374,57 @@ button, .open {
 </script>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&amp;display=swap">
+<style>
+#portfolioActions {
+    display: flex;
+    gap: 6px;
+}
+#portfolioActions > [hidden] {
+    display: none !important;
+}
+#portfolioActions > button {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 12px;
+}
+#photosOpenButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: #f28c28;
+    color: white;
+}
+#photosOpenButton svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+#photosDialog {
+    border: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    background: white;
+}
+#photosHeader {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+}
+#photosClose { margin: 0; }
+#photosFrame {
+    width: 100%;
+    height: calc(100% - 50px);
+    border: 0;
+}
+</style>
 </head>
 
 <body>
@@ -409,6 +460,7 @@ button, .open {
   <div id="portfolioActions">
     <button id="detailOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zm0 6h18v3H3zm0 6h14v3H3z"/></svg>Bilgiler</button>
     <button id="locationOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>Konum</button>
+<button id="photosOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm2 14h14l-5-6-4 4-2-2z"/></svg>Foto&#287;raflar</button>
     <button id="videoOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Video</button>
   </div>
   <div id="footer">
@@ -440,6 +492,13 @@ button, .open {
 
 <dialog id="locationDialog" aria-label="Portföy konumu"><button id="locationClose" type="button">× Kapat</button><iframe id="locationFrame" title="Portföy konum fotoğrafı" referrerpolicy="no-referrer"></iframe></dialog>
 
+<dialog id="photosDialog">
+<div id="photosHeader">
+<span>Portf&#246;y foto&#287;raflar&#305;</span>
+<button id="photosClose">Kapat &times;</button>
+</div>
+<iframe id="photosFrame" title="Fotograflar"></iframe>
+</dialog>
 <audio id="backgroundMusic" loop playsinline preload="auto"></audio>
 
 <div id="panel" hidden>
@@ -475,7 +534,7 @@ async function loadAppConfig() {
     const videoResponse = await fetch("./config/video-links.json?rev=" + Date.now());
     if (videoResponse.ok) {
       const links = await videoResponse.json();
-      videoLinks = links.videos || {};
+      photoLinks = links.photos || {}; videoLinks = links.videos || {};
       webVideos = links.webVideos || {};
       detailLinks = links.details || {};
       locationLinks = links.locations || {};
@@ -575,7 +634,7 @@ let transitionTime = 0;
 
 const clock = new THREE.Clock();
 
-let videoLinks = {};
+let photoLinks = {}; let videoLinks = {};
 let webVideos = {};
 let detailLinks = {};
 let locationLinks = {}, prices = {};
@@ -659,10 +718,32 @@ function videoTarget(value) {
   return {kind: "link", url: url.href, source: url.href};
 }
 
+const photosButton = document.getElementById("photosOpenButton");
+const photosDialog = document.getElementById("photosDialog");
+const photosFrame = document.getElementById("photosFrame");
+let activePhotos = null;
+
+photosButton.addEventListener("click", () => {
+    if (!activePhotos || tourClosed) return;
+    closePanorama();
+    ++musicRequest;
+    backgroundMusic.pause();
+    musicNeedsGesture = false;
+    photosFrame.src = activePhotos;
+    photosDialog.showModal();
+});
+
+document.getElementById("photosClose").addEventListener("click", () => photosDialog.close());
+
+photosDialog.addEventListener("close", () => {
+    photosFrame.removeAttribute("src");
+    musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url;
+});
+
 function applyVideo(folder, name) {
   closeVideo(false);
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
-  const cached = webVideos[ref];
+  activePhotos = detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
   activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
   activeLocation = locationTarget(locationLinks[ref]);
   locationButton.hidden = !activeLocation;
