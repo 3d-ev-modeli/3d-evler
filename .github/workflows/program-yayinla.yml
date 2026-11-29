@@ -1,4 +1,4 @@
-name: Programı kontrol et ve yayınla
+name: ProgramÄ± kontrol et ve yayÄ±nla
 
 on:
   push:
@@ -31,14 +31,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r program/tools/requirements.txt
-      - name: Aktarım kodunu kontrol et
+      - name: AktarÄ±m kodunu kontrol et
         run: python -m unittest discover -s program/tests -v
-      - name: Siteyi hazırla
+      - name: Siteyi hazÄ±rla
         run: python program/tools/prepare_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
-      - name: Siteyi yayınla
+      - name: Siteyi yayÄ±nla
         id: deployment
         uses: actions/deploy-pages@v4
+

@@ -388,6 +388,13 @@ button, .open {
     white-space: nowrap;
     font-size: 12px;
 }
+#droneOpenButton { background: #7c3aed; color: #fff; }
+#portfolioActions > button { flex: 1 1 0; justify-content: center; padding-left: 4px; padding-right: 4px; }
+@media (max-width: 420px) {
+  #portfolioActions { gap: 4px; }
+  #portfolioActions > button { font-size: 11px; padding-left: 2px; padding-right: 2px; }
+  #portfolioActions > button svg { display: none; }
+}
 #photosOpenButton {
     display: inline-flex;
     align-items: center;
@@ -461,6 +468,7 @@ button, .open {
     <button id="detailOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zm0 6h18v3H3zm0 6h14v3H3z"/></svg>Bilgiler</button>
     <button id="locationOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>Konum</button>
 <button id="photosOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm2 14h14l-5-6-4 4-2-2z"/></svg>Foto&#287;raflar</button>
+    <button id="droneOpenButton" type="button" hidden>Drone</button>
     <button id="videoOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Video</button>
   </div>
   <div id="footer">
@@ -538,6 +546,7 @@ async function loadAppConfig() {
       webVideos = links.webVideos || {};
       detailLinks = links.details || {};
       locationLinks = links.locations || {};
+      droneLinks = links.drones || {};
       prices = links.prices || {};
     }
   } catch (error) {
@@ -637,12 +646,12 @@ const clock = new THREE.Clock();
 let photoLinks = {}; let videoLinks = {};
 let webVideos = {};
 let detailLinks = {};
-let locationLinks = {}, prices = {};
+let locationLinks = {}, prices = {}, droneLinks = {};
 const locationButton = document.getElementById("locationOpenButton");
 const locationDialog = document.getElementById("locationDialog");
 const locationFrame = document.getElementById("locationFrame");
 let activeLocation = null;
-function locationTarget(value) {
+function drivePreviewTarget(value) {
   try { const url = new URL(value); if (url.protocol !== "https:" || url.hostname !== "drive.google.com" || url.username || url.password) return null;
     const id = url.pathname.match(/^\/file\/d\/([\w-]+)(?:\/|$)/)?.[1] || url.searchParams.get("id");
     if (!id || !/^[\w-]+$/.test(id)) return null;
@@ -659,9 +668,34 @@ function displayPrice(value) {
   if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(raw)) n = Number(raw.replace(/\./g,"").replace(",","."));
   return Number.isFinite(n) && n > 0 ? n.toLocaleString("tr-TR",{maximumFractionDigits:2}) + " TL" : "";
 }
-locationButton.addEventListener("click",()=>{ if (!activeLocation || tourClosed) return; closePanorama(); ++musicRequest; backgroundMusic.pause(); musicNeedsGesture=!!backgroundMusic.dataset.url; locationFrame.src=activeLocation; locationDialog.showModal(); });
+function locationTarget(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.hostname !== "www.google.com" || url.pathname !== "/maps/search/" || url.username || url.password || url.searchParams.get("api") !== "1") return null;
+    const pair = url.searchParams.get("query")?.split(",");
+    if (!pair || pair.length !== 2 || pair.some(v => !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v.trim()))) return null;
+    const [lat, lon] = pair.map(Number);
+    return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? url.href : null;
+  } catch { return null; }
+}
+locationButton.addEventListener("click", () => {
+  if (!activeLocation || tourClosed) return;
+  window.open(activeLocation, "_blank", "noopener,noreferrer");
+});
 document.getElementById("locationClose").addEventListener("click",()=>locationDialog.close());
 locationDialog.addEventListener("close",()=>locationFrame.removeAttribute("src"));
+const droneButton = document.getElementById("droneOpenButton");
+let activeDrone = null;
+droneButton.addEventListener("click", () => {
+  if (!activeDrone || tourClosed) return;
+  closePanorama();
+  ++musicRequest;
+  backgroundMusic.pause();
+  musicNeedsGesture = !!backgroundMusic.dataset.url;
+  document.getElementById("detailHeading").textContent = "Drone";
+  detailFrame.src = activeDrone;
+  detailDialog.showModal();
+});
 const detailButton = document.getElementById("detailOpenButton");
 const detailDialog = document.getElementById("detailDialog");
 const detailFrame = document.getElementById("detailFrame");
@@ -672,7 +706,7 @@ function detailTarget(value) {
     if (url.protocol !== "https:" || url.username || url.password) return null;
     const match = url.hostname === "docs.google.com" && url.pathname.match(/^\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
     if (match) return "https://docs.google.com/" + match[1] + "/d/" + match[2] + "/preview";
-    return locationTarget(value) || url.href;
+    return drivePreviewTarget(value) || url.href;
   } catch { return null; }
 }
 function closeDetail() { if (detailDialog.open) detailDialog.close(); detailFrame.removeAttribute("src"); }
@@ -745,6 +779,8 @@ function applyVideo(folder, name) {
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
   activePhotos = detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
   activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
+  activeDrone = detailTarget(droneLinks[ref]);
+  droneButton.hidden = !activeDrone;
   activeLocation = locationTarget(locationLinks[ref]);
   locationButton.hidden = !activeLocation;
   const price = document.getElementById("portfolioPrice");
@@ -762,6 +798,7 @@ detailButton.addEventListener("click", () => {
   ++musicRequest;
   backgroundMusic.pause();
   musicNeedsGesture = false;
+  document.getElementById("detailHeading").textContent = "Portföy bilgileri";
   detailFrame.src = activeDetail;
   detailDialog.showModal();
 });

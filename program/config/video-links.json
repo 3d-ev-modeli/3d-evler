@@ -13,8 +13,8 @@
     "999v": ""
   },
   "locations": {
-    "64v": "https://drive.google.com/file/d/1DOl0-69EpRGbz3fef_YT-igew7rTsRKX/view?usp=sharing",
-    "998d": "https://drive.google.com/file/d/1R6wNK92fQAlDPwhh3wGGwJ868kRavcPL/view?usp=sharing",
+    "64v": "",
+    "998d": "",
     "999d": "",
     "999v": ""
   },
@@ -30,5 +30,11 @@
   },
   "photos": {
     "64v": "https://drive.google.com/file/d/1ykyqtvY88-Lx0HP7yyW97Q_-Mq0Y7QDJ/view?usp=sharing"
+  },
+  "drones": {
+    "64v": "",
+    "998d": "",
+    "999d": "",
+    "999v": ""
   }
 }
