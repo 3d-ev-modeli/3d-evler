@@ -157,22 +157,11 @@ def cover(image, ref, title, font_path, price=""):
     width, height = image.size
     scale = width / 1200
     band = max(72, round(104 * scale))
-    result = Image.new("RGB", (width, height + 2 * band), "#ffffff")
+    result = Image.new("RGB", (width, height + band), "#ffe800")
     result.paste(image, (0, 0))
     draw = ImageDraw.Draw(result)
     caption_font_path = font_path.replace("-Bold.ttf", ".ttf")
     badge_font = ImageFont.truetype(caption_font_path, max(24, round(44 * scale)))
-    title_size = max(24, round(34 * scale))
-    title_font = ImageFont.truetype(caption_font_path, title_size)
-    while draw.textlength(title, font=title_font) > width - 48 and title_size > 16:
-        title_size -= 1
-        title_font = ImageFont.truetype(caption_font_path, title_size)
-    title = re.sub(r"\s*(?:·|•|\s-\s)\s*", " • ", title).upper().replace("SITESI", "SİTESİ").replace("BEYLIK DÜZÜ", "BEYLİKDÜZÜ").replace("BEYLIKDÜZÜ", "BEYLİKDÜZÜ").replace("KAHVECI", "KAHVECİ")
-    title_size = max(24, round(34 * scale))
-    title_font = ImageFont.truetype(font_path, title_size)
-    while draw.textlength(title, font=title_font) > width - 48 and title_size > 12:
-        title_size -= 1
-        title_font = ImageFont.truetype(font_path, title_size)
     badge = f"Ref: {ref}"
     badge_width = draw.textlength(badge, font=badge_font) + 42 * scale
     x, y = max(14, round(28 * scale)), max(14, round(28 * scale))
@@ -203,7 +192,6 @@ def cover(image, ref, title, font_path, price=""):
         headline_size -= 1
         headline_font = ImageFont.truetype(font_path, headline_size)
     draw.text((width / 2, height + band / 2), headline, font=headline_font, anchor="mm", fill="#292929")
-    draw.text((width / 2, height + band * 1.5), title, font=title_font, anchor="mm", fill="#292929")
     output = io.BytesIO()
     for quality in (82, 74, 65, 55):
         output.seek(0)
@@ -217,19 +205,22 @@ def cover(image, ref, title, font_path, price=""):
 def share_page(base_url, ref, title, image_url, dimensions, revision):
     esc = lambda value: html.escape(str(value), quote=True)
     share_url = f"{base_url}/program/share/ref-{ref}-{revision}.html"
+    title = re.sub(r"\s*(?:·|•|\s-\s)\s*", " • ", title).strip()
+    title = re.sub(r"(?i)\bBeylikdüzü\s+Adnan Kahveci\b", "Beylikdüzü • Adnan Kahveci", title)
+    title = re.sub(r"\s+(?=\d+\s*\+\s*\d+\b)", " • ", title)
     description = "3D ve 360° interaktif gayrimenkul sunumu"
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ref: {esc(ref)} | {esc(title)}</title>
+<title>{esc(title)}</title>
 <link rel="canonical" href="{esc(share_url)}">
 <meta name="description" content="{esc(description)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{esc(share_url)}">
-<meta property="og:title" content="Ref: {esc(ref)} | {esc(title)}">
+<meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{esc(image_url)}"><meta property="og:image:secure_url" content="{esc(image_url)}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">
 <meta property="og:image:alt" content="{esc(title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: {esc(ref)} | {esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
 </head><body style="margin:0;overflow:hidden"><iframe title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;height:100vh;height:100dvh;border:0"></iframe></body></html>
 '''
 
