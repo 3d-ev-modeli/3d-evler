@@ -187,11 +187,18 @@ def cover(image, ref, title, font_path, price=""):
     draw.rectangle((0, height, width, height + band), fill="#ffe800")
     headline = "İNTERAKTİF PORTFÖY SUNUMU"
     headline_size = max(24, round(64 * scale))
-    headline_font = ImageFont.truetype(font_path, headline_size)
+    headline_font_path = os.environ.get("PORTFOLIO_HEADLINE_FONT")
+    if not headline_font_path or not Path(headline_font_path).is_file():
+        raise ImportError_("Quicksand Medium kapak fontu bulunamadı.")
+    def make_headline_font(size):
+        font = ImageFont.truetype(headline_font_path, size)
+        font.set_variation_by_axes([500])
+        return font
+    headline_font = make_headline_font(headline_size)
     while draw.textlength(headline, font=headline_font) > width - 2*x and headline_size > 12:
         headline_size -= 1
-        headline_font = ImageFont.truetype(font_path, headline_size)
-    draw.text((width / 2, height + band / 2), headline, font=headline_font, anchor="mm", fill="#292929")
+        headline_font = make_headline_font(headline_size)
+    draw.text((x, height + band / 2), headline, font=headline_font, anchor="lm", fill="#292929")
     output = io.BytesIO()
     for quality in (82, 74, 65, 55):
         output.seek(0)
