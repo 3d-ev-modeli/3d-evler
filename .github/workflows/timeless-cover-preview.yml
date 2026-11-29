@@ -13,6 +13,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r program/tools/requirements.txt
+      - name: Prepare Quicksand Medium font
+        run: |
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/google/fonts/main/ofl/quicksand/Quicksand%5Bwght%5D.ttf' -o "$RUNNER_TEMP/Quicksand.ttf"
+          echo "PORTFOLIO_HEADLINE_FONT=$RUNNER_TEMP/Quicksand.ttf" >> "$GITHUB_ENV"
       - name: Generate original-photo cover without publishing
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
