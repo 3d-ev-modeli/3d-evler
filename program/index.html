@@ -847,9 +847,19 @@ function showTitle(name, folder = null) {
     propertyTitle.appendChild(ref);
   }
 
-  const location = document.createElement("div");
-  location.textContent = String(locationValue).toLocaleUpperCase("tr-TR");
-  propertyTitle.appendChild(location);
+  // District and neighbourhood occupy separate title lines.
+  const locationText = String(locationValue).trim();
+  const explicitParts = locationText.split(/\s+[-–—|]\s+|\r?\n/).map(s => s.trim()).filter(Boolean);
+  const words = locationText.split(/\s+/);
+  const locationLines = explicitParts.length > 1
+    ? [explicitParts[0], explicitParts.slice(1).join(" ")]
+    : words.length > 1 ? [words[0], words.slice(1).join(" ")] : [locationText];
+  for (const line of locationLines) {
+    if (!line) continue;
+    const location = document.createElement("div");
+    location.textContent = line.toLocaleUpperCase("tr-TR");
+    propertyTitle.appendChild(location);
+  }
 
   if (detailsValue) {
     const details = document.createElement("div");
