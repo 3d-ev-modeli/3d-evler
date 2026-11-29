@@ -68,7 +68,7 @@ def extract_video_links(path):
                     if cell.attrib.get("t") == "s":
                         value = strings[int(value)]
                     elif cell.attrib.get("t") == "inlineStr":
-                        value = "".join(cell.find("m:is", NS).itertext())
+                        value = "".join(cell.find("m:is", NS).itertext()) if cell.find("m:is", NS) is not None else ""
                     cells[re.sub(r"\d", "", cell.attrib["r"])] = (value, cell.attrib["r"], cell.findtext("m:f", default="", namespaces=NS))
                 rows.append(cells)
             header_index = next((i for i, row in enumerate(rows[:20]) if any(normalized(c[0]) == "video" for c in row.values())), None)
