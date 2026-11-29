@@ -55,6 +55,9 @@ canvas {
   font-size: 16px;
   font-weight: 400;
   text-transform: uppercase;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow-x: auto;
 }
 
 #propertyTitle .details-line {
@@ -63,6 +66,9 @@ canvas {
   color: #888888;
   letter-spacing: 0.3px;
   margin-top: 1px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  overflow-x: auto;
 }
 
 #propertyTitle .ref {
@@ -329,7 +335,7 @@ button, .open {
 #tourClosed p { font-size: 14px; }
 #reopenTour { font-size: 13px; }
 @media (max-width: 600px) {
-  #propertyTitle { padding-left: 80px; padding-right: 80px; }
+  #propertyTitle { padding-left: 12px; padding-right: 12px; }
 }
 
 [hidden] {
@@ -847,27 +853,27 @@ function showTitle(name, folder = null) {
     propertyTitle.appendChild(ref);
   }
 
-  // District and neighbourhood occupy separate title lines.
-  const locationText = String(locationValue).trim();
-  const explicitParts = locationText.split(/\s+[-–—|]\s+|\r?\n/).map(s => s.trim()).filter(Boolean);
-  const words = locationText.split(/\s+/);
-  const locationLines = explicitParts.length > 1
-    ? [explicitParts[0], explicitParts.slice(1).join(" ")]
-    : words.length > 1 ? [words[0], words.slice(1).join(" ")] : [locationText];
-  for (const line of locationLines) {
-    if (!line) continue;
-    const location = document.createElement("div");
-    location.className = "location-line";
-    location.textContent = line.toLocaleUpperCase("tr-TR");
-    propertyTitle.appendChild(location);
-  }
+  // Keep district and neighbourhood together on one line.
+  const locationText = String(locationValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  const parts = locationText.split(/\s+[-–—|]\s+/).map(part => part.trim()).filter(Boolean);
+  const locationLine = parts.length > 1
+    ? parts[0] + " - " + parts.slice(1).join(" ")
+    : locationText.replace(/^(\S+)\s+(.+)$/, "$1 - $2");
+  const location = document.createElement("div");
+  location.className = "location-line";
+  location.textContent = locationLine.toLocaleUpperCase("tr-TR");
+  propertyTitle.appendChild(location);
 
-  if (detailsValue) {
-    const details = document.createElement("div");
-    details.className = "details-line";
-    details.textContent = niceName(String(detailsValue));
-    propertyTitle.appendChild(details);
-  }
+  const detailText = String(detailsValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  const room = detailText.match(/\b\d+\s*\+\s*\d+\b/);
+  const rooms = String(cfg.rooms || cfg.roomCount || room?.[0] || "").replace(/\s*\+\s*/g, "+").trim();
+  const site = String(cfg.siteName || cfg.site || (room
+    ? detailText.replace(room[0], "").replace(/\b(?:müstakil|mustakil|villa|daire|dubleks|tripleks|satılık|satilik)\b/gi, "").replace(/^[\s\-–—|·]+|[\s\-–—|·]+$/g, "").trim()
+    : detailText)).trim();
+  const details = document.createElement("div");
+  details.className = "details-line";
+  details.textContent = [site ? niceName(site) : "", rooms].filter(Boolean).join(" - ");
+  propertyTitle.appendChild(details);
   propertyTitle.hidden = false;
 }
 
@@ -2012,6 +2018,8 @@ async function openVilla(folder) {
   tour.hidden = false;
 
   showTitle(folder, folder);
+  floors.replaceChildren();
+  floors.hidden = true;
 
   showStatus("Katlar yükleniyor...");
 
