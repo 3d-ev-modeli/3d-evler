@@ -34,8 +34,24 @@ def safe_video_url(value):
         raise ValueError("Video bağlantısı geçerli bir HTTPS bağlantısı olmalı.")
     return value
 
+
+def maps_url(value):
+    parts = str(value or "").strip().split(",")
+    if len(parts) != 2:
+        return ""
+    try:
+        lat, lon = map(Decimal, parts)
+        if not lat.is_finite() or not lon.is_finite():
+            return ""
+        if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+            return ""
+        return f"https://www.google.com/maps/search/?api=1&query={lat:f}%2C{lon:f}"
+    except (InvalidOperation, ValueError):
+        return ""
+
 def extract_video_links(path):
     result, detail_result, location_result, photo_result, price_result, found_kinds = {}, {}, {}, {}, {}, set()
+    drone_result = {}
     with zipfile.ZipFile(path) as archive:
         if sum(i.file_size for i in archive.infolist()) > 100 * 1024 * 1024:
             raise ValueError("Excel dosyası çok büyük.")
@@ -78,6 +94,10 @@ def extract_video_links(path):
             video_columns = [col for col, c in header.items() if normalized(c[0]) == "video"]
             detail_columns = [col for col, c in header.items() if normalized(c[0]) == "detay"]
             location_columns = [col for col, c in header.items() if normalized(c[0]) == "konum linki"] or [col for col, c in header.items() if normalized(c[0]) == "konum"]; photo_columns = [col for col, c in header.items() if normalized(c[0]) == "foto video"]
+            coord_columns = [col for col, c in header.items() if normalized(c[0]) == "koordinat"]
+            drone_columns = [col for col, c in header.items() if normalized(c[0]) == "drone"]
+            if len(coord_columns) > 1 or len(drone_columns) > 1:
+                raise ValueError("Duplicate coordinate or drone column.")
             price_columns = [col for col, c in header.items() if normalized(c[0]) in ("fiyat", "satis fiyati", "fiyat tl")]
             # The second Konum column is the explicit photo-link field.
             if len(location_columns) == 2:
@@ -97,14 +117,16 @@ def extract_video_links(path):
                 if key in price_result and price_result[key] != price:
                     raise ValueError("Aynı portföy için farklı fiyat kayıtları var: " + key)
                 price_result[key] = price
-                for columns, output in ((video_columns, result), (detail_columns, detail_result), (location_columns, location_result), (photo_columns, photo_result)):
+                for columns, output in ((video_columns, result), (detail_columns, detail_result), (location_columns, location_result), (photo_columns, photo_result), (drone_columns, drone_result)):
                     value, address, formula = row.get(columns[0], ("", "", "")) if columns else ("", "", "")
                     formula_link = re.match(r'\s*(?:_xlfn\.)?HYPERLINK\s*\(\s*"((?:[^"\n]|"")*)"', formula, re.I)
                     raw_url = links.get(address) or (formula_link[1].replace('""', '"') if formula_link else value)
+                    if output is location_result and coord_columns:
+                        raw_url = maps_url(row.get(coord_columns[0], ("",))[0])
                     try:
                         url = safe_video_url(raw_url)
                     except ValueError:
-                        if output is location_result:
+                        if output is location_result or output is drone_result:
                             # A location note or malformed URL is not a usable photo link.
                             url = ""
                         else:
@@ -115,14 +137,14 @@ def extract_video_links(path):
                     output[key] = url
     if found_kinds != {"v", "d"}:
         raise ValueError("Villalar ve Daireler sayfalarının ikisi de gerekli.")
-    return {"version": 1, "videos": result, "details": detail_result, "locations": location_result, "photos": photo_result, "prices": price_result}
+    return {"version": 1, "videos": result, "details": detail_result, "locations": location_result, "photos": photo_result, "prices": price_result, "drones": drone_result}
 
 def published_links(payload, config):
     keys = {typed_ref(record.get("ref", ""), kind)
             for collection in (config.get("villas", {}), config.get("models", {}))
             for record in collection.values() for kind in ("v", "d")}
     return {"version": 1, **{field: {key: payload.get(field, {}).get(key, "")
-            for key in sorted(keys - {None})} for field in ("videos", "details", "locations", "photos", "prices")}}
+            for key in sorted(keys - {None})} for field in ("videos", "details", "locations", "photos", "prices", "drones")}}
 
 def format_price(value):
     raw = re.sub(r'(?i)\bTL\b|₺', '', str(value or '')).strip()
