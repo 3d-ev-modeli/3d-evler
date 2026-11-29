@@ -30,8 +30,24 @@ def plan(drive, root, catalog, base_url, font):
                 raise ValueError("Invalid or empty price for " + ref)
             prices[key] = value
             changed.append(ref)
+    from video_links import published_links
+    photos = dict(links.get("photos", {}))
+    if "photos" in catalog:
+        incoming_photos = published_links(catalog, config)["photos"]
+        for key, value in incoming_photos.items():
+            if key in catalog["photos"]:
+                if value:
+                    photos[key] = value
+                else:
+                    photos.pop(key, None)
+    photos_changed = links.get("photos", {}) != photos
     if not changed:
-        return {}, []
+        if not photos_changed:
+            return {}, []
+        links["photos"] = photos
+        return {links_path: (json.dumps(links, ensure_ascii=True, indent=2) + "\n").encode()}, []
+    if photos_changed:
+        links["photos"] = photos
     pending = {config_path: config_bytes}
     refresh_other_covers(drive, root, pending, {"prices": prices}, "", base_url, font)
     links["prices"] = prices
