@@ -680,6 +680,7 @@ function locationTarget(value) {
 }
 locationButton.addEventListener("click", () => {
   if (!activeLocation || tourClosed) return;
+  portfolioReport("konum");
   window.open(activeLocation, "_blank", "noopener,noreferrer");
 });
 document.getElementById("locationClose").addEventListener("click",()=>locationDialog.close());
@@ -688,6 +689,7 @@ const droneButton = document.getElementById("droneOpenButton");
 let activeDrone = null;
 droneButton.addEventListener("click", () => {
   if (!activeDrone || tourClosed) return;
+  portfolioReport("drone");
   closePanorama();
   ++musicRequest;
   backgroundMusic.pause();
@@ -718,6 +720,47 @@ const videoContent = document.getElementById("videoContent");
 const videoSourceLink = document.getElementById("videoSourceLink");
 let videoIsOpen = false;
 let activeVideoUrl = "";
+
+
+const countedPortfolioViews = new Set();
+
+function portfolioReportRef(folder, name) {
+  const raw = getPortfolioConfig(folder, name).ref || folder;
+  const ref = canonicalVideoRef(raw);
+  if (!ref) return "";
+  return ref.slice(0, -1).padStart(3, "0") + ref.slice(-1);
+}
+
+function portfolioReport(islem, folder = currentFolder,
+                         name = currentFileName) {
+  try {
+    const ref = portfolioReportRef(folder, name);
+    if (!ref) return;
+
+    const url = new URL(
+      "https://portfoy-rapor.muratkahveci73.workers.dev/kaydet"
+    );
+
+    url.searchParams.set("ref", ref);
+    url.searchParams.set("kaynak", "maket");
+    url.searchParams.set("islem", islem);
+
+    fetch(url.href, {
+      method: "POST",
+      credentials: "omit",
+      keepalive: true,
+      referrerPolicy: "no-referrer"
+    }).catch(() => {});
+  } catch {}
+}
+
+function portfolioReportView(folder, name) {
+  const ref = portfolioReportRef(folder, name);
+  if (!ref || countedPortfolioViews.has(ref)) return;
+  countedPortfolioViews.add(ref);
+  portfolioReport("goruntulenme", folder, name);
+}
+
 
 function canonicalVideoRef(value) {
   const match = String(value || "").replace(/^ref-/i, "").match(/^0*(\d+)([vd])$/i);
@@ -759,6 +802,7 @@ let activePhotos = null;
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
+  portfolioReport("fotograflar");
     closePanorama();
     ++musicRequest;
     backgroundMusic.pause();
@@ -794,6 +838,7 @@ function applyVideo(folder, name) {
 
 detailButton.addEventListener("click", () => {
   if (!activeDetail || tourClosed) return;
+  portfolioReport("bilgiler");
   closePanorama();
   ++musicRequest;
   backgroundMusic.pause();
@@ -823,6 +868,7 @@ function closeVideo(allowMusicGesture = true) {
 function openVideo() {
   const target = videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
+  portfolioReport("video");
   closePanorama();
   ++musicRequest;
   musicNeedsGesture = false;
@@ -2109,6 +2155,7 @@ obj.renderOrder = 10;
       transitionTime = 1.5;
 
       cinematicActive = !compareLighting;
+      portfolioReportView(folder, name);
 
     },
 
