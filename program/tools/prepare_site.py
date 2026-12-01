@@ -25,6 +25,24 @@ inactive = {
     if str(status or "").strip() and canonical(ref)
 }
 
+active_videos = set()
+inactive_videos = set()
+
+for ref, value in links.get("webVideos", {}).items():
+    if not isinstance(value, str):
+        continue
+
+    m = re.fullmatch(r"(?:\./)?media/([^/]+)", value)
+    if not m:
+        continue
+
+    if canonical(ref) in inactive:
+        inactive_videos.add(m[1])
+    else:
+        active_videos.add(m[1])
+
+excluded_videos = inactive_videos - active_videos
+
 def ignore_files(directory, names):
     ignored = set(shutil.ignore_patterns(
         "tools", "tests", "__pycache__",
@@ -45,6 +63,11 @@ def ignore_files(directory, names):
 
         elif relative == Path("audio"):
             ref = canonical(name.split("-")[0])
+
+        if relative == Path("media"):
+            if name in excluded_videos:
+                ignored.add(name)
+                print("PASIF VIDEO - YAYIN DISI:", name)
 
         if ref and ref in inactive:
             ignored.add(name)
