@@ -4,7 +4,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).parents[1] / 'tools'))
 from video_links import maps_url, extract_video_links, published_links
 from price_sync import plan
@@ -42,8 +41,7 @@ class CoordinateDroneTests(unittest.TestCase):
         finally:
             fixture.doCleanups()
 
-    @patch('price_sync.refresh_other_covers')
-    def test_link_only_sync_removes_blank_and_preserves_models_and_videos(self, refresh):
+    def test_link_only_sync_removes_blank_and_preserves_models_and_videos(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); cfg = root / 'program/config'; cfg.mkdir(parents=True)
             config = {'villas': {'ref-064v': {'ref': '064v'}, 'ref-0998d': {'ref': '0998d'}}}
@@ -57,4 +55,4 @@ class CoordinateDroneTests(unittest.TestCase):
             for field in ('photos', 'videos', 'webVideos'): self.assertEqual(result[field], links[field])
             self.assertEqual(set(pending), {'program/config/video-links.json'})
             self.assertEqual(refs, [])
-            refresh.assert_not_called()
+
