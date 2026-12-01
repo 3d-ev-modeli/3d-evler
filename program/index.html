@@ -432,6 +432,60 @@ button, .open {
     border: 0;
 }
 </style>
+
+<style id="inactivePortfolioStyle">
+#inactivePortfolio {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: white;
+}
+#inactivePortfolio h2 {
+    color: #b91c1c;
+    font-size: clamp(26px, 6vw, 38px);
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+#inactivePortfolio p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 5px 0;
+}
+#tour.inactive-portfolio #portfolioActions {
+    display: grid !important;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    max-width: 660px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    gap: 6px;
+}
+#tour.inactive-portfolio #portfolioActions > button {
+    display: inline-flex !important;
+    visibility: visible !important;
+    align-items: center;
+    justify-content: center;
+    background: #e5e7eb !important;
+    color: #27272a !important;
+    opacity: 1 !important;
+    min-height: 40px;
+    border-radius: 9px;
+    box-shadow: 0 3px 6px rgba(0,0,0,.18);
+    cursor: default;
+    pointer-events: none;
+}
+#tour.inactive-portfolio .footer-line,
+#tour.inactive-portfolio .footer-title {
+    display: none;
+}
+</style>
 </head>
 
 <body>
@@ -548,6 +602,7 @@ async function loadAppConfig() {
       locationLinks = links.locations || {};
       droneLinks = links.drones || {};
       prices = links.prices || {};
+      portfolioStatuses = links.statuses || {};
     }
   } catch (error) {
     console.warn("Portföy ayarları yüklenemedi; varsayılan ayarlar kullanılacak.", error);
@@ -643,6 +698,7 @@ let transitionTime = 0;
 
 const clock = new THREE.Clock();
 
+let portfolioStatuses = {};
 let photoLinks = {}; let videoLinks = {};
 let webVideos = {};
 let detailLinks = {};
@@ -1905,7 +1961,69 @@ function disposeModel(model) {
 
 }
 
+
+function getInactiveStatus(folder, name) {
+    const ref = canonicalVideoRef(
+        getPortfolioConfig(folder, name).ref || folder
+    );
+    return String(portfolioStatuses[ref] ?? "").trim();
+}
+
+function showInactivePortfolio(folder, name) {
+    const state = getInactiveStatus(folder, name);
+    if (!state) return false;
+
+    tour.hidden = false;
+    tour.classList.add("inactive-portfolio");
+
+    floors.hidden = true;
+    status.hidden = true;
+    document.getElementById("portfolioPrice").hidden = true;
+    document.getElementById("tourActions").hidden = true;
+
+    const actions = document.getElementById("portfolioActions");
+
+    if (!document.getElementById("catalogOpenButton")) {
+        const catalog = document.createElement("button");
+        catalog.id = "catalogOpenButton";
+        catalog.type = "button";
+        catalog.textContent = "Katalog";
+        actions.appendChild(catalog);
+    }
+
+    actions.querySelectorAll("button").forEach(button => {
+        button.hidden = false;
+        button.disabled = true;
+    });
+
+    let box = document.getElementById("inactivePortfolio");
+
+    if (!box) {
+        box = document.createElement("section");
+        box.id = "inactivePortfolio";
+        box.setAttribute("role", "status");
+        box.innerHTML = `
+            <svg width="60" height="60" viewBox="0 0 24 24"
+                 fill="none" stroke="#9ca3af" stroke-width="1.3">
+              <path d="M3 10L12 3L21 10V21H3Z"/>
+              <path d="M9 21V14H15V21"/>
+            </svg>
+            <h2></h2>
+            <p>Bu portf\u00f6y art\u0131k aktif de\u011fildir.</p>
+            <p>\u0130lginiz i\u00e7in te\u015fekk\u00fcr ederiz.</p>
+        `;
+        viewer.appendChild(box);
+    }
+
+    box.querySelector("h2").textContent =
+        state.toLocaleUpperCase("tr-TR");
+
+    return true;
+}
+
 function openModel(folder, name) {
+    if (showInactivePortfolio(folder, name)) return;
+
   if (tourClosed) return;
 
   initViewer();
@@ -2183,6 +2301,7 @@ async function openVilla(folder) {
   tour.hidden = false;
 
   showTitle(folder, folder);
+  if (showInactivePortfolio(folder, null)) return;
   floors.replaceChildren();
   floors.hidden = true;
 
