@@ -2804,6 +2804,52 @@ html body #portfolioActions > button[id]:disabled svg {
     opacity: 1 !important;
 }
 </style>
+
+<script id="passiveButtonFinal">
+(() => {
+    const buttons = document.querySelectorAll("#portfolioActions > button");
+
+    function refresh() {
+        buttons.forEach(b => {
+            if (b.disabled) {
+                const styles = {
+                    "background": "#e5e7eb",
+                    "color": "#27272a",
+                    "-webkit-text-fill-color": "#27272a",
+                    "opacity": "1",
+                    "filter": "none",
+                    "box-shadow": "0 3px 6px rgba(0,0,0,.18)"
+                };
+
+                Object.entries(styles).forEach(([key, value]) => {
+                    b.style.setProperty(key, value, "important");
+                });
+
+                b.querySelectorAll("svg").forEach(svg => {
+                    svg.style.setProperty("color", "#27272a", "important");
+                });
+            } else {
+                ["background", "color", "-webkit-text-fill-color",
+                 "opacity", "filter", "box-shadow"].forEach(key => {
+                    b.style.removeProperty(key);
+                });
+
+                b.querySelectorAll("svg").forEach(svg => {
+                    svg.style.removeProperty("color");
+                });
+            }
+        });
+    }
+
+    const observer = new MutationObserver(refresh);
+    buttons.forEach(b => observer.observe(b, {
+        attributes: true,
+        attributeFilter: ["disabled"]
+    }));
+
+    refresh();
+})();
+</script>
 </body>
 </html>
 
