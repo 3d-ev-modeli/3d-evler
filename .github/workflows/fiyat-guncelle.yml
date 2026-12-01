@@ -34,11 +34,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r program/tools/requirements.txt
-      - name: Kapak fontunu hazırla
-        run: |
-          mkdir -p "$RUNNER_TEMP/portfolio-fonts"
-          curl --fail --location --retry 3 "https://raw.githubusercontent.com/google/fonts/main/ofl/poppins/Poppins-ExtraBold.ttf" -o "$RUNNER_TEMP/portfolio-fonts/Poppins-ExtraBold.ttf"
-          echo "PORTFOLIO_PRICE_FONT=$RUNNER_TEMP/portfolio-fonts/Poppins-ExtraBold.ttf" >> "$GITHUB_ENV"
       - name: Fiyat testleri
         run: python -m unittest discover -s program/tests -v
       - name: Yalnızca fiyatları güncelle
