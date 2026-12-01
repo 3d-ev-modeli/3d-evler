@@ -17,7 +17,7 @@
     "64v": "25000000",
     "998d": "4990000",
     "999d": "",
-    "999v": ""
+    "999v": "1000000"
   },
   "webVideos": {
     "64v": "./media/64v-e4d864dedf8ce735.mp4",
@@ -26,5 +26,8 @@
   "photos": {
     "64v": "https://drive.google.com/file/d/1ykyqtvY88-Lx0HP7yyW97Q_-Mq0Y7QDJ/view?usp=sharing"
   },
-  "drones": {}
+  "drones": {},
+  "statuses": {
+    "999v": "Sat\u0131ld\u0131"
+  }
 }
