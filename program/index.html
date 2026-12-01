@@ -907,6 +907,22 @@ function applyVideo(folder, name) {
   activeDetail = detailTarget(detailLinks[ref]);
   detailButton.hidden = !activeDetail;
   [photosButton,droneButton,locationButton,videoButton,detailButton].forEach(b=>{b.disabled=!!b.hidden;});
+  const catalogButton = document.getElementById("catalogOpenButton");
+  if(catalogButton){
+    const id = ref.endsWith("v") ? "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe" : ref.endsWith("d") ? "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw" : "";
+    catalogButton.disabled = !id;
+    catalogButton.onclick = () => {
+      if(!id || tourClosed || catalogButton.disabled) return;
+      portfolioReport("katalog");
+      closePanorama();
+      ++musicRequest;
+      backgroundMusic.pause();
+      musicNeedsGesture = false;
+      document.getElementById("detailHeading").textContent = "Katalog";
+      detailFrame.src = "https://drive.google.com/file/d/" + id + "/preview";
+      detailDialog.showModal();
+    };
+  }
 }
 
 detailButton.addEventListener("click", () => {
