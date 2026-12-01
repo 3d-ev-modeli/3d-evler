@@ -39,6 +39,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      - name: Wait for Pages artifact
+        run: sleep 15
       - name: Siteyi yayÄ±nla
         id: deployment
         uses: actions/deploy-pages@v4
