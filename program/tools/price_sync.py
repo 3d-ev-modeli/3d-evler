@@ -1,4 +1,4 @@
-"""Update prices and share covers only; never import models or videos."""
+﻿"""Update prices and share covers only; never import models or videos."""
 import argparse
 import json
 import os
@@ -27,7 +27,8 @@ def plan(drive, root, catalog, base_url, font):
         value = incoming[key]
         if format_price(value) != format_price(old_prices.get(key, "")):
             if not format_price(value):
-                raise ValueError("Invalid or empty price for " + ref)
+                print("UYARI: Invalid or empty price for " + ref)
+                continue
             prices[key] = value
             changed.append(ref)
     from video_links import published_links
@@ -86,3 +87,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

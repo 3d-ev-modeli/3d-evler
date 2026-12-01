@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 import sys
 import tempfile
@@ -44,9 +44,21 @@ class PriceSyncTest(unittest.TestCase):
 
     @patch("price_sync.refresh_other_covers")
     def test_invalid_price_rejected(self, refresh):
-        with self.assertRaises(ValueError):
-            self.run_plan({"998d":"invalid"})
+        self.assertEqual(self.run_plan({"998d":"invalid"}), ({}, []))
+
         refresh.assert_not_called()
+
+
+    def test_cancelled_portfolio(self):
+        pending, refs = plan(None, self.root, {
+            "prices": {"998d": ""},
+            "statuses": {"998d": "Iptal"}
+        }, "https://example.com", "font")
+        result = json.loads(pending["program/config/video-links.json"])
+        self.assertEqual(result["statuses"]["998d"], "Iptal")
+        self.assertEqual(refs, [])
 
 if __name__ == "__main__":
     unittest.main()
+
+
