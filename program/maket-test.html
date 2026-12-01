@@ -507,6 +507,71 @@ button, .open {
     width: 100%;
 }
 </style>
+
+<style id="compactActionsV2">
+#portfolioActions {
+    width: 100% !important;
+    max-width: 660px !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 6px 12px !important;
+}
+#portfolioActions > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 4px #0002 !important;
+}
+#portfolioActions #detailOpenButton {
+    background: #0f603a !important;
+}
+#portfolioActions #locationOpenButton {
+    background: #1464c0 !important;
+}
+#portfolioActions #photosOpenButton {
+    background: #0891b2 !important;
+}
+#portfolioActions #droneOpenButton {
+    background: #7c3aed !important;
+}
+#portfolioActions #videoOpenButton {
+    background: #cc0d0d !important;
+}
+#portfolioActions #catalogOpenButton {
+    background: #ff5a36 !important;
+}
+#portfolioActions > button:disabled {
+    background: #d1d5db !important;
+    color: #596273 !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+}
+#footer .footer-subtitle {
+    color: #64748b !important;
+    opacity: 1 !important;
+    font-size: 12px !important;
+}
+@media (max-width: 480px) {
+    #portfolioActions {
+        gap: 5px !important;
+        padding: 5px 8px !important;
+    }
+    #portfolioActions > button {
+        font-size: 11px !important;
+        min-height: 36px !important;
+    }
+}
+</style>
 </head>
 
 <body>
