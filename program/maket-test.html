@@ -677,6 +677,39 @@ button, .open {
     margin: 5px 0;
 }
 </style>
+
+<style>
+#portfolioTestPhoto.round-ready {
+    cursor:pointer;
+    backface-visibility:hidden;
+    transition:transform .85s cubic-bezier(.22,.75,.22,1);
+}
+#roundTestVideo {
+    position:absolute;
+    object-fit:cover;
+    border-radius:50%;
+    border:2px solid #374151;
+    box-shadow:0 4px 12px #0005;
+    backface-visibility:hidden;
+    transform:perspective(500px) rotateY(-180deg);
+    transition:transform .85s cubic-bezier(.22,.75,.22,1);
+    z-index:5;
+    cursor:pointer;
+}
+#roundTestPlay {
+    position:absolute;
+    z-index:6;
+    margin:0;
+    padding:0;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#df781e;
+    color:white;
+    font-size:12px;
+    cursor:pointer;
+}
+</style>
 </head>
 
 <body>
@@ -2992,6 +3025,79 @@ html body #portfolioActions > button[id]:disabled svg {
     }));
 
     refresh();
+})();
+</script>
+
+<script>
+(()=>{
+ const ref=new URLSearchParams(location.search).get('villa');
+ if(ref!=='ref-064v') return;
+ const photo=document.getElementById('portfolioTestPhoto');
+ if(!photo) return;
+ const video=document.createElement('video');
+ video.id='roundTestVideo';
+ video.src='./media/yuvarlak-064v.mp4';
+ video.playsInline=true;
+ video.preload='metadata';
+ video.hidden=true;
+ const btn=document.createElement('button');
+ btn.id='roundTestPlay';
+ btn.textContent='\u25B6';
+ btn.setAttribute('aria-label','Oynat');
+ btn.hidden=true;
+ photo.parentElement.append(video,btn);
+
+ function layout(){
+   video.style.left=photo.offsetLeft+'px';
+   video.style.top=photo.offsetTop+'px';
+   video.style.width=photo.offsetWidth+'px';
+   video.style.height=photo.offsetHeight+'px';
+   video.style.boxSizing='border-box';
+   btn.style.left=(photo.offsetLeft+(photo.offsetWidth-24)/2)+'px';
+   btn.style.top=(photo.offsetTop+photo.offsetHeight+5)+'px';
+ }
+ let playing=false;
+ function stop(){
+   playing=false;
+   video.pause();
+   photo.style.transform='perspective(500px) rotateY(0deg)';
+   video.style.transform='perspective(500px) rotateY(-180deg)';
+   btn.textContent='\u25B6';
+   btn.setAttribute('aria-label','Oynat');
+ }
+ function toggle(){
+   if(playing){stop();return;}
+   layout();
+   playing=true;
+   photo.style.transform='perspective(500px) rotateY(180deg)';
+   video.style.transform='perspective(500px) rotateY(0deg)';
+   btn.textContent='\u25A0';
+   btn.setAttribute('aria-label','Durdur');
+   video.currentTime=0;
+   video.play().catch(stop);
+ }
+ video.addEventListener('loadeddata',()=>{
+   layout();
+   video.hidden=false;
+   btn.hidden=false;
+   photo.classList.add('round-ready');
+ });
+ video.addEventListener('ended',stop);
+ video.addEventListener('error',()=>{
+   stop();
+   btn.hidden=true;
+   video.hidden=true;
+   photo.classList.remove('round-ready');
+ });
+ photo.addEventListener('click',()=>{if(!btn.hidden)toggle();});
+ video.addEventListener('click',toggle);
+ btn.addEventListener('click',toggle);
+ window.addEventListener('resize',layout);
+ document.querySelectorAll('dialog').forEach(d=>{
+   new MutationObserver(()=>{if(d.open)stop();})
+     .observe(d,{attributes:true,attributeFilter:['open']});
+ });
+ document.getElementById('tourClose')?.addEventListener('click',stop);
 })();
 </script>
 </body>
