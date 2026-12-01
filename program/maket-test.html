@@ -2619,6 +2619,86 @@ if (!tourClosed && file && isGLB(file)) {
 
 </script>
 
+
+<style>
+#catalogDialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: white;
+}
+#catalogHeader {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: white;
+}
+#catalogClose {
+    background: #cc0d0d;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 15px;
+}
+#catalogFrame {
+    width: 100%;
+    height: calc(100% - 50px);
+    border: 0;
+}
+</style>
+
+<dialog id="catalogDialog">
+    <div id="catalogHeader">
+        <strong id="catalogHeading">Katalog</strong>
+        <button id="catalogClose" type="button">
+            &times; Kapat
+        </button>
+    </div>
+    <iframe id="catalogFrame" title="Katalog"></iframe>
+</dialog>
+
+<script>
+(() => {
+    const button = document.getElementById("catalogOpenButton");
+    const dialog = document.getElementById("catalogDialog");
+    const frame = document.getElementById("catalogFrame");
+    const params = new URLSearchParams(location.search);
+    const ref = params.get("villa") || params.get("model") || "";
+    const match = ref.match(/(?:^|[-_/])0*\d+([vd])(?:$|[-_.\/])/i);
+    if (!match) return;
+
+    const isVilla = match[1].toLowerCase() === "v";
+    const ids = {
+        villa: "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe",
+        daire: "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"
+    };
+
+    button.disabled = false;
+    button.addEventListener("click", () => {
+        document.getElementById("catalogHeading").textContent =
+            isVilla ? "Villa Katalogu" : "Daire Katalogu";
+        frame.src = "https://drive.google.com/file/d/" +
+            ids[isVilla ? "villa" : "daire"] + "/preview";
+        dialog.showModal();
+    });
+
+    document.getElementById("catalogClose").onclick =
+        () => dialog.close();
+
+    dialog.addEventListener("close", () => {
+        frame.src = "about:blank";
+        button.focus();
+    });
+})();
+</script>
 </body>
 </html>
 
