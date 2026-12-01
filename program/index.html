@@ -2712,7 +2712,7 @@ if (!tourClosed && file && isGLB(file)) {
  video.src=entries[key].asset;
 
  video.playsInline=true;
- video.preload='metadata';
+ video.preload='none';
  video.hidden=true;
  const btn=document.createElement('button');
  btn.id='roundTestPlay';
@@ -2750,12 +2750,10 @@ if (!tourClosed && file && isGLB(file)) {
    video.currentTime=0;
    video.play().catch(stop);
  }
- video.addEventListener('loadeddata',()=>{
-   layout();
-   video.hidden=false;
-   btn.hidden=false;
-   photo.classList.add('round-ready');
- });
+ layout();
+ video.hidden=false;
+ btn.hidden=false;
+ photo.classList.add('round-ready');
  video.addEventListener('ended',stop);
  video.addEventListener('error',()=>{
    stop();
