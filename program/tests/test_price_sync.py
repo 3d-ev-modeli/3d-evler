@@ -1,9 +1,9 @@
-﻿import json
+import json
 from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from price_sync import plan
 
@@ -22,31 +22,26 @@ class PriceSyncTest(unittest.TestCase):
     def run_plan(self, prices):
         return plan(None, self.root, {"prices": prices}, "https://example.com", "font")
 
-    @patch("price_sync.refresh_other_covers")
-    def test_unchanged(self, refresh):
+    def test_unchanged(self):
         self.assertEqual(self.run_plan({"998d":"1.000.000"}), ({}, []))
-        refresh.assert_not_called()
 
-    @patch("price_sync.refresh_other_covers")
-    def test_changed_preserves_other_links_and_model_config(self, refresh):
+    def test_changed_preserves_other_links_and_model_config(self):
         pending, refs = self.run_plan({"998d":"1200000"})
         self.assertEqual(refs, ["0998d"])
-        refresh.assert_called_once()
         updated = json.loads(pending["program/config/video-links.json"])
         self.assertEqual(updated, {**self.links, "prices":{"998d":"1200000"}})
-        self.assertEqual(json.loads(pending["program/config/portfolios.json"]), self.config)
-        self.assertEqual(set(pending), {"program/config/portfolios.json","program/config/video-links.json"})
+        self.assertEqual(set(pending), {"program/config/video-links.json"})
+        self.assertEqual(
+            json.loads((self.root / "program/config/portfolios.json").read_text()),
+            self.config
+        )
 
-    @patch("price_sync.refresh_other_covers")
-    def test_missing_row_preserves_existing_price(self, refresh):
+    def test_missing_row_preserves_existing_price(self):
         self.assertEqual(self.run_plan({}), ({}, []))
-        refresh.assert_not_called()
 
-    @patch("price_sync.refresh_other_covers")
-    def test_invalid_price_rejected(self, refresh):
+    def test_invalid_price_rejected(self):
         self.assertEqual(self.run_plan({"998d":"invalid"}), ({}, []))
 
-        refresh.assert_not_called()
 
 
     def test_cancelled_portfolio(self):

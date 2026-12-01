@@ -1,9 +1,9 @@
-﻿"""Update prices and share covers only; never import models or videos."""
+"""Update prices and share covers only; never import models or videos."""
 import argparse
 import json
 import os
 from pathlib import Path
-from drive_import import Drive, refresh_other_covers, apply_plan
+from drive_import import Drive, apply_plan
 from video_links import read_drive_catalog, typed_ref, format_price
 
 def plan(drive, root, catalog, base_url, font):
@@ -64,8 +64,7 @@ def plan(drive, root, catalog, base_url, font):
         if not links_changed:
             return {}, []
         return {links_path: (json.dumps(links, ensure_ascii=True, indent=2) + "\n").encode()}, []
-    pending = {config_path: config_bytes}
-    refresh_other_covers(drive, root, pending, {"prices": prices}, "", base_url, font)
+    pending = {}
     links["prices"] = prices
     pending[links_path] = (json.dumps(links, ensure_ascii=True, indent=2) + "\n").encode()
     return pending, changed
