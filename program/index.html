@@ -2750,10 +2750,22 @@ if (!tourClosed && file && isGLB(file)) {
    video.currentTime=0;
    video.play().catch(stop);
  }
- layout();
  video.hidden=false;
  btn.hidden=false;
  photo.classList.add('round-ready');
+
+ function refreshLayout(){
+   if(photo.offsetWidth > 0 && photo.offsetHeight > 0){
+     layout();
+   }
+ }
+ requestAnimationFrame(refreshLayout);
+ window.addEventListener('load',refreshLayout);
+ new ResizeObserver(refreshLayout).observe(photo);
+ new ResizeObserver(refreshLayout).observe(photo.parentElement);
+ setTimeout(refreshLayout,500);
+ setTimeout(refreshLayout,1500);
+
  video.addEventListener('ended',stop);
  video.addEventListener('error',()=>{
    stop();
