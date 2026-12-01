@@ -572,6 +572,28 @@ button, .open {
     }
 }
 </style>
+
+<style id="buttonShadowV3">
+#portfolioActions > button:not(:disabled) {
+    box-shadow: 0 3px 7px rgba(0,0,0,.24) !important;
+}
+#portfolioActions > button[id]:disabled {
+    background: #d1d5db !important;
+    color: #374151 !important;
+    opacity: 1 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,.13) !important;
+}
+#portfolioActions > button[id]:disabled svg {
+    color: #374151 !important;
+    opacity: 1 !important;
+}
+#footer .footer-subtitle {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+</style>
 </head>
 
 <body>
