@@ -46,6 +46,19 @@ def plan(drive, root, catalog, base_url, font):
         if links.get(field, {}) != values:
             links[field] = values
             links_changed = True
+    if catalog.get("statuses"):
+        statuses = dict(links.get("statuses", {}))
+        for key, value in published["statuses"].items():
+            if key in catalog["statuses"]:
+                if value:
+                    statuses[key] = value
+                else:
+                    statuses.pop(key, None)
+
+        if links.get("statuses", {}) != statuses:
+            links["statuses"] = statuses
+            links_changed = True
+
     if not changed:
         if not links_changed:
             return {}, []
