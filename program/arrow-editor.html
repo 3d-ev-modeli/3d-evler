@@ -123,9 +123,9 @@ input[type=range]{width:100%;accent-color:#176b43;cursor:pointer}
 
     <label>Ok yerleşim özeti</label>
     <div id="summary">Henüz ok eklenmedi.</div>
-    <p class="small" style="margin:10px 0 0">Katların ok ve 360° fotoğraf konumlarını indir. Dosyayı Drive portföy ana klasörüne isaretler.json adıyla koy; ardından GitHub’da “Portföyü Drive’dan aktar” işlemini yeniden çalıştır. İşaretler sunuma otomatik uygulanır.</p>
+    <p class="small" style="margin:10px 0 0">Kaydet düğmesi ok ve 360° konumlarını JSON olarak indirir. Bilgisayardaki portföy takip sistemi çalışıyorsa dosya otomatik işlenir.</p>
     <div class="footer-actions">
-      <button id="downloadButton" class="primary" type="button">Tüm katları indir</button>
+      <button id="downloadButton" class="primary" type="button">Kaydet</button>
       <button id="clearButton" class="danger" type="button">Bu kattaki okları temizle</button>
     </div>
   </aside>
@@ -893,7 +893,7 @@ document.getElementById("downloadButton").addEventListener("click",()=>{
   a.download=(appConfig.villas?.[folder]?.ref || "portfoy")+"-ok-ve-360-konumlari.json";
   a.click();
   URL.revokeObjectURL(url);
-  setStatus("Katların ok konumları tek JSON dosyasına aktarıldı.");
+  setStatus("JSON indirildi. Bilgisayardaki takip sisteminden kayıt sonucunu kontrol edin.");
 });
 
 async function start(){
