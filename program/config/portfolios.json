@@ -126,13 +126,14 @@
           "panoramas": []
         }
       },
-      "coverImage": "./covers/064v-45bebf478c2e.jpg",
-      "sharePath": "./share/ref-064v-45bebf478c2e.html",
+      "coverImage": "./covers/064v-fa676b512bec.jpg",
+      "sharePath": "./share/ref-064v-fa676b512bec.html",
       "musicUrl": "./audio/064v-c53e49b73047.mp3",
       "legacyFolders": [
         "ref-057",
         "ref-057v"
-      ]
+      ],
+      "roundImage": "./covers/064v-yuvarlak-fa676b512bec.jpg"
     },
     "ref-999v": {
       "ref": "999v",
