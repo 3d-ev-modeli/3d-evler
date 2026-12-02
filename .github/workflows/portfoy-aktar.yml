@@ -110,21 +110,3 @@ jobs:
           artifact_name: pages-import-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Kullanım bağlantılarını göster
         run: python program/tools/import_summary.py
-      - name: Proje yedeğini hazırla
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import zipfile
-          with zipfile.ZipFile('portfoy-projesi.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
-              archive.write('index.html')
-              for directory in ('program', '.github'):
-                  for path in Path(directory).rglob('*'):
-                      if path.is_file() and '__pycache__' not in path.parts and path.suffix != '.pyc':
-                          archive.write(path)
-          PY
-      - name: Güncel proje ZIP'i
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfoy-projesi
-          path: portfoy-projesi.zip
-
