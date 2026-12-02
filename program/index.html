@@ -490,7 +490,7 @@ button, .open {
 #portfolioActions { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; max-width:660px; box-sizing:border-box; margin:0 auto; }
 #portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:36px; min-width:0; margin:0; }
 #portfolioActions > button[hidden], #portfolioActions > button:disabled { display:inline-flex !important; visibility:visible !important; background:#e5e7eb !important; color:#27272a !important; opacity:1; pointer-events:none; cursor:default; }
-#catalogOpenButton { background:#c97827; color:white; border-radius:7px; }
+#catalogOpenButton { background:#475569; color:white; border-radius:7px; }
 #portfolioRound { position:absolute; top:68px; right:14px; width:94px; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:5; }
 #portfolioRound[hidden], #portfolioRound button[hidden] { display:none !important; }
 #portfolioRoundFaces { position:relative; width:94px; height:94px; perspective:500px; }
@@ -499,7 +499,7 @@ button, .open {
 #portfolioRoundFaces.has-video > img { cursor:pointer; }
 #portfolioRoundFaces.playing > img { transform:rotateY(180deg); pointer-events:none; }
 #portfolioRoundFaces.playing > video { transform:rotateY(0deg); pointer-events:auto; cursor:pointer; }
-#roundTestPlay { width:24px; height:24px; padding:0; margin:0; border-radius:50%; background:#df781e; color:white; font-size:12px; display:grid; place-items:center; }
+#roundTestPlay { width:24px; height:24px; padding:0; margin:0; border-radius:50%; background:#c51b24; color:white; font-size:12px; display:grid; place-items:center; }
 #tour.inactive-portfolio #portfolioRound { display:none !important; }
 </style></head>
 
@@ -1250,7 +1250,7 @@ function applyMusic(folder, name) {
   backgroundMusic.loop = true;
   backgroundMusic.autoplay = false;
   backgroundMusic.muted = false;
-  backgroundMusic.volume = 0.14;
+  backgroundMusic.volume = 0.05;
   syncMusicControl();
   musicNeedsGesture = true;
 }
