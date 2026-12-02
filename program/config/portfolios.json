@@ -316,11 +316,12 @@
           "stairArrows": []
         }
       },
-      "coverImage": "./covers/0998d-d4a7b7d00621.jpg",
-      "sharePath": "./share/ref-0998d-d4a7b7d00621.html",
+      "coverImage": "./covers/998d-c8bbc9ede990.jpg",
+      "sharePath": "./share/ref-0998d-c8bbc9ede990.html",
       "activeFloors": [
         "zemin-iyilestirilmis.glb"
-      ]
+      ],
+      "roundImage": "./covers/998d-yuvarlak-c8bbc9ede990.jpg"
     }
   }
 }
