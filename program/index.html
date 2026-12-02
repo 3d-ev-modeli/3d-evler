@@ -2339,6 +2339,22 @@ async function openVilla(folder) {
   floors.replaceChildren();
   floors.hidden = true;
 
+  const presentation = appConfig.villas?.[folder];
+  if (presentation?.presentationOnly === true) {
+    currentFolder = folder;
+    currentFileName = null;
+    applyVideo(folder, null);
+    status.hidden = true;
+    const image = document.createElement("img");
+    image.alt = "Portföy kapak fotoğrafı";
+    image.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:65%;height:75%;object-fit:contain;pointer-events:none;";
+    if (/^\.\/covers\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(presentation.coverImage || "")) {
+      image.src = presentation.coverImage;
+      document.getElementById("viewer").appendChild(image);
+    }
+    return;
+  }
+
   showStatus("Katlar yükleniyor...");
 
   try {
@@ -2596,6 +2612,10 @@ async function loadModels() {
       }
 
     });
+
+    for (const [name, cfg] of Object.entries(appConfig.villas || {})) {
+      if (cfg.presentationOnly === true && !villas.has(name) && !getInactiveStatus(name, null)) villas.set(name, []);
+    }
 
     list.textContent = "";
 
