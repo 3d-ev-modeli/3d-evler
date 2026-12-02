@@ -2696,7 +2696,7 @@ if (!tourClosed && file && isGLB(file)) {
  const record=config.villas?.[folder]; if(!record)return;
  const key=String(parseInt(folder.slice(4),10))+folder.slice(-1);
  if(String(links.statuses?.[key]||'').trim())return;
- const cover=record.coverImage;
+ const cover=record.roundImage || record.coverImage;
  if(typeof cover!=='string'||!/^\.\/covers\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(cover))return;
  photo.src=cover; round.hidden=false;
  photo.addEventListener('error',()=>{round.hidden=true;});
