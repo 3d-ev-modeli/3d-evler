@@ -260,10 +260,32 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     floors = record.setdefault("floors", {})
     pending, warnings = {}, []
     children = drive.children(fid)
-    glb_folder = choose(children, lambda f: f["mimeType"] == FOLDER and normalize(f["name"]).split("-")[-1] == "glb", "GLB klasörü")
+    modern = next((f for f in children if f["mimeType"] == FOLDER and normalize(f["name"]) == "09-glb"), None)
+    legacy_children = children
+    if modern:
+        nested = drive.children(modern["id"])
+        processed = choose(nested, lambda f: f["mimeType"] == FOLDER and normalize(f["name"]) == "islenmis-glb", "işlenmiş GLB klasörü")
+        if not processed:
+            raise ImportError_("İşlenmiş GLB klasörü bulunamadı.")
+        children = [processed]
+    glb_folder = processed if modern else choose(children, lambda f: f["mimeType"] == FOLDER and normalize(f["name"]).split("-")[-1] == "glb", "GLB klasörü")
     models = [f for f in (drive.children(glb_folder["id"]) if glb_folder else children) if Path(f["name"]).suffix.lower() == ".glb"]
     if not models:
         raise ImportError_("GLB modeli bulunamadı. glb/ klasörüne kat modellerini ekleyin.")
+    if modern:
+        grouped = {}
+        for item in models:
+            key = floor_key(item["name"])
+            grouped.setdefault(key, []).append(item)
+        models = []
+        for key, candidates in grouped.items():
+            if len(candidates) == 1:
+                models.append(candidates[0])
+                continue
+            improved = [f for f in candidates if "iyilestirilmis" in normalize(f["name"])]
+            if len(improved) != 1:
+                raise ImportError_("Aynı kat için birden fazla işlenmiş GLB: " + key)
+            models.append(improved[0])
     if len(models) > 50:
         raise ImportError_("Tek portföy için en fazla 50 model destekleniyor.")
     model_names, keys = {}, {}
@@ -282,8 +304,8 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     record["activeFloors"] = list(model_names.values())
     # Preserve the previous floor metadata for marker recovery and legacy
     # exports; activeFloors, not the archived metadata, controls selection.
-    cover_item = choose(children, lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover") and Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
-    if not cover_item:
+    cover_item = None if modern else choose(children, lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover") and Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
+    if not cover_item and not modern:
         cover_item = choose(children, lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
     if cover_item:
         from video_links import typed_ref, format_price
@@ -301,6 +323,9 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
                 pending[f"program/share/{alias}.html"] = pending[f"program/share/ref-{ref}.html"]
     elif not record.get("coverImage"):
         warnings.append("Kapak fotoğrafı yok; WhatsApp kapağı hazırlanmadı.")
+    if modern:
+        music_folder = choose(legacy_children, lambda f: f["mimeType"] == FOLDER and normalize(f["name"]) == "11-muzik", "müzik klasörü")
+        children = drive.children(music_folder["id"]) if music_folder else []
     music = choose(children, lambda f: normalize(Path(f["name"]).stem) in ("muzik", "music") and Path(f["name"]).suffix.lower() == ".mp3", "müzik dosyası")
     if not music:
         music = choose(children, lambda f: Path(f["name"]).suffix.lower() == ".mp3", "müzik dosyası")
@@ -312,7 +337,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
         path = f"audio/{ref}-{digest}.mp3"
         pending["program/" + path] = data
         record["musicUrl"] = "./" + path
-    photo_root = choose(children, lambda f: f["mimeType"] == FOLDER and normalize(f["name"]).split("-")[-1] in ("foto", "360", "fotograflar"), "fotoğraf klasörü")
+    photo_root = choose(legacy_children if modern else children, lambda f: f["mimeType"] == FOLDER and (normalize(f["name"]) == "04-360-fotograflar" if modern else normalize(f["name"]).split("-")[-1] in ("foto", "360", "fotograflar")), "fotoğraf klasörü")
     groups = []
     if photo_root:
         photos = drive.children(photo_root["id"])
@@ -367,7 +392,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
                     pano.update(driveFileId=item["id"], url=photo["url"], thumbnailUrl=photo["url"], title=photo["title"])
             imported_photos += 1
         floor["panoramaPhotos"], floor["panoramas"] = photos, panos
-    mapping = choose(children, lambda f: f["name"].lower() == "isaretler.json" or f["name"].lower().endswith("-ok-ve-360-konumlari.json"), "işaret konumu dosyası")
+    mapping = None if modern else choose(children, lambda f: f["name"].lower() == "isaretler.json" or f["name"].lower().endswith("-ok-ve-360-konumlari.json"), "işaret konumu dosyası")
     if mapping:
         try:
             positions = json.loads(drive.download(mapping, 2 * 1024 * 1024))
