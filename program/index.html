@@ -52,8 +52,8 @@ canvas {
 }
 
 #propertyTitle .location-line {
-  font-size: 16px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -69,6 +69,15 @@ canvas {
   white-space: nowrap;
   overflow-wrap: normal;
   overflow-x: auto;
+}
+
+#propertyTitle .property-type-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555555;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+  line-height: 1.05;
 }
 
 #propertyTitle .ref {
@@ -175,6 +184,7 @@ button, .open {
   background: #444444;
   color: #ffffff;
 }
+.floor-button { box-shadow:0 2px 4px rgba(0,0,0,.16); }
 
 .info {
   color: #777;
@@ -344,10 +354,10 @@ button, .open {
 
 #portfolioActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:4px 12px; background:#fff; }
 #portfolioActions > [hidden] { display:flex !important; visibility:hidden; pointer-events:none; }
-#portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; }
+#portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
-#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; color:#d51011; font:800 clamp(18px,4vw,24px) "Poppins","Segoe UI",Arial,sans-serif; pointer-events:none; max-width:calc(100% - 110px);  text-shadow:0 2px 5px rgba(0,0,0,.45); }
+#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; display:inline-block; width:max-content; color:transparent; background:linear-gradient(180deg,#ffe4e4 0%,#e64a4a 20%,#a00000 43%,#f02b2b 55%,#760000 78%,#cb1515 100%); -webkit-background-clip:text; background-clip:text; font:700 clamp(18px,4vw,24px) Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none; max-width:calc(100% - 110px); white-space:nowrap; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
 #locationDialog { border:0; padding:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; }
 #locationDialog::backdrop { background:#000b; }
 #locationClose { position:absolute; top:8px; right:12px; z-index:1; }
@@ -393,7 +403,6 @@ button, .open {
 @media (max-width: 420px) {
   #portfolioActions { gap: 4px; }
   #portfolioActions > button { font-size: 11px; padding-left: 2px; padding-right: 2px; }
-  #portfolioActions > button svg { display: none; }
 }
 #photosOpenButton {
     display: inline-flex;
@@ -489,8 +498,10 @@ button, .open {
 <style id="portfolio-final-layout">
 #portfolioActions { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; max-width:660px; box-sizing:border-box; margin:0 auto; }
 #portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:36px; min-width:0; margin:0; }
+#portfolioActions > button svg { width:15px; height:15px; flex:0 0 15px; }
 #portfolioActions > button[hidden], #portfolioActions > button:disabled { display:inline-flex !important; visibility:visible !important; background:#e5e7eb !important; color:#27272a !important; opacity:1; pointer-events:none; cursor:default; }
 #catalogOpenButton { background:#db2777; color:white; border-radius:7px; }
+#catalogOpenButton svg { fill:currentColor; }
 #portfolioRound { position:absolute; top:68px; right:14px; width:94px; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:5; }
 #portfolioRound[hidden], #portfolioRound button[hidden] { display:none !important; }
 #portfolioRoundFaces { position:relative; width:94px; height:94px; perspective:500px; }
@@ -512,25 +523,28 @@ button, .open {
     content: attr(data-shine);
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
     color: transparent;
     text-shadow: none;
     background: linear-gradient(
         105deg,
-        transparent 42%,
-        rgba(255,245,205,.95) 50%,
-        transparent 58%
+        transparent 39%,
+        rgba(255,255,255,.30) 46%,
+        rgba(255,248,218,1) 50%,
+        rgba(255,255,255,.48) 54%,
+        transparent 61%
     );
-    background-size: 300% 100%;
-    background-position: 100% 0;
+    background-size: 250% 100%;
+    background-position: 120% 0;
     -webkit-background-clip: text;
     background-clip: text;
     animation: priceShine 10s linear infinite;
 }
 
 @keyframes priceShine {
-    0%, 90% { background-position: 100% 0; }
-    100% { background-position: 0% 0; }
+    0%, 76% { background-position: 120% 0; }
+    100% { background-position: -20% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -544,57 +558,43 @@ button, .open {
 
 
 <style id="round-equalizer-style">
-#roundEqualizer {
-    width:28px;
-    height:28px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:2px;
-    cursor:pointer;
-    background:transparent;
-    padding:0;
-    margin:0;
-    border:0;
-}
-#roundEqualizer[hidden] {
-    display:none !important;
-}
-#roundEqualizer span {
-    display:block;
-    width:3px;
-    height:4px;
-    border-radius:2px;
-    background:#d51011;
-}
+#roundControlRow { display:grid; grid-template-columns:29px 28px 29px; gap:4px; width:94px; height:28px; align-items:center; justify-items:center; }
+#roundControlRow[hidden] { display:none !important; }
+#roundControlRow #roundTestPlay { grid-column:2; grid-row:1; }
+#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:2px; width:29px; height:28px; pointer-events:none; }
+#roundControlRow .eq-left { grid-column:1; grid-row:1; }
+#roundControlRow .eq-right { grid-column:3; grid-row:1; }
+#roundControlRow .eq-side[hidden] { display:none !important; }
+#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#roundControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
+/* Mirror fallback animation phases; audio-driven heights already use mirrored indices. */
+#roundControlRow .eq-right span:nth-child(1) { animation-delay:-.43s; }
+#roundControlRow .eq-right span:nth-child(2) { animation-delay:-.16s; }
+#roundControlRow .eq-right span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-right span:nth-child(4) { animation-delay:-.31s; }
+#roundControlRow .eq-right span:nth-child(5) { animation-delay:0s; }
+#roundControlRow.audio-reactive .eq-side span { animation:none; }
+@keyframes roundEqPulse { from { height:5px; } to { height:19px; } }
+@media(prefers-reduced-motion:reduce) { #roundControlRow .eq-side span { animation:none; } }
 </style>
 
 
-<style id="metallic-price-style">
-#portfolioPrice {
-    color: #d51011;
-    background: linear-gradient(
-        180deg,
-        #ff6565 0%,
-        #ef3030 25%,
-        #d51011 48%,
-        #a90810 85%,
-        #8d0710 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.35px #8f1118;
-    text-shadow: none;
-    filter: drop-shadow(0 1px 0 #790910)
-            drop-shadow(0 2px 3px #00000030);
-}
-
-#portfolioPrice::after {
-    -webkit-text-stroke: 0;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-}
+<style id="v5-layout">
+#tour { position:relative; }
+#portfolioPrice { top:19px; line-height:1; }
+#portfolioRound { top:19px; }
+#tourClose { top:8px; right:14px; min-height:28px; padding:4px 10px; display:inline-flex; align-items:center; gap:5px; border:1px solid #d8dde3; border-radius:18px; background:#fff; color:#475569; font:600 11px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 5px #00000012; }
+#tourClose span { font-size:17px; line-height:1; font-weight:400; }
+#tourClose:hover { background:#f4f6f8; }
+#footer { padding:5px 12px 8px; }
+.footer-line { display:none; }
+.footer-subtitle { margin:0; }
+#footer .footer-title { display:none !important; }
+@media (max-width:600px) { #footer { padding-bottom:6px; } }
+#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; }
 </style>
 
 
@@ -625,6 +625,7 @@ button, .open {
 
 <div id="tour" hidden>
 
+  <button id="tourClose" type="button" aria-label="3D sunumu kapat"><span aria-hidden="true">×</span> Kapat</button>
   <div id="propertyTitle" hidden></div>
   <div id="floors" hidden></div>
   <div id="tourActions">
@@ -640,9 +641,9 @@ button, .open {
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button></div>
+  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
-    <button id="tourClose" type="button" aria-label="3D sunumu kapat">× Kapat</button>
+
     <div id="panoOverlay" hidden>
       <div id="panoTitle"></div>
       <button id="panoClose" type="button">Kapat ✕</button>
@@ -655,16 +656,12 @@ button, .open {
     <button id="detailOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v3H3zm0 6h18v3H3zm0 6h14v3H3z"/></svg>Bilgiler</button>
     <button id="locationOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>Konum</button>
 <button id="photosOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm2 14h14l-5-6-4 4-2-2z"/></svg>Foto&#287;raflar</button>
-    <button id="droneOpenButton" type="button" hidden>Drone</button>
+    <button id="droneOpenButton" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5"/></svg>Drone</button>
     <button id="videoOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Video</button>
-    <button id="catalogOpenButton" type="button" disabled>Katalog</button>
+    <button id="catalogOpenButton" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8h-3v10h-5v-6h-4v6H5V11z"/></svg>Katalog</button>
   </div>
   <div id="footer">
     <div class="footer-line"></div>
-
-    <div class="footer-title">
-      3D MİMARİ SUNUM
-    </div>
 
     <div class="footer-subtitle">
       360° İnteraktif Gayrimenkul Deneyimi
@@ -798,6 +795,22 @@ function closeTour() {
   try {
     if (window.top.location.origin === location.origin) host = window.top;
   } catch { /* Cross-origin embeds retain the local closed screen. */ }
+  const returnTo = new URLSearchParams(location.search).get("returnTo");
+  if (returnTo) {
+    try {
+      const target = new URL(returnTo);
+      const pdfIDs = new Set([
+        "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe",
+        "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"
+      ]);
+      const match = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
+      if (target.protocol === "https:" && target.hostname === "drive.google.com" &&
+          match && pdfIDs.has(match[1])) {
+        host.location.replace(target.href);
+        return;
+      }
+    } catch { /* Invalid return destinations keep the normal browser-history behavior. */ }
+  }
   if (host.history.length > 1) host.history.back();
 }
 
@@ -853,10 +866,10 @@ function drivePreviewTarget(value) {
 function displayPrice(value) {
   let raw = String(value ?? "").trim();
   if (!raw) return "";
-  raw = raw.replace(/₺|\bTL\b/gi,"").trim();
+  raw = raw.replace(/₺|\bTL\b\.?/gi,"").trim();
   let n = Number(raw);
   if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(raw)) n = Number(raw.replace(/\./g,"").replace(",","."));
-  return Number.isFinite(n) && n > 0 ? n.toLocaleString("tr-TR",{maximumFractionDigits:2}) + " TL" : "";
+  return Number.isFinite(n) && n > 0 ? n.toLocaleString("tr-TR",{maximumFractionDigits:2}) + " TL." : "";
 }
 function locationTarget(value) {
   try {
@@ -868,10 +881,37 @@ function locationTarget(value) {
     return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? url.href : null;
   } catch { return null; }
 }
+function locationEmbedTarget(value) {
+  const validated = locationTarget(value);
+  if (!validated) return null;
+  const pair = new URL(validated).searchParams.get("query").split(",").map(Number);
+  const map = new URL("https://maps.google.com/maps");
+  map.searchParams.set("q", pair[0] + "," + pair[1]);
+  map.searchParams.set("z", "16");
+  map.searchParams.set("output", "embed");
+  return map.href;
+}
+function embeddedMediaTarget(value) {
+  try {
+    const url = new URL(value, location.href);
+    if (url.origin === location.origin && /\/medya\.html$/i.test(url.pathname)) {
+      url.searchParams.set("embed", "1");
+      return url.href;
+    }
+  } catch {}
+  return value;
+}
 locationButton.addEventListener("click", () => {
   if (!activeLocation || tourClosed) return;
+  const mapTarget = locationEmbedTarget(activeLocation);
+  if (!mapTarget) return;
   portfolioReport("konum");
-  window.open(activeLocation, "_blank", "noopener,noreferrer");
+  closePanorama();
+  ++musicRequest;
+  backgroundMusic.pause();
+  musicNeedsGesture = !!backgroundMusic.dataset.url;
+  locationFrame.src = mapTarget;
+  locationDialog.showModal();
 });
 document.getElementById("locationClose").addEventListener("click",()=>locationDialog.close());
 locationDialog.addEventListener("close",()=>locationFrame.removeAttribute("src"));
@@ -885,7 +925,7 @@ droneButton.addEventListener("click", () => {
   backgroundMusic.pause();
   musicNeedsGesture = !!backgroundMusic.dataset.url;
   document.getElementById("detailHeading").textContent = "Drone";
-  detailFrame.src = activeDrone;
+  detailFrame.src = embeddedMediaTarget(activeDrone);
   detailDialog.showModal();
 });
 const detailButton = document.getElementById("detailOpenButton");
@@ -1040,7 +1080,7 @@ photosButton.addEventListener("click", () => {
     ++musicRequest;
     backgroundMusic.pause();
     musicNeedsGesture = false;
-    photosFrame.src = activePhotos;
+    photosFrame.src = embeddedMediaTarget(activePhotos);
     photosDialog.showModal();
 });
 
@@ -1273,23 +1313,32 @@ function showTitle(name, folder = null) {
   const locationText = String(locationValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const parts = locationText.split(/\s+[-–—|]\s+/).map(part => part.trim()).filter(Boolean);
   const locationLine = parts.length > 1
-    ? parts[0] + " - " + parts.slice(1).join(" ")
-    : locationText.replace(/^(\S+)\s+(.+)$/, "$1 - $2");
+    ? parts[0] + " · " + parts.slice(1).join(" ")
+    : locationText.replace(/^(\S+)\s+(.+)$/, "$1 · $2");
   const location = document.createElement("div");
   location.className = "location-line";
   location.textContent = locationLine.toLocaleUpperCase("tr-TR");
   propertyTitle.appendChild(location);
 
+  const kind = String(folder || name || "").match(/\d+([vd])(?:\.[^/]*)?$/i)?.[1]?.toLowerCase();
   const detailText = String(detailsValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const room = detailText.match(/\b\d+\s*\+\s*\d+\b/);
   const rooms = String(cfg.rooms || cfg.roomCount || room?.[0] || "").replace(/\s*\+\s*/g, "+").trim();
   const site = String(cfg.siteName || cfg.site || (room
     ? detailText.replace(room[0], "").replace(/\b(?:müstakil|mustakil|villa|daire|dubleks|tripleks|satılık|satilik)\b/gi, "").replace(/^[\s\-–—|·]+|[\s\-–—|·]+$/g, "").trim()
     : detailText)).trim();
-  const details = document.createElement("div");
-  details.className = "details-line";
-  details.textContent = [site ? niceName(site) : "", rooms].filter(Boolean).join(" - ");
-  propertyTitle.appendChild(details);
+  if (kind) {
+    const propertyType = document.createElement("div");
+    propertyType.className = "property-type-line";
+    const typeLabel = kind === "d" ? "Satılık Daire" : "Satılık Villa";
+    propertyType.textContent = [site ? niceName(site) : "", rooms ? rooms + " " + typeLabel : typeLabel].filter(Boolean).join(" · ");
+    propertyTitle.appendChild(propertyType);
+  } else if (rooms) {
+    const details = document.createElement("div");
+    details.className = "details-line";
+    details.textContent = rooms;
+    propertyTitle.appendChild(details);
+  }
   propertyTitle.hidden = false;
 }
 
@@ -1601,7 +1650,9 @@ function createPanoramaBadgeTexture(){
   canvas.width=512;
   canvas.height=256;
   const ctx=canvas.getContext("2d");
-  ctx.fillStyle="#078fa9";
+  ctx.shadowColor="#5bb4ff";
+  ctx.shadowBlur=26;
+  ctx.fillStyle="#1677e8";
   ctx.beginPath();
   ctx.roundRect(18,18,476,220,92);
   ctx.fill();
@@ -1654,7 +1705,8 @@ function addArrow(spec, color, modelSize) {
     roughness: 0.43,
     metalness: 0.025,
     emissive: color,
-    emissiveIntensity: 0.025,
+    emissiveIntensity: color === 0xff4a24 ? 0.75 : 0.025,
+    toneMapped: color !== 0xff4a24,
     side: THREE.DoubleSide,
     depthTest: true,
     depthWrite: true
@@ -1673,7 +1725,7 @@ function addArrow(spec, color, modelSize) {
   arrow.userData.moveDirection = direction.clone();
   arrow.userData.moveAmount = Math.max(Number(spec.moveAmount) || 0, length * 0.12);
   arrow.castShadow = true;
-  arrow.receiveShadow = true;
+  arrow.receiveShadow = color !== 0xff4a24;
   featureGroup.add(arrow);
   animatedArrows.push(arrow);
 }
@@ -1752,7 +1804,7 @@ function setupModelFeatures(folder, name, size) {
   panoramaButtons.hidden = panoramaButtons.childElementCount === 0;
 
   const isGround = folder && floorRank(name) === 1;
-  if (isGround && cfg.entranceArrow) addArrow(cfg.entranceArrow, 0xe31b32, size.length());
+  if (isGround && cfg.entranceArrow) addArrow(cfg.entranceArrow, 0xff4a24, size.length());
   if (Array.isArray(cfg.stairArrows)) {
     cfg.stairArrows.forEach(spec => addArrow(spec, 0x19a45b, size.length()));
   }
@@ -1779,6 +1831,23 @@ function handlePanoramaMarkerClick(event) {
   if (hits.length && hits[0].object.userData.panorama) {
     openPanorama(hits[0].object.userData.panorama);
   }
+}
+
+function handlePanoramaMarkerHover(event) {
+  const canvas = renderer.domElement;
+  if (!panoramaMarkers.length || panoOverlay.hidden === false) {
+    canvas.style.cursor = "default";
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  const pointer = new THREE.Vector2(
+    ((event.clientX - rect.left) / rect.width) * 2 - 1,
+    -((event.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(panoramaMarkers, false);
+  canvas.style.cursor = hits.some(hit => hit.object.userData.panorama) ? "pointer" : "default";
 }
 
 function resizeViewer() {
@@ -1854,6 +1923,7 @@ function initViewer() {
 
   viewer.appendChild(renderer.domElement);
   renderer.domElement.addEventListener("click", handlePanoramaMarkerClick);
+  renderer.domElement.addEventListener("pointermove", handlePanoramaMarkerHover);
 
   hemisphereLight = new THREE.HemisphereLight(0xffffff, 0xaaaaaa, 1.8);
   scene.add(hemisphereLight);
@@ -2165,7 +2235,7 @@ function showInactivePortfolio(folder, name) {
         const catalog = document.createElement("button");
         catalog.id = "catalogOpenButton";
         catalog.type = "button";
-        catalog.textContent = "Katalog";
+        catalog.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8h-3v10h-5v-6h-4v6H5V11z"/></svg>Katalog';
         actions.appendChild(catalog);
     }
 
@@ -2248,6 +2318,10 @@ function openModel(folder, name) {
       hideMeasurements(model);
 
       model.traverse(obj => {
+        if (obj.isMesh && obj.name.toLowerCase().startsWith("roomname")) {
+          obj.visible = false;
+          return;
+        }
         if (obj.isMesh && !obj.name.startsWith("styledPlanOverlay")) {
           obj.castShadow = true;
           obj.receiveShadow = true;
@@ -2844,14 +2918,16 @@ if (!tourClosed && file && isGLB(file)) {
  if(typeof cover!=='string'||!/^\.\/covers\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(cover))return;
  photo.src=cover; round.hidden=false;
  photo.addEventListener('error',()=>{round.hidden=true;});
- const asset=entries[key]?.asset;
- if(typeof asset!=='string'||!/^\.\/media\/[\w-]+\.mp4$/.test(asset))return;
- video.src=asset;video.hidden=false;btn.hidden=false;faces.classList.add('has-video');
+ const entry=entries[key]||{};
+ const assets=(Array.isArray(entry.assets)?entry.assets.map(item=>item?.asset):[entry.asset]).filter(asset=>typeof asset==='string'&&/^\.\/media\/[\w-]+\.mp4$/.test(asset));
+ if(!assets.length)return;
+ let clipIndex=0;
+ video.src=assets[clipIndex];video.hidden=false;btn.hidden=false;faces.classList.add('has-video');
  let playing=false, resumeMusic=false;
  const music=document.getElementById('backgroundMusic');
  function stop(){
   if(!playing)return;
-  playing=false;video.pause();faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');
+  playing=false;video.dataset.roundPlaylistActive='false';video.pause();clipIndex=0;if(video.src!==new URL(assets[0],location.href).href){video.src=assets[0];video.load();}faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');
   if(resumeMusic&&!document.querySelector('dialog[open]')&&document.getElementById('panoOverlay')?.hidden&&!document.getElementById('tour')?.hidden)music?.play().catch(()=>{});
   resumeMusic=false;
  }
@@ -2859,12 +2935,17 @@ if (!tourClosed && file && isGLB(file)) {
   e?.stopPropagation();
   if(playing){stop();return;}
   resumeMusic=!!music&&!music.paused;music?.pause();
-  playing=true;faces.classList.add('playing');btn.textContent='■';btn.setAttribute('aria-label','Durdur');
-  try{video.currentTime=0;}catch{}
+  playing=true;video.dataset.roundPlaylistActive='true';faces.classList.add('playing');btn.textContent='■';btn.setAttribute('aria-label','Durdur');
+  clipIndex=0;video.src=assets[clipIndex];try{video.currentTime=0;}catch{}
   video.play().catch(stop);
  }
+ function advanceClip(){
+  if(!playing)return;
+  if(clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);return;}
+  stop();
+ }
  photo.addEventListener('click',toggle);video.addEventListener('click',toggle);btn.addEventListener('click',toggle);
- video.addEventListener('ended',stop);video.addEventListener('error',()=>{stop();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');});
+ video.addEventListener('ended',advanceClip);video.addEventListener('error',()=>{if(playing&&clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);}else{stop();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');}});
  const leave=()=>{resumeMusic=false;stop();};
  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
  const pano=document.getElementById('panoOverlay');if(pano)new MutationObserver(()=>{if(!pano.hidden)leave();}).observe(pano,{attributes:true,attributeFilter:['hidden']});
@@ -2878,19 +2959,13 @@ if (!tourClosed && file && isGLB(file)) {
     const play = document.getElementById("roundTestPlay");
     const faces = document.getElementById("portfolioRoundFaces");
 
-    const eq = document.createElement("button");
-    eq.id = "roundEqualizer";
-    eq.type = "button";
-    eq.hidden = true;
-    eq.setAttribute("aria-label", "Videoyu durdur");
-
-    for(let i=0;i<5;i++){
-        eq.appendChild(document.createElement("span"));
-    }
-
-    play.after(eq);
-
-    const bars = [...eq.children];
+    const eq = document.getElementById("roundControlRow");
+    const groups = [...eq.querySelectorAll(".eq-side")];
+    const bars = [...eq.querySelectorAll(".eq-side span")];
+    function showEqualizer(show){ groups.forEach(group => { group.hidden = !show; }); }
+    function syncControlRow(){ eq.hidden = play.hidden; }
+    new MutationObserver(syncControlRow).observe(play,{attributes:true,attributeFilter:["hidden"]});
+    syncControlRow();
     let audioContext, analyser, source, data;
     let frame = 0;
     let duckingMusic, musicGain;
@@ -2898,6 +2973,7 @@ if (!tourClosed && file && isGLB(file)) {
     let lastVoice = 0;
 
     async function startDucking(){
+        if(duckingMusic && musicGain) return;
         const session = ++musicSession;
         if(!audioContext || !analyser) return;
         try {
@@ -2960,6 +3036,7 @@ if (!tourClosed && file && isGLB(file)) {
 
 
     function reset(){
+        eq.classList.remove("audio-reactive");
         bars.forEach(b=>b.style.height="4px");
     }
 
@@ -2994,9 +3071,9 @@ if (!tourClosed && file && isGLB(file)) {
     function draw(){
         frame = 0;
 
-        if(video.paused || video.ended ||
+        if(((video.paused || video.ended) && video.dataset.roundPlaylistActive!=='true') ||
            !faces.classList.contains("playing")){
-            eq.hidden = true;
+            showEqualizer(false);
             reset();
             return;
         }
@@ -3005,12 +3082,17 @@ if (!tourClosed && file && isGLB(file)) {
             analyser.getByteFrequencyData(data);
             const ranges = [[1,3],[3,6],[6,12],[12,24],[24,48]];
 
-            ranges.forEach(([a,b],i)=>{
+            const levels = ranges.map(([a,b])=>{
                 let sum=0;
                 for(let j=a;j<b;j++) sum+=data[j];
-                const level=sum/(b-a)/255;
-                bars[i].style.height =
-                    (4+level*18)+"px";
+                return sum/(b-a)/255;
+            });
+            const audible = audioContext?.state === "running" && levels.some(level=>level>0.025);
+            eq.classList.toggle("audio-reactive", audible);
+            levels.forEach((level,i)=>{
+                const height=(4+level*18)+"px";
+                bars[i].style.height=height;
+                bars[9-i].style.height=height;
             });
         } else {
             reset();
@@ -3021,8 +3103,8 @@ if (!tourClosed && file && isGLB(file)) {
     }
 
     function start(){
-        stopDucking();
-        eq.hidden=false;
+        if(video.dataset.roundPlaylistActive!=='true') stopDucking();
+        showEqualizer(true);
         prepare();
         startDucking();
 
@@ -3034,17 +3116,17 @@ if (!tourClosed && file && isGLB(file)) {
         stopDucking();
         if(frame) cancelAnimationFrame(frame);
         frame=0;
-        eq.hidden=true;
+        showEqualizer(false);
         reset();
     }
 
     video.addEventListener("playing",start);
-    video.addEventListener("pause",stop);
-    video.addEventListener("ended",stop);
-    video.addEventListener("emptied",stop);
-    video.addEventListener("error",stop);
+    const stopWhenPlaylistEnds=()=>{if(video.dataset.roundPlaylistActive!=='true')stop();};
+    video.addEventListener("pause",stopWhenPlaylistEnds);
+    video.addEventListener("ended",stopWhenPlaylistEnds);
+    video.addEventListener("emptied",stopWhenPlaylistEnds);
+    video.addEventListener("error",stopWhenPlaylistEnds);
 
-    eq.addEventListener("click",()=>video.click());
 
     play.addEventListener("click",()=>{
         if(audioContext) audioContext.resume().catch(()=>{});
@@ -3052,6 +3134,24 @@ if (!tourClosed && file && isGLB(file)) {
 })();
 </script>
 
+<script id="v6-close-position">
+(() => {
+  const tour = document.getElementById('tour');
+  const viewer = document.getElementById('viewer');
+  const round = document.getElementById('portfolioRound');
+  const close = document.getElementById('tourClose');
+  function alignClose() {
+    if (tour.hidden) return;
+    const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
+    const roundTop = parseFloat(getComputedStyle(round).top) || 19;
+    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
+  }
+  const observer = new ResizeObserver(alignClose);
+  [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
+  window.addEventListener('resize', alignClose);
+  alignClose();
+})();
+</script>
 </body>
 </html>
 
