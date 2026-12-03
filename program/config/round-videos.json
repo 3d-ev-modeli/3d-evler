@@ -4,7 +4,34 @@
     "asset": "./media/round-64v-c92a885d38d4117f0db3.mp4"
   },
   "65v": {
-    "fingerprint": "001a4789bb86160951f3",
-    "asset": "./media/round-65v-001a4789bb86160951f3.mp4"
+    "fingerprint": "f879953f6a1b7dcd0c09",
+    "asset": "./media/round-65v-e97337c6d71755cdb666.mp4",
+    "assets": [
+      {
+        "asset": "./media/round-65v-e97337c6d71755cdb666.mp4",
+        "fingerprint": "e97337c6d71755cdb666",
+        "source": "1.mp4"
+      },
+      {
+        "asset": "./media/round-65v-c09ae35ae4aa97fcc3d1.mp4",
+        "fingerprint": "c09ae35ae4aa97fcc3d1",
+        "source": "2.mp4"
+      },
+      {
+        "asset": "./media/round-65v-0c06d1293be2e2c5be2e.mp4",
+        "fingerprint": "0c06d1293be2e2c5be2e",
+        "source": "3.mp4"
+      },
+      {
+        "asset": "./media/round-65v-f8627268cfe4b1d72f60.mp4",
+        "fingerprint": "f8627268cfe4b1d72f60",
+        "source": "4.mp4"
+      },
+      {
+        "asset": "./media/round-65v-001a4789bb86160951f3.mp4",
+        "fingerprint": "001a4789bb86160951f3",
+        "source": "5.mp4"
+      }
+    ]
   }
 }
