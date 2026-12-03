@@ -38,6 +38,7 @@ button {
     background:#444;
     color:#fff;
 }
+body.embedded header { display:none !important; }
 #stage {
     flex:1;
     min-height:0;
@@ -96,6 +97,11 @@ footer button:disabled {
 </style>
 </head>
 <body>
+<script>
+if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embedded");
+}
+</script>
 <div id="player">
 <header>
     <span id="heading">Portföy</span>
@@ -347,3 +353,4 @@ window.loadMedia = loadMedia;
 </script>
 </body>
 </html>
+
