@@ -2506,15 +2506,16 @@ obj.renderOrder = 10;
         h
       );
 
-      camera.near = size.length() / 100;
-      camera.far = size.length() * 100;
-
-      camera.updateProjectionMatrix();
-
       controls.minDistance = d * 0.15;
 
       controls.maxDistance =
         baseDistance * 4;
+
+      // Keep the depth buffer range close to the loaded floor to reduce z-fighting while orbiting.
+      camera.near = Math.max(size.length() / 200, 0.005);
+      camera.far = Math.max(controls.maxDistance + radius * 2, size.length() * 6);
+
+      camera.updateProjectionMatrix();
 
       controls.update();
 
