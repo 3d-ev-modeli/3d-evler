@@ -2344,8 +2344,39 @@
       "files": []
     },
     "drone": {
-      "mode": "original",
-      "files": []
+      "mode": "muted",
+      "files": [
+        {
+          "id": "1h-1LAyZn53gaspLQjpULeb4WqHK-Aga1",
+          "name": "1127(2).mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1h-1LAyZn53gaspLQjpULeb4WqHK-Aga1"
+        },
+        {
+          "id": "1kB0vSakIqf-JJpA3TafoxXQRScoh8wdf",
+          "name": "1127(3).mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1kB0vSakIqf-JJpA3TafoxXQRScoh8wdf"
+        },
+        {
+          "id": "1GpeqnTM_Q1W30COshcVL_cvjwfPdHQdP",
+          "name": "1127(4).mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1GpeqnTM_Q1W30COshcVL_cvjwfPdHQdP"
+        },
+        {
+          "id": "12Pm5Q2_ldEDiqpAceoMrRc9CWLD9XUSD",
+          "name": "1127(5).mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/12Pm5Q2_ldEDiqpAceoMrRc9CWLD9XUSD"
+        },
+        {
+          "id": "1zCcq7DcZLNDGYdqDcdmV4pFv5izNr08w",
+          "name": "1127.mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1zCcq7DcZLNDGYdqDcdmV4pFv5izNr08w"
+        }
+      ]
     },
     "photos": {
       "mode": "gallery",
@@ -2355,6 +2386,12 @@
           "name": "IMG_0151.jpg",
           "mimeType": "image/jpeg",
           "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1Kpr0jRq7X6goJ8wIoOufGJ3cSvK6D8db"
+        },
+        {
+          "id": "1gNQ4IXCasgHuGy-wApwngnLRDGRoUQMM",
+          "name": "IMG_0152.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1gNQ4IXCasgHuGy-wApwngnLRDGRoUQMM"
         },
         {
           "id": "1rrL9ZRsIbcpGHdGE6q4m4N-gH4iJJ8Oj",
@@ -2387,6 +2424,12 @@
           "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1Ep4Br1K3CXs7PxziYvp6nJmS0uHdZUmO"
         },
         {
+          "id": "1CS3MJkH3Ddb2bz96q7HJNwyL6egTcUly",
+          "name": "IMG_0164.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1CS3MJkH3Ddb2bz96q7HJNwyL6egTcUly"
+        },
+        {
           "id": "1S_p8VOSCsqOVNpGsK9kiYBfsOzbwGBRX",
           "name": "IMG_0167.jpg",
           "mimeType": "image/jpeg",
@@ -2405,20 +2448,195 @@
           "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1wuDb0gzggy08OyB9IiM2PjLoNqymnPJ0"
         },
         {
+          "id": "1_En_5gY7IvUlFYi5bz4nphs6eETvCIKe",
+          "name": "IMG_0173.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1_En_5gY7IvUlFYi5bz4nphs6eETvCIKe"
+        },
+        {
           "id": "1lspn2GjWAteZ83d40elSdkG2wsAb-qa0",
           "name": "IMG_0176.jpg",
           "mimeType": "image/jpeg",
           "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1lspn2GjWAteZ83d40elSdkG2wsAb-qa0"
         },
         {
+          "id": "1L00hKqYfBCJCOCU7xzVioWaD4ZSAl0PV",
+          "name": "IMG_0177.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1L00hKqYfBCJCOCU7xzVioWaD4ZSAl0PV"
+        },
+        {
           "id": "1R2P7NvsjpC72xjJkGl1-cdyxLrvEfYlj",
           "name": "IMG_0180.jpg",
           "mimeType": "image/jpeg",
           "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1R2P7NvsjpC72xjJkGl1-cdyxLrvEfYlj"
+        },
+        {
+          "id": "13467J89LQYPtGZxza-W_rUshNvSG_wE5",
+          "name": "IMG_0181.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/13467J89LQYPtGZxza-W_rUshNvSG_wE5"
+        },
+        {
+          "id": "1OU-aXeoCVCM5e1IvFLEtv0Ji_86P4TN8",
+          "name": "IMG_0184.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1OU-aXeoCVCM5e1IvFLEtv0Ji_86P4TN8"
+        },
+        {
+          "id": "1yf6UcwW8rpqUo9wyn75FSJwt1O1IqZXb",
+          "name": "IMG_0185.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1yf6UcwW8rpqUo9wyn75FSJwt1O1IqZXb"
+        },
+        {
+          "id": "17BcVAyLC0Cp_JUEYMF0JdCpwB30rLiOS",
+          "name": "IMG_0188.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/17BcVAyLC0Cp_JUEYMF0JdCpwB30rLiOS"
+        },
+        {
+          "id": "1ht6jwhZSfFaLX9JCc9d9kEluQgc8i9Za",
+          "name": "IMG_0192.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1ht6jwhZSfFaLX9JCc9d9kEluQgc8i9Za"
+        },
+        {
+          "id": "1l7Q_ZAp3atEh3J15umD3NSd7_Wo9E_6a",
+          "name": "IMG_0193.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1l7Q_ZAp3atEh3J15umD3NSd7_Wo9E_6a"
+        },
+        {
+          "id": "10VKXPEb1TFNqL2uUyAGM7Q0_o7PGtY4q",
+          "name": "IMG_0196.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/10VKXPEb1TFNqL2uUyAGM7Q0_o7PGtY4q"
+        },
+        {
+          "id": "1KXVB2ach-Uhwp9Q_gvCAuWbplyxkONfJ",
+          "name": "IMG_0197.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1KXVB2ach-Uhwp9Q_gvCAuWbplyxkONfJ"
+        },
+        {
+          "id": "11o8SjB0BfJNsR_0pdVdyvblP-SUFJzAr",
+          "name": "IMG_0201.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/11o8SjB0BfJNsR_0pdVdyvblP-SUFJzAr"
+        },
+        {
+          "id": "1NKnLmrOacOgyCWK-70rgWo3Kikf7oyD9",
+          "name": "IMG_0202.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1NKnLmrOacOgyCWK-70rgWo3Kikf7oyD9"
+        },
+        {
+          "id": "166ssfLS0od3C6T4NzgUEoZiPPzvkqoxM",
+          "name": "IMG_0205.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/166ssfLS0od3C6T4NzgUEoZiPPzvkqoxM"
+        },
+        {
+          "id": "1oyqFBlxHrIINiCsZgzjFKl7d0DLanIP7",
+          "name": "IMG_0206.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1oyqFBlxHrIINiCsZgzjFKl7d0DLanIP7"
+        },
+        {
+          "id": "14kyA8XuLMh2XSIDcgd3hLf8DbvjhREHq",
+          "name": "IMG_0209.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/14kyA8XuLMh2XSIDcgd3hLf8DbvjhREHq"
+        },
+        {
+          "id": "19tkkVHZTLl3GjKsxkat1jtmiQgmFj9gP",
+          "name": "IMG_0210.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/19tkkVHZTLl3GjKsxkat1jtmiQgmFj9gP"
+        },
+        {
+          "id": "1q0UzNZfc5tpdj2q-IL2ehWxp26J5KFxy",
+          "name": "IMG_0213.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1q0UzNZfc5tpdj2q-IL2ehWxp26J5KFxy"
+        },
+        {
+          "id": "1LtPYeASEuvAUN5U7hnNp4pwKeIsv1G2h",
+          "name": "IMG_0214.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1LtPYeASEuvAUN5U7hnNp4pwKeIsv1G2h"
+        },
+        {
+          "id": "13WqVyEhSa3o2yzZ97uEkWP16edYV1KCo",
+          "name": "IMG_0218.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/13WqVyEhSa3o2yzZ97uEkWP16edYV1KCo"
+        },
+        {
+          "id": "1edHzqJQ075Oo2T4sd-SxLWssKkitFvGl",
+          "name": "IMG_0219.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1edHzqJQ075Oo2T4sd-SxLWssKkitFvGl"
+        },
+        {
+          "id": "1LN6BNc9XiwIHjbm5dETgEb75jndeNpLp",
+          "name": "IMG_0221.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1LN6BNc9XiwIHjbm5dETgEb75jndeNpLp"
+        },
+        {
+          "id": "1Yww1DG7-I3uxgxQLaYqa-pKeH6b053at",
+          "name": "IMG_0224.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1Yww1DG7-I3uxgxQLaYqa-pKeH6b053at"
+        },
+        {
+          "id": "17f3fSdV6N405td_TEKnHx0QvqrEo4yEi",
+          "name": "IMG_0225.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/17f3fSdV6N405td_TEKnHx0QvqrEo4yEi"
+        },
+        {
+          "id": "1Y31RtbdIJGDOO3guAm0kZtIJqxhKYuzA",
+          "name": "IMG_0227.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1Y31RtbdIJGDOO3guAm0kZtIJqxhKYuzA"
+        },
+        {
+          "id": "1YoMXExFzTtv8CJRyK86pHsc9vmG9gSHJ",
+          "name": "IMG_0230.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1YoMXExFzTtv8CJRyK86pHsc9vmG9gSHJ"
+        },
+        {
+          "id": "1SMMtX12sEGDxUFzsLbvkR6C8NYyb2tSt",
+          "name": "IMG_0231.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1SMMtX12sEGDxUFzsLbvkR6C8NYyb2tSt"
+        },
+        {
+          "id": "1l2AR47L47DwlKkB7hPWsT_n1w_6fHhl9",
+          "name": "IMG_0233.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1l2AR47L47DwlKkB7hPWsT_n1w_6fHhl9"
+        },
+        {
+          "id": "1Jj03VL-dywhe54mOZtcEsfKxMPchHJrr",
+          "name": "UABQ0565.jpg",
+          "mimeType": "image/jpeg",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1Jj03VL-dywhe54mOZtcEsfKxMPchHJrr"
         }
       ]
     },
-    "music": []
+    "music": [
+      {
+        "id": "1_gGsy1H_0uuhzB3qkcxDN8gw0DSjawy3",
+        "name": "ssstik.io_1794252773461.mp3",
+        "mimeType": "audio/mpeg",
+        "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1_gGsy1H_0uuhzB3qkcxDN8gw0DSjawy3"
+      }
+    ]
   },
   "ref-0067d": {
     "video": {
