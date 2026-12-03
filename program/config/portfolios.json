@@ -336,6 +336,87 @@
         "zemin-iyilestirilmis.glb"
       ],
       "roundImage": "./covers/998d-yuvarlak-c8bbc9ede990.jpg"
+    },
+    "ref-065v": {
+      "ref": "065v",
+      "location": "Beylikdüzü - Gürpınar · 5+2",
+      "details": "",
+      "driveFolderId": "1hv-YXDCu0IQ2lzgHJih5u3PJgOWLbVaY",
+      "floors": {
+        "1-kat-iyilestirilmis.glb": {
+          "driveModelId": "local-f63c9504ad9e3e7e441a45fd",
+          "panoramaPhotos": [
+            {
+              "id": "local-c31865bf8a699f5b70f1349f",
+              "sourceName": "IMG_20261202_124639_00_005.jpg",
+              "title": "IMG_20261202_124639_00_005",
+              "url": "./360/065v/1-kat-iyilestirilmis/local-c31865bf8a699f5b70f1349f-6aeadd21918c.jpg",
+              "thumbnailUrl": "./360/065v/1-kat-iyilestirilmis/local-c31865bf8a699f5b70f1349f-6aeadd21918c.jpg"
+            },
+            {
+              "id": "local-e43391dc6dddbb7a0ecb8993",
+              "sourceName": "IMG_20261202_124659_00_006.jpg",
+              "title": "IMG_20261202_124659_00_006",
+              "url": "./360/065v/1-kat-iyilestirilmis/local-e43391dc6dddbb7a0ecb8993-73dcfe936aef.jpg",
+              "thumbnailUrl": "./360/065v/1-kat-iyilestirilmis/local-e43391dc6dddbb7a0ecb8993-73dcfe936aef.jpg"
+            }
+          ],
+          "panoramas": []
+        },
+        "bodrum-iyilestirilmis.glb": {
+          "driveModelId": "local-12efcf1ab85136c745ba81d2",
+          "panoramaPhotos": [
+            {
+              "id": "local-9642140cfffed954b7133a3d",
+              "sourceName": "IMG_20261202_124524_00_003.jpg",
+              "title": "IMG_20261202_124524_00_003",
+              "url": "./360/065v/bodrum-iyilestirilmis/local-9642140cfffed954b7133a3d-5149b08c4b49.jpg",
+              "thumbnailUrl": "./360/065v/bodrum-iyilestirilmis/local-9642140cfffed954b7133a3d-5149b08c4b49.jpg"
+            }
+          ],
+          "panoramas": []
+        },
+        "zemin-kat-iyilestirilmis.glb": {
+          "driveModelId": "local-c8c8eae32c4c7df5a75b5e71",
+          "panoramaPhotos": [
+            {
+              "id": "local-8741aabb87c21448b255a2b7",
+              "sourceName": "IMG_20261202_124410_00_001.jpg",
+              "title": "IMG_20261202_124410_00_001",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-8741aabb87c21448b255a2b7-e6be3577da93.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-8741aabb87c21448b255a2b7-e6be3577da93.jpg"
+            },
+            {
+              "id": "local-d7d3c4a9881dec179032d38f",
+              "sourceName": "IMG_20261202_124431_00_002.jpg",
+              "title": "IMG_20261202_124431_00_002",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-d7d3c4a9881dec179032d38f-953ff87f072d.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-d7d3c4a9881dec179032d38f-953ff87f072d.jpg"
+            },
+            {
+              "id": "local-4e5c1b6f83e5f08ea8567e59",
+              "sourceName": "IMG_20261202_124619_00_004.jpg",
+              "title": "IMG_20261202_124619_00_004",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-4e5c1b6f83e5f08ea8567e59-a65e4d01a377.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-4e5c1b6f83e5f08ea8567e59-a65e4d01a377.jpg"
+            },
+            {
+              "id": "local-fb8c18e6d1993d6d4ab033aa",
+              "sourceName": "IMG_20261202_125037_00_007.jpg",
+              "title": "IMG_20261202_125037_00_007",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-fb8c18e6d1993d6d4ab033aa-ad837236f21d.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-fb8c18e6d1993d6d4ab033aa-ad837236f21d.jpg"
+            }
+          ],
+          "panoramas": []
+        }
+      },
+      "activeFloors": [
+        "1-kat-iyilestirilmis.glb",
+        "bodrum-iyilestirilmis.glb",
+        "zemin-kat-iyilestirilmis.glb"
+      ],
+      "musicUrl": "./audio/065v-38586ceeb5c9.mp3"
     }
   }
 }
