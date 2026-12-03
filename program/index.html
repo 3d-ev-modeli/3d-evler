@@ -501,7 +501,125 @@ button, .open {
 #portfolioRoundFaces.playing > video { transform:rotateY(0deg); pointer-events:auto; cursor:pointer; }
 #roundTestPlay { width:28px; height:28px; padding:0; margin:0; border:0; border-radius:0; background:transparent; color:#d51011; font-size:20px; font-weight:700; box-shadow:none; display:grid; place-items:center; }
 #tour.inactive-portfolio #portfolioRound { display:none !important; }
-</style></head>
+</style>
+<style id="price-shine-effect">
+
+#portfolioPrice {
+    isolation: isolate;
+}
+
+#portfolioPrice::after {
+    content: attr(data-shine);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: transparent;
+    text-shadow: none;
+    background: linear-gradient(
+        105deg,
+        transparent 42%,
+        rgba(255,245,205,.95) 50%,
+        transparent 58%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: priceShine 10s linear infinite;
+}
+
+@keyframes priceShine {
+    0%, 90% { background-position: 100% 0; }
+    100% { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #portfolioPrice::after {
+        animation: none;
+        display: none;
+    }
+}
+
+</style>
+
+
+<style id="round-equalizer-style">
+#roundEqualizer {
+    width:28px;
+    height:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    cursor:pointer;
+    background:transparent;
+    padding:0;
+    margin:0;
+    border:0;
+}
+#roundEqualizer[hidden] {
+    display:none !important;
+}
+#roundEqualizer span {
+    display:block;
+    width:3px;
+    height:4px;
+    border-radius:2px;
+    background:#d51011;
+}
+</style>
+
+
+<style id="metallic-price-style">
+#portfolioPrice {
+    color: #d51011;
+    background: linear-gradient(
+        180deg,
+        #ff6565 0%,
+        #ef3030 25%,
+        #d51011 48%,
+        #a90810 85%,
+        #8d0710 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.35px #8f1118;
+    text-shadow: none;
+    filter: drop-shadow(0 1px 0 #790910)
+            drop-shadow(0 2px 3px #00000030);
+}
+
+#portfolioPrice::after {
+    -webkit-text-stroke: 0;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+</style>
+
+
+<style id="round-play-effect">
+#roundTestPlay:not([hidden]) {
+    animation: roundPlayHint 4s ease-in-out infinite;
+}
+@keyframes roundPlayHint {
+    0%,65%,100% {
+        transform:scale(1);
+        filter:none;
+    }
+    78% {
+        transform:scale(1.17);
+        filter:drop-shadow(0 0 4px #d5101188);
+    }
+}
+#portfolioRound:has(.playing) #roundTestPlay {
+    animation:none;
+}
+@media(prefers-reduced-motion:reduce) {
+    #roundTestPlay { animation:none !important; }
+}
+</style>
+</head>
 
 <body>
 
@@ -870,6 +988,49 @@ function videoTarget(value) {
 const photosButton = document.getElementById("photosOpenButton");
 const photosDialog = document.getElementById("photosDialog");
 const photosFrame = document.getElementById("photosFrame");
+
+
+const sharedMediaAvailability = {};
+try {
+    const mediaResponse = await fetch(
+        new URL("config/multimedya.json", location.href),
+        {cache:"no-store"}
+    );
+
+    if (mediaResponse.ok) {
+        const mediaData = await mediaResponse.json();
+
+        for (const [ref, record] of Object.entries(mediaData)) {
+            const m = ref.match(/^ref-0*(\d+)([vd])$/i);
+            if (!m) continue;
+
+            const key = "ref-" + Number(m[1]) + m[2];
+            sharedMediaAvailability[key] = {};
+
+            for (const kind of ["video", "photos", "drone"]) {
+                sharedMediaAvailability[key][kind] =
+                    (record[kind]?.files || []).some(f => !!f.url);
+            }
+        }
+    }
+} catch (e) {
+    console.warn("Medya listesi okunamadi", e);
+}
+
+
+function sharedMediaUrl(ref, kind) {
+    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
+    if (!match) return "";
+    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
+    if (!sharedMediaAvailability[key]?.[kind]) return "";
+    const url = new URL("medya.html", location.href);
+    url.searchParams.set("ref", key);
+    url.searchParams.set("type", kind);
+    return url.href;
+}
+
+let sharedVideoUrl = "";
+
 let activePhotos = null;
 
 photosButton.addEventListener("click", () => {
@@ -893,16 +1054,18 @@ photosDialog.addEventListener("close", () => {
 function applyVideo(folder, name) {
   closeVideo(false);
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
-  activePhotos = detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
+  activePhotos = sharedMediaUrl(ref, "photos") || detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
   activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
-  activeDrone = detailTarget(droneLinks[ref]);
+  activeDrone = sharedMediaUrl(ref, "drone") || detailTarget(droneLinks[ref]);
   droneButton.hidden = !activeDrone;
   activeLocation = locationTarget(locationLinks[ref]);
   locationButton.hidden = !activeLocation;
   const price = document.getElementById("portfolioPrice");
   price.textContent = displayPrice(prices[ref]);
+  price.dataset.shine = price.textContent;
   price.hidden = !price.textContent;
-  videoButton.hidden = !videoTarget(activeVideoUrl);
+  sharedVideoUrl = sharedMediaUrl(ref, "video");
+  videoButton.hidden = !sharedVideoUrl && !videoTarget(activeVideoUrl);
   closeDetail();
   activeDetail = detailTarget(detailLinks[ref]);
   detailButton.hidden = !activeDetail;
@@ -955,7 +1118,7 @@ function closeVideo(allowMusicGesture = true) {
 }
 
 function openVideo() {
-  const target = videoTarget(activeVideoUrl);
+  const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
   portfolioReport("video");
   closePanorama();
@@ -1230,36 +1393,17 @@ async function startMusic() {
   }
 }
 function applyMusic(folder, name) {
-  if (tourClosed) return;
-  // Only this portfolio (or its floor) supplies the track; never use a shared fallback.
-  const url = musicUrl(getPortfolioConfig(folder, name).musicUrl);
-  musicControls.hidden = !url;
-  if (backgroundMusic.dataset.url === url) return; // Keep playback/pause across floors.
   ++musicRequest;
   musicNeedsGesture = false;
   backgroundMusic.pause();
-  backgroundMusic.dataset.url = url;
+  backgroundMusic.removeAttribute("src");
+  delete backgroundMusic.dataset.url;
+  backgroundMusic.load();
+  musicControls.hidden = true;
   musicMessage.textContent = "";
-  if (!url) {
-    backgroundMusic.removeAttribute("src");
-    backgroundMusic.load();
-    syncMusicControl();
-    return;
-  }
-  backgroundMusic.src = url;
-  backgroundMusic.loop = true;
-  backgroundMusic.autoplay = false;
-  backgroundMusic.muted = false;
-  backgroundMusic.volume = 0.05;
-  syncMusicControl();
-  musicNeedsGesture = true;
 }
 function resumeMusicOnGesture(event) {
-  if (tourClosed || videoIsOpen || locationDialog.open || event.target.closest?.("#tourClose, #portfolioActions, #lightingComparison, #portfolioRound")) return;
-  if (document.getElementById("portfolioRoundFaces")?.classList.contains("playing")) return;
-  if (!musicNeedsGesture || !backgroundMusic.dataset.url) return;
-  musicNeedsGesture = false;
-  void startMusic();
+  return;
 }
 // Start inside a trusted interaction without blocking model rotation, pan or zoom.
 tour.addEventListener("pointerdown", resumeMusicOnGesture, { passive: true });
@@ -2727,6 +2871,187 @@ if (!tourClosed && file && isGLB(file)) {
  document.getElementById('tourClose')?.addEventListener('click',leave);
  }catch(error){console.warn('Yuvarlak medya yüklenemedi',error);}
 })();
-</script></body>
+</script>
+<script id="round-equalizer-script">
+(()=>{
+    const video = document.getElementById("roundTestVideo");
+    const play = document.getElementById("roundTestPlay");
+    const faces = document.getElementById("portfolioRoundFaces");
+
+    const eq = document.createElement("button");
+    eq.id = "roundEqualizer";
+    eq.type = "button";
+    eq.hidden = true;
+    eq.setAttribute("aria-label", "Videoyu durdur");
+
+    for(let i=0;i<5;i++){
+        eq.appendChild(document.createElement("span"));
+    }
+
+    play.after(eq);
+
+    const bars = [...eq.children];
+    let audioContext, analyser, source, data;
+    let frame = 0;
+    let duckingMusic, musicGain;
+    let musicSession = 0;
+    let lastVoice = 0;
+
+    async function startDucking(){
+        const session = ++musicSession;
+        if(!audioContext || !analyser) return;
+        try {
+            const ref = new URLSearchParams(location.search).get("villa");
+            const res = await fetch("./config/portfolios.json");
+            if(!res.ok) return;
+            const config = await res.json();
+            const raw = config.villas?.[ref]?.musicUrl;
+            if(!raw) return;
+            const url = new URL(raw,location.href);
+            if(url.origin !== location.origin) return;
+            const response = await fetch(url.href);
+            if(!response.ok) return;
+            const buffer = await audioContext.decodeAudioData(
+                await response.arrayBuffer()
+            );
+            if(session !== musicSession || video.paused) return;
+
+            duckingMusic = audioContext.createBufferSource();
+            musicGain = audioContext.createGain();
+            duckingMusic.buffer = buffer;
+            duckingMusic.loop = true;
+            musicGain.gain.value = 0;
+            duckingMusic.connect(musicGain);
+            musicGain.connect(audioContext.destination);
+            duckingMusic.start();
+            lastVoice = performance.now();
+        } catch(e){
+            console.warn("Fon muzigi:",e);
+        }
+    }
+
+    function updateDucking(){
+        if(!analyser || !musicGain) return;
+        const wave = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(wave);
+        let sum = 0;
+        for(const x of wave) sum += x*x;
+        const rms = Math.sqrt(sum/wave.length);
+        const now = performance.now();
+        if(rms > 0.018) lastVoice = now;
+        const target = now-lastVoice < 650 ? 0.05 : 0.12;
+        musicGain.gain.setTargetAtTime(
+            target,audioContext.currentTime,
+            target === 0.05 ? 0.08 : 0.4
+        );
+    }
+
+    function stopDucking(){
+        ++musicSession;
+        if(duckingMusic && musicGain){
+            const now = audioContext.currentTime;
+            musicGain.gain.cancelScheduledValues(now);
+            musicGain.gain.setTargetAtTime(0,now,0.06);
+            try { duckingMusic.stop(now+0.3); } catch {}
+            duckingMusic = null;
+            musicGain = null;
+        }
+    }
+
+
+    function reset(){
+        bars.forEach(b=>b.style.height="4px");
+    }
+
+    function prepare(){
+        try {
+            if(!audioContext){
+                const Audio = window.AudioContext ||
+                              window.webkitAudioContext;
+                if(!Audio) return;
+
+                const url = new URL(video.currentSrc || video.src, location.href);
+                if(url.origin !== location.origin) return;
+
+                audioContext = new Audio();
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                analyser.smoothingTimeConstant = 0.65;
+
+                source = audioContext.createMediaElementSource(video);
+                source.connect(audioContext.destination);
+                source.connect(analyser);
+
+                data = new Uint8Array(analyser.frequencyBinCount);
+            }
+
+            audioContext.resume().catch(()=>{});
+        } catch(error){
+            console.warn("Equalizer:", error);
+        }
+    }
+
+    function draw(){
+        frame = 0;
+
+        if(video.paused || video.ended ||
+           !faces.classList.contains("playing")){
+            eq.hidden = true;
+            reset();
+            return;
+        }
+
+        if(analyser && !video.muted && video.volume > 0){
+            analyser.getByteFrequencyData(data);
+            const ranges = [[1,3],[3,6],[6,12],[12,24],[24,48]];
+
+            ranges.forEach(([a,b],i)=>{
+                let sum=0;
+                for(let j=a;j<b;j++) sum+=data[j];
+                const level=sum/(b-a)/255;
+                bars[i].style.height =
+                    (4+level*18)+"px";
+            });
+        } else {
+            reset();
+        }
+
+        updateDucking();
+        frame=requestAnimationFrame(draw);
+    }
+
+    function start(){
+        stopDucking();
+        eq.hidden=false;
+        prepare();
+        startDucking();
+
+        if(frame) cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(draw);
+    }
+
+    function stop(){
+        stopDucking();
+        if(frame) cancelAnimationFrame(frame);
+        frame=0;
+        eq.hidden=true;
+        reset();
+    }
+
+    video.addEventListener("playing",start);
+    video.addEventListener("pause",stop);
+    video.addEventListener("ended",stop);
+    video.addEventListener("emptied",stop);
+    video.addEventListener("error",stop);
+
+    eq.addEventListener("click",()=>video.click());
+
+    play.addEventListener("click",()=>{
+        if(audioContext) audioContext.resume().catch(()=>{});
+    });
+})();
+</script>
+
+</body>
 </html>
 

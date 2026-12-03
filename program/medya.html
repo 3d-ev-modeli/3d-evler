@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portföy Medya</title>
+<style>
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:#111;
+    color:white;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+#player {
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+}
+header {
+    height:48px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 14px;
+    background:#fff;
+    color:#444;
+}
+button {
+    border:0;
+    cursor:pointer;
+    border-radius:7px;
+    padding:9px 14px;
+    font-size:14px;
+}
+#close {
+    background:#444;
+    color:#fff;
+}
+#stage {
+    flex:1;
+    min-height:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    touch-action:pan-y;
+}
+#stage.gallery img {
+    width:min(100vw,calc((100dvh - 96px)*9/16));
+    aspect-ratio:9/16;
+    object-fit:cover;
+    object-position:center;
+    user-select:none;
+    -webkit-user-drag:none;
+}
+#stage video {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+footer {
+    height:48px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:25px;
+}
+footer button {
+    background:transparent;
+    color:white;
+    font-size:24px;
+    padding:3px 16px;
+}
+footer button:disabled {
+    opacity:.25;
+}
+#counter {
+    min-width:65px;
+    text-align:center;
+    font-size:13px;
+}
+
+#stage, #stage img, #stage video {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+#stage img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+</style>
+</head>
+<body>
+<div id="player">
+<header>
+    <span id="heading">Portföy</span>
+    <button id="close">Kapat ×</button>
+</header>
+<div id="stage"></div>
+<footer>
+    <button id="prev" aria-label="Önceki">&#10094;</button>
+    <span id="counter">0 / 0</span>
+    <button id="next" aria-label="Sonraki">&#10095;</button>
+</footer>
+</div>
+<audio id="music" loop preload="none"></audio>
+<script>
+const stage = document.getElementById("stage");
+const music = document.getElementById("music");
+const counter = document.getElementById("counter");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
+
+let items = [];
+let mode = "gallery";
+let index = 0;
+let current = null;
+let switchingMedia = false;
+let touchX = 0;
+let touchY = 0;
+
+function release(){
+    if(current instanceof HTMLVideoElement){
+        current.pause();
+        current.removeAttribute("src");
+        current.load();
+    }
+    stage.replaceChildren();
+    current = null;
+}
+
+function show(i){
+    if(i < 0 || i >= items.length) return;
+    switchingMedia = true;
+    release();
+    index = i;
+    counter.textContent = (index+1)+" / "+items.length;
+    prev.disabled = index === 0;
+    next.disabled = index === items.length-1;
+
+    stage.classList.toggle("gallery",mode === "gallery");
+
+    if(mode === "gallery"){
+        music.pause();
+        current = document.createElement("img");
+        current.draggable = false;
+        current.alt = "Portföy fotoğrafı";
+        current.src = items[index].url;
+    }else{
+        current = document.createElement("video");
+        current.playsInline = true;
+        current.controls = true;
+        current.muted = mode === "muted" || mode === "legacy_video";
+        current.disablePictureInPicture = true;
+        current.setAttribute("controlslist",
+            "nodownload noremoteplayback");
+        current.src = items[index].url;
+
+        current.addEventListener("playing",()=>{
+            switchingMedia = false;
+            if(mode === "muted" && music.getAttribute("src")){
+                music.play().catch(()=>{});
+            }
+        });
+
+        current.addEventListener("pause",()=>{
+            if(!switchingMedia) music.pause();
+        });
+
+        current.addEventListener("ended",()=>{
+            if(index < items.length-1) show(index+1);
+            else music.pause();
+        });
+    }
+
+    stage.appendChild(current);
+
+    if(current instanceof HTMLVideoElement){
+        current.play().catch(()=>{});
+    }
+}
+
+function loadMedia(record){
+    release();
+    music.pause();
+    music.removeAttribute("src");
+    items = record.files || [];
+    mode = record.mode || "gallery";
+
+    document.getElementById("heading").textContent =
+        record.title || "Portföy";
+
+    if(mode === "muted" && record.music){
+        music.src = record.music;
+    }
+
+    if(items.length) show(0);
+    else {
+        counter.textContent = "0 / 0";
+        prev.disabled = next.disabled = true;
+        stage.textContent = "Medya bulunamadı.";
+    }
+}
+
+prev.onclick = ()=>show(index-1);
+next.onclick = ()=>show(index+1);
+
+stage.addEventListener("touchstart",e=>{
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+},{passive:true});
+
+stage.addEventListener("touchend",e=>{
+    const dx = e.changedTouches[0].clientX-touchX;
+    const dy = e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5){
+        show(index+(dx<0?1:-1));
+    }
+},{passive:true});
+
+document.addEventListener("keydown",e=>{
+    if(e.target instanceof HTMLVideoElement) return;
+    if(e.key === "ArrowLeft") show(index-1);
+    if(e.key === "ArrowRight") show(index+1);
+});
+
+stage.addEventListener("contextmenu",e=>e.preventDefault());
+stage.addEventListener("dragstart",e=>e.preventDefault());
+
+document.getElementById("close").onclick = ()=>{
+    release();
+    music.pause();
+    if(window.parent !== window){
+        window.parent.postMessage(
+            {type:"portfolio-media-close"},location.origin
+        );
+    }else if(history.length>1){
+        history.back();
+    }else{
+        stage.textContent = "Sunum kapatıldı.";
+    }
+};
+
+window.addEventListener("pagehide",()=>{
+    release();
+    music.pause();
+});
+
+window.loadMedia = loadMedia;
+</script>
+
+<script id="media-data-loader">
+(async()=>{
+    const params = new URLSearchParams(location.search);
+
+    function canonical(value){
+        const m = String(value || "")
+            .match(/^(?:ref-)?0*(\d+)([vd])$/i);
+        return m ? Number(m[1])+m[2].toLowerCase() : "";
+    }
+
+    const ref = canonical(params.get("ref"));
+    const type = params.get("type");
+
+    if(!ref || !["video","photos","drone"].includes(type)){
+        return;
+    }
+
+    try {
+        const res = await fetch(
+            "./config/multimedya.json",
+            {cache:"no-store"}
+        );
+
+        if(!res.ok) throw new Error("Medya listesi bulunamadi");
+
+        const data = await res.json();
+
+        const key = Object.keys(data).find(
+            k=>canonical(k)===ref
+        );
+
+        const record = data[key];
+
+        if(!record) throw new Error("Portfoy bulunamadi");
+
+        const selected = record[type];
+
+        const titles = {
+            video:"Video",
+            photos:"Fotograflar",
+            drone:"Drone"
+        };
+
+        loadMedia({
+            title:titles[type],
+            mode:selected.mode,
+            files:selected.files.filter(f=>f.url),
+            music:record.music?.[0]?.url || ""
+        });
+
+    } catch(error){
+        document.getElementById("stage").textContent =
+            error.message;
+    }
+})();
+</script>
+
+<script id="media-protection">
+(()=>{
+    let timer;
+
+    const shield = document.createElement("div");
+    shield.style.cssText =
+        "position:fixed;inset:0;background:#000;" +
+        "z-index:99999;display:none;align-items:center;" +
+        "justify-content:center;color:#fff;text-align:center;" +
+        "font:16px Arial;padding:20px";
+
+    shield.textContent = "Medya indirme korumasi";
+    document.body.appendChild(shield);
+
+    function protect(event){
+        event.preventDefault();
+        shield.style.display = "flex";
+        clearTimeout(timer);
+
+        timer = setTimeout(()=>{
+            shield.style.display = "none";
+        },1800);
+    }
+
+    document.addEventListener("contextmenu",protect);
+
+    document.addEventListener("keydown",event=>{
+        if((event.ctrlKey || event.metaKey) &&
+            event.key.toLowerCase() === "s"){
+            protect(event);
+        }
+    });
+})();
+</script>
+</body>
+</html>
