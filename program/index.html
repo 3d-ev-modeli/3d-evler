@@ -1654,14 +1654,17 @@ function createPanoramaBadgeTexture(){
   canvas.width=512;
   canvas.height=256;
   const ctx=canvas.getContext("2d");
-  ctx.shadowColor="#5bb4ff";
-  ctx.shadowBlur=26;
-  ctx.fillStyle="#1677e8";
+  ctx.shadowColor="#00d9ff";
+  ctx.shadowBlur=42;
+  ctx.fillStyle="#087ee8";
   ctx.beginPath();
-  ctx.roundRect(18,18,476,220,92);
+  ctx.roundRect(12,12,488,232,98);
   ctx.fill();
+  ctx.strokeStyle="#6ff1ff";
+  ctx.lineWidth=22;
+  ctx.stroke();
   ctx.strokeStyle="#ffffff";
-  ctx.lineWidth=12;
+  ctx.lineWidth=10;
   ctx.stroke();
   ctx.fillStyle="#ffffff";
   ctx.font="bold 118px Segoe UI, Arial";
@@ -1768,11 +1771,11 @@ function setupModelFeatures(folder, name, size) {
 
     if (Array.isArray(pano.position) && pano.position.length === 3) {
       const marker = new THREE.Group();
-      const radius = Math.max(size.length() * 0.014, 0.055);
+      const radius = Math.max(size.length() * 0.016, 0.065);
 
       // Tek, küçük 360° etiketi: zemine paralel; ayrı yuvarlak taban/halka yok.
       const hitTarget = new THREE.Mesh(
-        new THREE.SphereGeometry(radius * 0.9, 18, 14),
+        new THREE.SphereGeometry(radius * 1.2, 18, 14),
         new THREE.MeshBasicMaterial({ color: 0x078fa9, transparent: true, opacity: 0.001, depthTest: false })
       );
       hitTarget.position.y = radius * 0.12;
@@ -1781,7 +1784,7 @@ function setupModelFeatures(folder, name, size) {
       marker.add(hitTarget);
 
       const badge = new THREE.Mesh(
-        new THREE.PlaneGeometry(radius * 0.92, radius * 0.46),
+        new THREE.PlaneGeometry(radius * 1.45, radius * 0.725),
         new THREE.MeshBasicMaterial({
           map: createPanoramaBadgeTexture(),
           transparent: true,
@@ -2118,7 +2121,7 @@ function animate() {
     animatedPanoramaGroups.forEach(marker => {
       marker.position.y = marker.userData.baseY +
         Math.sin(t * 2.1 + marker.userData.phase) * marker.userData.floatHeight;
-      const pulse = 1 + 0.035 * (1 + Math.sin(t * 2.1 + marker.userData.phase));
+      const pulse = 1 + 0.06 * (1 + Math.sin(t * 2.1 + marker.userData.phase));
       marker.scale.setScalar(pulse);
     });
   }

@@ -45,9 +45,12 @@ button {
     top:8px;
     right:12px;
     margin:0;
-    background:#176b43;
+    background:#087e9c;
+    box-shadow:0 0 0 2px #ffffffdd,0 0 16px #00d9ffbb;
     color:#fff;
-    font-size:12px;
+    font-size:14px;
+    padding:11px 17px;
+    font-weight:700;
 }
 html.embedded body header,
 body.embedded header,
@@ -128,7 +131,7 @@ if (new URLSearchParams(location.search).get("embed") === "1") {
     <button id="next" aria-label="Sonraki">&#10095;</button>
 </footer>
 </div>
-<button id="musicStart" type="button" hidden>♫ Müzik</button>
+<button id="musicStart" type="button" hidden>♫ Müziği Başlat</button>
 <audio id="music" loop preload="none"></audio>
 <script>
 const stage = document.getElementById("stage");
