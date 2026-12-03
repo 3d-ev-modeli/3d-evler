@@ -364,9 +364,10 @@ button, .open {
 #locationFrame { border:0; width:100%; height:calc(100% - 50px); margin-top:50px; }
 #detailDialog, #videoDialog { border:0; padding:0; border-radius:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; box-sizing:border-box; }
 #detailDialog::backdrop { background:#000b; }
+#detailDialog { overscroll-behavior:contain; touch-action:pan-x pan-y pinch-zoom; }
 #detailHeader, #videoHeader { height:50px; box-sizing:border-box; padding:0 12px; margin:0; display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; color:#555; }
 #detailClose, #videoClose { margin:0; padding:10px 14px; background:#176b43; color:#fff; font-size:14px; }
-#detailFrame { width:100%; height:calc(100% - 50px); border:0; display:block; }
+#detailFrame { width:100%; height:calc(100% - 50px); border:0; display:block; overscroll-behavior:contain; touch-action:pan-x pan-y pinch-zoom; }
 #videoContent { width:100%; height:calc(100% - 50px); aspect-ratio:auto; }
 #videoContent video { object-fit:contain; }
 #videoSourceLink { display:none; }
@@ -943,6 +944,9 @@ function detailTarget(value) {
 }
 function closeDetail() { if (detailDialog.open) detailDialog.close(); detailFrame.removeAttribute("src"); }
 document.getElementById("detailClose").addEventListener("click", closeDetail);
+// Keep mobile zoom/back gestures inside the catalog preview. The visible
+// Kapat button remains the deliberate way to return to the model.
+detailDialog.addEventListener("cancel", event => event.preventDefault());
 detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url; });
 const videoButton = document.getElementById("videoOpenButton");
 const videoDialog = document.getElementById("videoDialog");
@@ -2926,6 +2930,7 @@ if (!tourClosed && file && isGLB(file)) {
  video.src=assets[clipIndex];video.hidden=false;btn.hidden=false;faces.classList.add('has-video');
  let playing=false, resumeMusic=false;
  const music=document.getElementById('backgroundMusic');
+ video.volume=1;
  function stop(){
   if(!playing)return;
   playing=false;video.dataset.roundPlaylistActive='false';video.pause();clipIndex=0;if(video.src!==new URL(assets[0],location.href).href){video.src=assets[0];video.load();}faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');
@@ -3016,7 +3021,7 @@ if (!tourClosed && file && isGLB(file)) {
         const rms = Math.sqrt(sum/wave.length);
         const now = performance.now();
         if(rms > 0.018) lastVoice = now;
-        const target = now-lastVoice < 650 ? 0.05 : 0.12;
+        const target = now-lastVoice < 650 ? 0.05 : 0.16;
         musicGain.gain.setTargetAtTime(
             target,audioContext.currentTime,
             target === 0.05 ? 0.08 : 0.4

@@ -13,6 +13,7 @@ body {
     font-family:"Segoe UI",Arial,sans-serif;
 }
 #player {
+    position:relative;
     height:100dvh;
     display:flex;
     flex-direction:column;
@@ -38,6 +39,19 @@ button {
     background:#444;
     color:#fff;
 }
+#musicStart {
+    position:absolute;
+    z-index:10;
+    top:8px;
+    right:12px;
+    margin:0;
+    background:#176b43;
+    color:#fff;
+    font-size:12px;
+}
+html.embedded body header,
+body.embedded header,
+body.embedded #close { display:none !important; }
 #stage {
     flex:1;
     min-height:0;
@@ -96,6 +110,12 @@ footer button:disabled {
 </style>
 </head>
 <body>
+<script>
+if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.documentElement.classList.add("embedded");
+    document.body.classList.add("embedded");
+}
+</script>
 <div id="player">
 <header>
     <span id="heading">Portföy</span>
@@ -108,6 +128,7 @@ footer button:disabled {
     <button id="next" aria-label="Sonraki">&#10095;</button>
 </footer>
 </div>
+<button id="musicStart" type="button" hidden>♫ Müzik</button>
 <audio id="music" loop preload="none"></audio>
 <script>
 const stage = document.getElementById("stage");
@@ -123,6 +144,16 @@ let current = null;
 let switchingMedia = false;
 let touchX = 0;
 let touchY = 0;
+
+function startMusic(){
+    if(!music.getAttribute("src")) return;
+    music.volume = 0.08;
+    music.play().then(()=>{
+        document.getElementById("musicStart").hidden = true;
+    }).catch(()=>{
+        document.getElementById("musicStart").hidden = false;
+    });
+}
 
 function release(){
     if(current instanceof HTMLVideoElement){
@@ -146,7 +177,7 @@ function show(i){
     stage.classList.toggle("gallery",mode === "gallery");
 
     if(mode === "gallery"){
-        music.pause();
+        startMusic();
         current = document.createElement("img");
         current.draggable = false;
         current.alt = "Portföy fotoğrafı";
@@ -163,9 +194,7 @@ function show(i){
 
         current.addEventListener("playing",()=>{
             switchingMedia = false;
-            if(mode === "muted" && music.getAttribute("src")){
-                music.play().catch(()=>{});
-            }
+            if(mode === "muted") startMusic();
         });
 
         current.addEventListener("pause",()=>{
@@ -195,8 +224,9 @@ function loadMedia(record){
     document.getElementById("heading").textContent =
         record.title || "Portföy";
 
-    if(mode === "muted" && record.music){
+    if(record.music){
         music.src = record.music;
+        music.volume = 0.08;
     }
 
     if(items.length) show(0);
@@ -245,6 +275,7 @@ document.getElementById("close").onclick = ()=>{
         stage.textContent = "Sunum kapatıldı.";
     }
 };
+document.getElementById("musicStart").onclick = startMusic;
 
 window.addEventListener("pagehide",()=>{
     release();
