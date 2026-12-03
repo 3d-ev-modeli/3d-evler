@@ -794,6 +794,21 @@ function closeTour() {
   try {
     if (window.top.location.origin === location.origin) host = window.top;
   } catch { /* Cross-origin embeds retain the local closed screen. */ }
+  const returnTo = new URLSearchParams(location.search).get("returnTo");
+  if (returnTo) {
+    try {
+      const target = new URL(returnTo);
+      const allowedPdfIds = new Set([
+        "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe",
+        "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"
+      ]);
+      const match = target.pathname.match(/^\/file\/([^/]+)\/preview$/);
+      if (target.origin === "https://drive.google.com" && match && allowedPdfIds.has(match[1])) {
+        host.location.replace(target.href);
+        return;
+      }
+    } catch { /* Invalid return links fall back to browser history. */ }
+  }
   if (host.history.length > 1) host.history.back();
 }
 
