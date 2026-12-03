@@ -578,7 +578,8 @@ button, .open {
 #footer { padding:5px 12px 8px; }
 .footer-line { display:none; }
 .footer-subtitle { margin:0; }
-@media (max-width:600px) { #tourClose { top:4px; right:10px; } #footer { padding-bottom:6px; } }
+@media (max-width:600px) { #footer { padding-bottom:6px; } }
+#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; }
 </style>
 
 
@@ -3032,6 +3033,24 @@ if (!tourClosed && file && isGLB(file)) {
 })();
 </script>
 
+<script id="v6-close-position">
+(() => {
+  const tour = document.getElementById('tour');
+  const viewer = document.getElementById('viewer');
+  const round = document.getElementById('portfolioRound');
+  const close = document.getElementById('tourClose');
+  function alignClose() {
+    if (tour.hidden) return;
+    const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
+    const roundTop = parseFloat(getComputedStyle(round).top) || 19;
+    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
+  }
+  const observer = new ResizeObserver(alignClose);
+  [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
+  window.addEventListener('resize', alignClose);
+  alignClose();
+})();
+</script>
 </body>
 </html>
 
