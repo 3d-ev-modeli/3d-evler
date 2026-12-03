@@ -52,8 +52,8 @@ canvas {
 }
 
 #propertyTitle .location-line {
-  font-size: 16px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -357,7 +357,7 @@ button, .open {
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
-#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; color:#d51011; font:700 clamp(18px,4vw,24px) Arial,sans-serif; font-variant-numeric:tabular-nums; pointer-events:none; max-width:calc(100% - 110px); text-shadow:0 1px 2px rgba(0,0,0,.20); }
+#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; display:inline-block; width:max-content; color:transparent; background:linear-gradient(180deg,#ffe4e4 0%,#e64a4a 20%,#a00000 43%,#f02b2b 55%,#760000 78%,#cb1515 100%); -webkit-background-clip:text; background-clip:text; font:700 clamp(18px,4vw,24px) Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none; max-width:calc(100% - 110px); white-space:nowrap; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
 #locationDialog { border:0; padding:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; }
 #locationDialog::backdrop { background:#000b; }
 #locationClose { position:absolute; top:8px; right:12px; z-index:1; }
@@ -522,6 +522,7 @@ button, .open {
     content: attr(data-shine);
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
     color: transparent;
     text-shadow: none;
@@ -561,7 +562,7 @@ button, .open {
 #roundControlRow .eq-left { grid-column:1; grid-row:1; }
 #roundControlRow .eq-right { grid-column:3; grid-row:1; }
 #roundControlRow .eq-side[hidden] { display:none !important; }
-#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d97706; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
 #roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
 #roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
 #roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
@@ -1293,31 +1294,32 @@ function showTitle(name, folder = null) {
   const locationText = String(locationValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const parts = locationText.split(/\s+[-–—|]\s+/).map(part => part.trim()).filter(Boolean);
   const locationLine = parts.length > 1
-    ? parts[0] + " - " + parts.slice(1).join(" ")
-    : locationText.replace(/^(\S+)\s+(.+)$/, "$1 - $2");
+    ? parts[0] + " · " + parts.slice(1).join(" ")
+    : locationText.replace(/^(\S+)\s+(.+)$/, "$1 · $2");
   const location = document.createElement("div");
   location.className = "location-line";
   location.textContent = locationLine.toLocaleUpperCase("tr-TR");
   propertyTitle.appendChild(location);
 
   const kind = String(folder || name || "").match(/\d+([vd])(?:\.[^/]*)?$/i)?.[1]?.toLowerCase();
-  if (kind) {
-    const propertyType = document.createElement("div");
-    propertyType.className = "property-type-line";
-    propertyType.textContent = kind === "d" ? "Satılık Daire" : "Satılık Villa";
-    propertyTitle.appendChild(propertyType);
-  }
-
   const detailText = String(detailsValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const room = detailText.match(/\b\d+\s*\+\s*\d+\b/);
   const rooms = String(cfg.rooms || cfg.roomCount || room?.[0] || "").replace(/\s*\+\s*/g, "+").trim();
   const site = String(cfg.siteName || cfg.site || (room
     ? detailText.replace(room[0], "").replace(/\b(?:müstakil|mustakil|villa|daire|dubleks|tripleks|satılık|satilik)\b/gi, "").replace(/^[\s\-–—|·]+|[\s\-–—|·]+$/g, "").trim()
     : detailText)).trim();
-  const details = document.createElement("div");
-  details.className = "details-line";
-  details.textContent = [site ? niceName(site) : "", rooms].filter(Boolean).join(" - ");
-  propertyTitle.appendChild(details);
+  if (kind) {
+    const propertyType = document.createElement("div");
+    propertyType.className = "property-type-line";
+    const typeLabel = kind === "d" ? "Satılık Daire" : "Satılık Villa";
+    propertyType.textContent = [site ? niceName(site) : "", rooms ? rooms + " " + typeLabel : typeLabel].filter(Boolean).join(" · ");
+    propertyTitle.appendChild(propertyType);
+  } else if (rooms) {
+    const details = document.createElement("div");
+    details.className = "details-line";
+    details.textContent = rooms;
+    propertyTitle.appendChild(details);
+  }
   propertyTitle.hidden = false;
 }
 
