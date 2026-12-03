@@ -10,14 +10,18 @@
     "64v": "https://docs.google.com/document/d/1WWefJboRM6tkrKWuyvLwcX1EUDfahv3d2TRPgqemZKc/edit?usp=sharing",
     "998d": "https://docs.google.com/document/d/1BDyPx7kejGq9Q8vzU0YdZOFPTSLm0a283qTw1ciTldQ/edit?usp=sharing",
     "999d": "",
-    "999v": ""
+    "999v": "",
+    "65v": "https://drive.google.com/file/d/1n9SMlcgsOAEC3xpp9emQvAFD0GgTTx9Q/view"
   },
-  "locations": {},
+  "locations": {
+    "65v": "https://www.google.com/maps/search/?api=1&query=40.97852021808175%2C28.601236083225125"
+  },
   "prices": {
     "64v": "25000000",
     "998d": "5250000",
     "999d": "",
-    "999v": "1000000"
+    "999v": "1000000",
+    "65v": "23500000"
   },
   "webVideos": {
     "64v": "./media/64v-e4d864dedf8ce735.mp4",
