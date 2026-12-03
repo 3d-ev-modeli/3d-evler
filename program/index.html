@@ -545,27 +545,51 @@ button, .open {
 
 <style id="round-equalizer-style">
 #roundEqualizer {
-    width:28px;
+    position:absolute;
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:94px;
     height:28px;
     display:flex;
     align-items:center;
-    justify-content:center;
-    gap:2px;
+    justify-content:space-between;
     cursor:pointer;
     background:transparent;
     padding:0;
     margin:0;
     border:0;
+    z-index:1;
 }
-#roundEqualizer[hidden] {
-    display:none !important;
+#roundTestPlay { position:relative; z-index:2; }
+#roundEqualizer[hidden] { display:none !important; }
+#roundEqualizer .eq-side {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:2px;
+    width:29px;
+    height:28px;
 }
-#roundEqualizer span {
+#roundEqualizer .eq-side span {
     display:block;
     width:3px;
     height:4px;
     border-radius:2px;
-    background:#d51011;
+    background:#d97706;
+    animation:roundEqPulse .72s ease-in-out infinite alternate;
+}
+#roundEqualizer .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#roundEqualizer .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#roundEqualizer .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#roundEqualizer .eq-side span:nth-child(5) { animation-delay:-.43s; }
+#roundEqualizer.audio-reactive .eq-side span { animation:none; }
+@keyframes roundEqPulse {
+    from { height:5px; }
+    to { height:19px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    #roundEqualizer .eq-side span { animation:none; }
 }
 </style>
 
@@ -2884,13 +2908,17 @@ if (!tourClosed && file && isGLB(file)) {
     eq.hidden = true;
     eq.setAttribute("aria-label", "Videoyu durdur");
 
-    for(let i=0;i<5;i++){
-        eq.appendChild(document.createElement("span"));
+    for(let side=0;side<2;side++){
+        const group=document.createElement("span");
+        group.className="eq-side";
+        group.setAttribute("aria-hidden","true");
+        for(let i=0;i<5;i++) group.appendChild(document.createElement("span"));
+        eq.appendChild(group);
     }
 
     play.after(eq);
 
-    const bars = [...eq.children];
+    const bars = [...eq.querySelectorAll(".eq-side span")];
     let audioContext, analyser, source, data;
     let frame = 0;
     let duckingMusic, musicGain;
@@ -2960,6 +2988,7 @@ if (!tourClosed && file && isGLB(file)) {
 
 
     function reset(){
+        eq.classList.remove("audio-reactive");
         bars.forEach(b=>b.style.height="4px");
     }
 
@@ -3005,12 +3034,17 @@ if (!tourClosed && file && isGLB(file)) {
             analyser.getByteFrequencyData(data);
             const ranges = [[1,3],[3,6],[6,12],[12,24],[24,48]];
 
-            ranges.forEach(([a,b],i)=>{
+            const levels = ranges.map(([a,b])=>{
                 let sum=0;
                 for(let j=a;j<b;j++) sum+=data[j];
-                const level=sum/(b-a)/255;
-                bars[i].style.height =
-                    (4+level*18)+"px";
+                return sum/(b-a)/255;
+            });
+            const audible = audioContext?.state === "running" && levels.some(level=>level>0.025);
+            eq.classList.toggle("audio-reactive", audible);
+            levels.forEach((level,i)=>{
+                const height=(4+level*18)+"px";
+                bars[i].style.height=height;
+                bars[9-i].style.height=height;
             });
         } else {
             reset();
