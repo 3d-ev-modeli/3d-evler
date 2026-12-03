@@ -792,9 +792,9 @@ function closeTour() {
   // Shared links embed the viewer; leave the whole presentation, not just its iframe.
   let host = window;
   try {
-    if (window.top.location.origin === location.origin) host = window.top;
+    if (window.top.location.origin === window.location.origin) host = window.top;
   } catch { /* Cross-origin embeds retain the local closed screen. */ }
-  const returnTo = new URLSearchParams(location.search).get("returnTo");
+  const returnTo = new URLSearchParams(window.location.search).get("returnTo");
   if (returnTo) {
     try {
       const target = new URL(returnTo);
