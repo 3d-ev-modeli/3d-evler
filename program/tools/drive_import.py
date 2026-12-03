@@ -162,7 +162,8 @@ def cover(image, ref, title, font_path, price="", has_3d=True, has_360=True):
     draw = ImageDraw.Draw(result)
     caption_font_path = font_path.replace("-Bold.ttf", ".ttf")
     badge_font = ImageFont.truetype(caption_font_path, max(24, round(44 * scale)))
-    title_size = max(24, round(34 * scale))
+    # Keep the yellow-band caption comfortably readable in WhatsApp previews.
+    title_size = max(24, round(40 * scale))
     title_font = ImageFont.truetype(caption_font_path, title_size)
     while draw.textlength(title, font=title_font) > width - 48 and title_size > 16:
         title_size -= 1
@@ -545,4 +546,5 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
 
