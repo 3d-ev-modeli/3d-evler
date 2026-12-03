@@ -544,53 +544,27 @@ button, .open {
 
 
 <style id="round-equalizer-style">
-#roundEqualizer {
-    position:absolute;
-    bottom:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:94px;
-    height:28px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    cursor:pointer;
-    background:transparent;
-    padding:0;
-    margin:0;
-    border:0;
-    z-index:1;
-}
-#roundTestPlay { position:relative; z-index:2; }
-#roundEqualizer[hidden] { display:none !important; }
-#roundEqualizer .eq-side {
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:2px;
-    width:29px;
-    height:28px;
-}
-#roundEqualizer .eq-side span {
-    display:block;
-    width:3px;
-    height:4px;
-    border-radius:2px;
-    background:#d97706;
-    animation:roundEqPulse .72s ease-in-out infinite alternate;
-}
-#roundEqualizer .eq-side span:nth-child(2) { animation-delay:-.31s; }
-#roundEqualizer .eq-side span:nth-child(3) { animation-delay:-.58s; }
-#roundEqualizer .eq-side span:nth-child(4) { animation-delay:-.16s; }
-#roundEqualizer .eq-side span:nth-child(5) { animation-delay:-.43s; }
-#roundEqualizer.audio-reactive .eq-side span { animation:none; }
-@keyframes roundEqPulse {
-    from { height:5px; }
-    to { height:19px; }
-}
-@media(prefers-reduced-motion:reduce) {
-    #roundEqualizer .eq-side span { animation:none; }
-}
+#roundControlRow { display:grid; grid-template-columns:29px 28px 29px; gap:4px; width:94px; height:28px; align-items:center; justify-items:center; }
+#roundControlRow[hidden] { display:none !important; }
+#roundControlRow #roundTestPlay { grid-column:2; grid-row:1; }
+#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:2px; width:29px; height:28px; pointer-events:none; }
+#roundControlRow .eq-left { grid-column:1; grid-row:1; }
+#roundControlRow .eq-right { grid-column:3; grid-row:1; }
+#roundControlRow .eq-side[hidden] { display:none !important; }
+#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d97706; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#roundControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
+/* Mirror fallback animation phases; audio-driven heights already use mirrored indices. */
+#roundControlRow .eq-right span:nth-child(1) { animation-delay:-.43s; }
+#roundControlRow .eq-right span:nth-child(2) { animation-delay:-.16s; }
+#roundControlRow .eq-right span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-right span:nth-child(4) { animation-delay:-.31s; }
+#roundControlRow .eq-right span:nth-child(5) { animation-delay:0s; }
+#roundControlRow.audio-reactive .eq-side span { animation:none; }
+@keyframes roundEqPulse { from { height:5px; } to { height:19px; } }
+@media(prefers-reduced-motion:reduce) { #roundControlRow .eq-side span { animation:none; } }
 </style>
 
 
@@ -664,7 +638,7 @@ button, .open {
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button></div>
+  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
     <button id="tourClose" type="button" aria-label="3D sunumu kapat">× Kapat</button>
     <div id="panoOverlay" hidden>
@@ -2902,23 +2876,13 @@ if (!tourClosed && file && isGLB(file)) {
     const play = document.getElementById("roundTestPlay");
     const faces = document.getElementById("portfolioRoundFaces");
 
-    const eq = document.createElement("button");
-    eq.id = "roundEqualizer";
-    eq.type = "button";
-    eq.hidden = true;
-    eq.setAttribute("aria-label", "Videoyu durdur");
-
-    for(let side=0;side<2;side++){
-        const group=document.createElement("span");
-        group.className="eq-side";
-        group.setAttribute("aria-hidden","true");
-        for(let i=0;i<5;i++) group.appendChild(document.createElement("span"));
-        eq.appendChild(group);
-    }
-
-    play.after(eq);
-
+    const eq = document.getElementById("roundControlRow");
+    const groups = [...eq.querySelectorAll(".eq-side")];
     const bars = [...eq.querySelectorAll(".eq-side span")];
+    function showEqualizer(show){ groups.forEach(group => { group.hidden = !show; }); }
+    function syncControlRow(){ eq.hidden = play.hidden; }
+    new MutationObserver(syncControlRow).observe(play,{attributes:true,attributeFilter:["hidden"]});
+    syncControlRow();
     let audioContext, analyser, source, data;
     let frame = 0;
     let duckingMusic, musicGain;
@@ -3025,7 +2989,7 @@ if (!tourClosed && file && isGLB(file)) {
 
         if(video.paused || video.ended ||
            !faces.classList.contains("playing")){
-            eq.hidden = true;
+            showEqualizer(false);
             reset();
             return;
         }
@@ -3056,7 +3020,7 @@ if (!tourClosed && file && isGLB(file)) {
 
     function start(){
         stopDucking();
-        eq.hidden=false;
+        showEqualizer(true);
         prepare();
         startDucking();
 
@@ -3068,7 +3032,7 @@ if (!tourClosed && file && isGLB(file)) {
         stopDucking();
         if(frame) cancelAnimationFrame(frame);
         frame=0;
-        eq.hidden=true;
+        showEqualizer(false);
         reset();
     }
 
@@ -3078,7 +3042,6 @@ if (!tourClosed && file && isGLB(file)) {
     video.addEventListener("emptied",stop);
     video.addEventListener("error",stop);
 
-    eq.addEventListener("click",()=>video.click());
 
     play.addEventListener("click",()=>{
         if(audioContext) audioContext.resume().catch(()=>{});
