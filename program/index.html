@@ -71,6 +71,15 @@ canvas {
   overflow-x: auto;
 }
 
+#propertyTitle .property-type-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555555;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+  line-height: 1.05;
+}
+
 #propertyTitle .ref {
   font-size: 11px;
   font-weight: 500;
@@ -347,7 +356,7 @@ button, .open {
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
-#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; color:#d51011; font:800 clamp(18px,4vw,24px) "Poppins","Segoe UI",Arial,sans-serif; pointer-events:none; max-width:calc(100% - 110px);  text-shadow:0 2px 5px rgba(0,0,0,.45); }
+#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; color:#d51011; font:800 clamp(18px,4vw,24px) "Poppins","Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums; pointer-events:none; max-width:calc(100% - 110px); text-shadow:0 1px 2px rgba(0,0,0,.20); }
 #locationDialog { border:0; padding:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; }
 #locationDialog::backdrop { background:#000b; }
 #locationClose { position:absolute; top:8px; right:12px; z-index:1; }
@@ -544,57 +553,43 @@ button, .open {
 
 
 <style id="round-equalizer-style">
-#roundEqualizer {
-    width:28px;
-    height:28px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:2px;
-    cursor:pointer;
-    background:transparent;
-    padding:0;
-    margin:0;
-    border:0;
-}
-#roundEqualizer[hidden] {
-    display:none !important;
-}
-#roundEqualizer span {
-    display:block;
-    width:3px;
-    height:4px;
-    border-radius:2px;
-    background:#d51011;
-}
+#roundControlRow { display:grid; grid-template-columns:29px 28px 29px; gap:4px; width:94px; height:28px; align-items:center; justify-items:center; }
+#roundControlRow[hidden] { display:none !important; }
+#roundControlRow #roundTestPlay { grid-column:2; grid-row:1; }
+#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:2px; width:29px; height:28px; pointer-events:none; }
+#roundControlRow .eq-left { grid-column:1; grid-row:1; }
+#roundControlRow .eq-right { grid-column:3; grid-row:1; }
+#roundControlRow .eq-side[hidden] { display:none !important; }
+#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d97706; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#roundControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
+/* Mirror fallback animation phases; audio-driven heights already use mirrored indices. */
+#roundControlRow .eq-right span:nth-child(1) { animation-delay:-.43s; }
+#roundControlRow .eq-right span:nth-child(2) { animation-delay:-.16s; }
+#roundControlRow .eq-right span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-right span:nth-child(4) { animation-delay:-.31s; }
+#roundControlRow .eq-right span:nth-child(5) { animation-delay:0s; }
+#roundControlRow.audio-reactive .eq-side span { animation:none; }
+@keyframes roundEqPulse { from { height:5px; } to { height:19px; } }
+@media(prefers-reduced-motion:reduce) { #roundControlRow .eq-side span { animation:none; } }
 </style>
 
 
-<style id="metallic-price-style">
-#portfolioPrice {
-    color: #d51011;
-    background: linear-gradient(
-        180deg,
-        #ff6565 0%,
-        #ef3030 25%,
-        #d51011 48%,
-        #a90810 85%,
-        #8d0710 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 0.35px #8f1118;
-    text-shadow: none;
-    filter: drop-shadow(0 1px 0 #790910)
-            drop-shadow(0 2px 3px #00000030);
-}
-
-#portfolioPrice::after {
-    -webkit-text-stroke: 0;
-    -webkit-text-fill-color: transparent;
-    text-shadow: none;
-}
+<style id="v5-layout">
+#tour { position:relative; }
+#portfolioPrice { top:19px; line-height:1; }
+#portfolioRound { top:19px; }
+#tourClose { top:8px; right:14px; min-height:28px; padding:4px 10px; display:inline-flex; align-items:center; gap:5px; border:1px solid #d8dde3; border-radius:18px; background:#fff; color:#475569; font:600 11px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 5px #00000012; }
+#tourClose span { font-size:17px; line-height:1; font-weight:400; }
+#tourClose:hover { background:#f4f6f8; }
+#footer { padding:5px 12px 8px; }
+.footer-line { display:none; }
+.footer-subtitle { margin:0; }
+#footer .footer-title { display:none !important; }
+@media (max-width:600px) { #footer { padding-bottom:6px; } }
+#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; }
 </style>
 
 
@@ -625,6 +620,7 @@ button, .open {
 
 <div id="tour" hidden>
 
+  <button id="tourClose" type="button" aria-label="3D sunumu kapat"><span aria-hidden="true">×</span> Kapat</button>
   <div id="propertyTitle" hidden></div>
   <div id="floors" hidden></div>
   <div id="tourActions">
@@ -640,9 +636,9 @@ button, .open {
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button></div>
+  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
-    <button id="tourClose" type="button" aria-label="3D sunumu kapat">× Kapat</button>
+
     <div id="panoOverlay" hidden>
       <div id="panoTitle"></div>
       <button id="panoClose" type="button">Kapat ✕</button>
@@ -661,10 +657,6 @@ button, .open {
   </div>
   <div id="footer">
     <div class="footer-line"></div>
-
-    <div class="footer-title">
-      3D MİMARİ SUNUM
-    </div>
 
     <div class="footer-subtitle">
       360° İnteraktif Gayrimenkul Deneyimi
@@ -853,10 +845,10 @@ function drivePreviewTarget(value) {
 function displayPrice(value) {
   let raw = String(value ?? "").trim();
   if (!raw) return "";
-  raw = raw.replace(/₺|\bTL\b/gi,"").trim();
+  raw = raw.replace(/₺|\bTL\b\.?/gi,"").trim();
   let n = Number(raw);
   if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(raw)) n = Number(raw.replace(/\./g,"").replace(",","."));
-  return Number.isFinite(n) && n > 0 ? n.toLocaleString("tr-TR",{maximumFractionDigits:2}) + " TL" : "";
+  return Number.isFinite(n) && n > 0 ? n.toLocaleString("tr-TR",{maximumFractionDigits:2}) + " TL." : "";
 }
 function locationTarget(value) {
   try {
@@ -868,10 +860,37 @@ function locationTarget(value) {
     return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 ? url.href : null;
   } catch { return null; }
 }
+function locationEmbedTarget(value) {
+  const validated = locationTarget(value);
+  if (!validated) return null;
+  const pair = new URL(validated).searchParams.get("query").split(",").map(Number);
+  const map = new URL("https://maps.google.com/maps");
+  map.searchParams.set("q", pair[0] + "," + pair[1]);
+  map.searchParams.set("z", "16");
+  map.searchParams.set("output", "embed");
+  return map.href;
+}
+function embeddedMediaTarget(value) {
+  try {
+    const url = new URL(value, location.href);
+    if (url.origin === location.origin && /\/medya\.html$/i.test(url.pathname)) {
+      url.searchParams.set("embed", "1");
+      return url.href;
+    }
+  } catch {}
+  return value;
+}
 locationButton.addEventListener("click", () => {
   if (!activeLocation || tourClosed) return;
+  const mapTarget = locationEmbedTarget(activeLocation);
+  if (!mapTarget) return;
   portfolioReport("konum");
-  window.open(activeLocation, "_blank", "noopener,noreferrer");
+  closePanorama();
+  ++musicRequest;
+  backgroundMusic.pause();
+  musicNeedsGesture = !!backgroundMusic.dataset.url;
+  locationFrame.src = mapTarget;
+  locationDialog.showModal();
 });
 document.getElementById("locationClose").addEventListener("click",()=>locationDialog.close());
 locationDialog.addEventListener("close",()=>locationFrame.removeAttribute("src"));
@@ -885,7 +904,7 @@ droneButton.addEventListener("click", () => {
   backgroundMusic.pause();
   musicNeedsGesture = !!backgroundMusic.dataset.url;
   document.getElementById("detailHeading").textContent = "Drone";
-  detailFrame.src = activeDrone;
+  detailFrame.src = embeddedMediaTarget(activeDrone);
   detailDialog.showModal();
 });
 const detailButton = document.getElementById("detailOpenButton");
@@ -1040,7 +1059,7 @@ photosButton.addEventListener("click", () => {
     ++musicRequest;
     backgroundMusic.pause();
     musicNeedsGesture = false;
-    photosFrame.src = activePhotos;
+    photosFrame.src = embeddedMediaTarget(activePhotos);
     photosDialog.showModal();
 });
 
@@ -1279,6 +1298,14 @@ function showTitle(name, folder = null) {
   location.className = "location-line";
   location.textContent = locationLine.toLocaleUpperCase("tr-TR");
   propertyTitle.appendChild(location);
+
+  const kind = String(folder || name || "").match(/\d+([vd])(?:\.[^/]*)?$/i)?.[1]?.toLowerCase();
+  if (kind) {
+    const propertyType = document.createElement("div");
+    propertyType.className = "property-type-line";
+    propertyType.textContent = kind === "d" ? "Satılık Daire" : "Satılık Villa";
+    propertyTitle.appendChild(propertyType);
+  }
 
   const detailText = String(detailsValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const room = detailText.match(/\b\d+\s*\+\s*\d+\b/);
@@ -2882,19 +2909,13 @@ if (!tourClosed && file && isGLB(file)) {
     const play = document.getElementById("roundTestPlay");
     const faces = document.getElementById("portfolioRoundFaces");
 
-    const eq = document.createElement("button");
-    eq.id = "roundEqualizer";
-    eq.type = "button";
-    eq.hidden = true;
-    eq.setAttribute("aria-label", "Videoyu durdur");
-
-    for(let i=0;i<5;i++){
-        eq.appendChild(document.createElement("span"));
-    }
-
-    play.after(eq);
-
-    const bars = [...eq.children];
+    const eq = document.getElementById("roundControlRow");
+    const groups = [...eq.querySelectorAll(".eq-side")];
+    const bars = [...eq.querySelectorAll(".eq-side span")];
+    function showEqualizer(show){ groups.forEach(group => { group.hidden = !show; }); }
+    function syncControlRow(){ eq.hidden = play.hidden; }
+    new MutationObserver(syncControlRow).observe(play,{attributes:true,attributeFilter:["hidden"]});
+    syncControlRow();
     let audioContext, analyser, source, data;
     let frame = 0;
     let duckingMusic, musicGain;
@@ -2964,6 +2985,7 @@ if (!tourClosed && file && isGLB(file)) {
 
 
     function reset(){
+        eq.classList.remove("audio-reactive");
         bars.forEach(b=>b.style.height="4px");
     }
 
@@ -3000,7 +3022,7 @@ if (!tourClosed && file && isGLB(file)) {
 
         if(video.paused || video.ended ||
            !faces.classList.contains("playing")){
-            eq.hidden = true;
+            showEqualizer(false);
             reset();
             return;
         }
@@ -3009,12 +3031,17 @@ if (!tourClosed && file && isGLB(file)) {
             analyser.getByteFrequencyData(data);
             const ranges = [[1,3],[3,6],[6,12],[12,24],[24,48]];
 
-            ranges.forEach(([a,b],i)=>{
+            const levels = ranges.map(([a,b])=>{
                 let sum=0;
                 for(let j=a;j<b;j++) sum+=data[j];
-                const level=sum/(b-a)/255;
-                bars[i].style.height =
-                    (4+level*18)+"px";
+                return sum/(b-a)/255;
+            });
+            const audible = audioContext?.state === "running" && levels.some(level=>level>0.025);
+            eq.classList.toggle("audio-reactive", audible);
+            levels.forEach((level,i)=>{
+                const height=(4+level*18)+"px";
+                bars[i].style.height=height;
+                bars[9-i].style.height=height;
             });
         } else {
             reset();
@@ -3026,7 +3053,7 @@ if (!tourClosed && file && isGLB(file)) {
 
     function start(){
         stopDucking();
-        eq.hidden=false;
+        showEqualizer(true);
         prepare();
         startDucking();
 
@@ -3038,7 +3065,7 @@ if (!tourClosed && file && isGLB(file)) {
         stopDucking();
         if(frame) cancelAnimationFrame(frame);
         frame=0;
-        eq.hidden=true;
+        showEqualizer(false);
         reset();
     }
 
@@ -3048,7 +3075,6 @@ if (!tourClosed && file && isGLB(file)) {
     video.addEventListener("emptied",stop);
     video.addEventListener("error",stop);
 
-    eq.addEventListener("click",()=>video.click());
 
     play.addEventListener("click",()=>{
         if(audioContext) audioContext.resume().catch(()=>{});
@@ -3056,6 +3082,25 @@ if (!tourClosed && file && isGLB(file)) {
 })();
 </script>
 
+<script id="v6-close-position">
+(() => {
+  const tour = document.getElementById('tour');
+  const viewer = document.getElementById('viewer');
+  const round = document.getElementById('portfolioRound');
+  const close = document.getElementById('tourClose');
+  function alignClose() {
+    if (tour.hidden) return;
+    const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
+    const roundTop = parseFloat(getComputedStyle(round).top) || 19;
+    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
+  }
+  const observer = new ResizeObserver(alignClose);
+  [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
+  window.addEventListener('resize', alignClose);
+  alignClose();
+})();
+</script>
 </body>
 </html>
+
 
