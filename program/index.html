@@ -802,7 +802,7 @@ function closeTour() {
         "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe",
         "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"
       ]);
-      const match = target.pathname.match(/^\/file\/([^/]+)\/preview$/);
+      const match = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
       if (target.origin === "https://drive.google.com" && match && allowedPdfIds.has(match[1])) {
         host.location.replace(target.href);
         return;
