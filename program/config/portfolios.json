@@ -361,7 +361,32 @@
               "thumbnailUrl": "./360/065v/1-kat-iyilestirilmis/local-e43391dc6dddbb7a0ecb8993-73dcfe936aef.jpg"
             }
           ],
-          "panoramas": []
+          "panoramas": [
+            {
+              "driveFileId": "local-e43391dc6dddbb7a0ecb8993",
+              "title": "IMG_20261202_124659_00_006",
+              "url": "./360/065v/1-kat-iyilestirilmis/local-e43391dc6dddbb7a0ecb8993-73dcfe936aef.jpg",
+              "thumbnailUrl": "./360/065v/1-kat-iyilestirilmis/local-e43391dc6dddbb7a0ecb8993-73dcfe936aef.jpg",
+              "position": [
+                0.22209361345624007,
+                0.014714564166608182,
+                0.0225022148282944
+              ]
+            },
+            {
+              "driveFileId": "local-c31865bf8a699f5b70f1349f",
+              "title": "IMG_20261202_124639_00_005",
+              "url": "./360/065v/1-kat-iyilestirilmis/local-c31865bf8a699f5b70f1349f-6aeadd21918c.jpg",
+              "thumbnailUrl": "./360/065v/1-kat-iyilestirilmis/local-c31865bf8a699f5b70f1349f-6aeadd21918c.jpg",
+              "position": [
+                -0.2060475444375233,
+                0.014725814281112509,
+                -0.08976741684089047
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
         },
         "bodrum-iyilestirilmis.glb": {
           "driveModelId": "local-12efcf1ab85136c745ba81d2",
@@ -374,7 +399,21 @@
               "thumbnailUrl": "./360/065v/bodrum-iyilestirilmis/local-9642140cfffed954b7133a3d-5149b08c4b49.jpg"
             }
           ],
-          "panoramas": []
+          "panoramas": [
+            {
+              "driveFileId": "local-9642140cfffed954b7133a3d",
+              "title": "IMG_20261202_124524_00_003",
+              "url": "./360/065v/bodrum-iyilestirilmis/local-9642140cfffed954b7133a3d-5149b08c4b49.jpg",
+              "thumbnailUrl": "./360/065v/bodrum-iyilestirilmis/local-9642140cfffed954b7133a3d-5149b08c4b49.jpg",
+              "position": [
+                -0.19937181579840757,
+                0.015067883016890415,
+                -0.007736149339009888
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
         },
         "zemin-kat-iyilestirilmis.glb": {
           "driveModelId": "local-c8c8eae32c4c7df5a75b5e71",
@@ -408,7 +447,67 @@
               "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-fb8c18e6d1993d6d4ab033aa-ad837236f21d.jpg"
             }
           ],
-          "panoramas": []
+          "panoramas": [
+            {
+              "driveFileId": "local-8741aabb87c21448b255a2b7",
+              "title": "IMG_20261202_124410_00_001",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-8741aabb87c21448b255a2b7-e6be3577da93.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-8741aabb87c21448b255a2b7-e6be3577da93.jpg",
+              "position": [
+                0.02263648659129001,
+                0.0184715036387504,
+                0.17320823773185376
+              ]
+            },
+            {
+              "driveFileId": "local-4e5c1b6f83e5f08ea8567e59",
+              "title": "IMG_20261202_124619_00_004",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-4e5c1b6f83e5f08ea8567e59-a65e4d01a377.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-4e5c1b6f83e5f08ea8567e59-a65e4d01a377.jpg",
+              "position": [
+                0.008623103875317895,
+                0.018478998600521372,
+                -0.3496715369316425
+              ]
+            },
+            {
+              "driveFileId": "local-fb8c18e6d1993d6d4ab033aa",
+              "title": "IMG_20261202_125037_00_007",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-fb8c18e6d1993d6d4ab033aa-ad837236f21d.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-fb8c18e6d1993d6d4ab033aa-ad837236f21d.jpg",
+              "position": [
+                -0.17992417556050633,
+                0.01149697065353393,
+                -0.5216307712411112
+              ]
+            },
+            {
+              "driveFileId": "local-d7d3c4a9881dec179032d38f",
+              "title": "IMG_20261202_124431_00_002",
+              "url": "./360/065v/zemin-kat-iyilestirilmis/local-d7d3c4a9881dec179032d38f-953ff87f072d.jpg",
+              "thumbnailUrl": "./360/065v/zemin-kat-iyilestirilmis/local-d7d3c4a9881dec179032d38f-953ff87f072d.jpg",
+              "position": [
+                0.09742358811024038,
+                0.018475252242850657,
+                -0.06882014923207919
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              -0.2540942040408568,
+              0.01149697065353393,
+              -0.18836714589870474
+            ],
+            "direction": [
+              0.9986295347545738,
+              0,
+              0.052335956242943966
+            ],
+            "length": 0.08909436143249039,
+            "moveAmount": 0.010691323371898846
+          },
+          "stairArrows": []
         }
       },
       "activeFloors": [
