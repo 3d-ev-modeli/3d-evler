@@ -568,11 +568,17 @@ button, .open {
 </style>
 
 
-<style id="mobile-round-position">
-@media (max-width:600px) {
-  #portfolioRound { top:52px; }
-  #tourClose { top:8px; }
-}
+<style id="v5-layout">
+#tour { position:relative; }
+#portfolioPrice { top:19px; line-height:1; }
+#portfolioRound { top:19px; }
+#tourClose { top:8px; right:14px; min-height:28px; padding:4px 10px; display:inline-flex; align-items:center; gap:5px; border:1px solid #d8dde3; border-radius:18px; background:#fff; color:#475569; font:600 11px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 5px #00000012; }
+#tourClose span { font-size:17px; line-height:1; font-weight:400; }
+#tourClose:hover { background:#f4f6f8; }
+#footer { padding:5px 12px 8px; }
+.footer-line { display:none; }
+.footer-subtitle { margin:0; }
+@media (max-width:600px) { #tourClose { top:4px; right:10px; } #footer { padding-bottom:6px; } }
 </style>
 
 
@@ -603,6 +609,7 @@ button, .open {
 
 <div id="tour" hidden>
 
+  <button id="tourClose" type="button" aria-label="3D sunumu kapat"><span aria-hidden="true">×</span> Kapat</button>
   <div id="propertyTitle" hidden></div>
   <div id="floors" hidden></div>
   <div id="tourActions">
@@ -620,7 +627,7 @@ button, .open {
 
   <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
-    <button id="tourClose" type="button" aria-label="3D sunumu kapat">× Kapat</button>
+
     <div id="panoOverlay" hidden>
       <div id="panoTitle"></div>
       <button id="panoClose" type="button">Kapat ✕</button>
@@ -639,10 +646,6 @@ button, .open {
   </div>
   <div id="footer">
     <div class="footer-line"></div>
-
-    <div class="footer-title">
-      3D MİMARİ SUNUM
-    </div>
 
     <div class="footer-subtitle">
       360° İnteraktif Gayrimenkul Deneyimi
