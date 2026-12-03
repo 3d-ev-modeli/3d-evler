@@ -151,7 +151,7 @@ def vector(value, label):
     return value
 
 
-def cover(image, ref, title, font_path, price=""):
+def cover(image, ref, title, font_path, price="", has_3d=True, has_360=True):
     # Fit without cropping: preserve the villa, garden and foreground.
     image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
     width, height = image.size
@@ -172,7 +172,10 @@ def cover(image, ref, title, font_path, price=""):
     x, y = max(14, round(28 * scale)), max(14, round(28 * scale))
     badge_height = max(52, round(78 * scale))
     draw.rounded_rectangle((x, y, x + badge_width, y + badge_height), radius=9, fill="#c51b24")
-    draw.text((x + badge_width / 2, y + badge_height / 2 + 4 * scale), badge, font=badge_font, anchor="mm", fill="white")
+    bb = draw.textbbox((0, 0), badge, font=badge_font)
+    tx = x + (badge_width - (bb[2] - bb[0])) / 2 - bb[0]
+    ty = y + (badge_height - (bb[3] - bb[1])) / 2 - bb[1]
+    draw.text((tx, ty), badge, font=badge_font, fill="white")
     tag_font = badge_font
     tag_width = draw.textlength("3D", font=tag_font) + 38 * scale
     tag_height = badge_height
@@ -180,15 +183,19 @@ def cover(image, ref, title, font_path, price=""):
     logo_width = max(round(tag_width * 1.10), draw.textlength("360°", font=logo_font) + 26.4 * scale)
     badge_center = width - x - max(tag_width, logo_width) / 2
     tag_x = badge_center - tag_width / 2
-    draw.rounded_rectangle((tag_x, y, tag_x + tag_width, y + tag_height), radius=9, fill="#ff4f1f")
-    draw.text((tag_x + tag_width / 2, y + tag_height / 2), "3D", font=tag_font, anchor="mm", fill="white", stroke_width=max(1, round(scale)), stroke_fill="white")
+    if has_3d:
+        draw.rounded_rectangle((tag_x, y, tag_x + tag_width, y + tag_height), radius=9, fill="#ff4f1f")
+        draw.text((tag_x + tag_width / 2, y + tag_height / 2), "3D", font=tag_font, anchor="mm", fill="white", stroke_width=max(1, round(scale)), stroke_fill="white")
     logo_height = max(40, round(59.4 * scale))
     logo_right = badge_center + logo_width / 2
     logo_top = y + tag_height + 12 * scale
-    draw.rounded_rectangle((logo_right - logo_width, logo_top, logo_right, logo_top + logo_height),
-                           radius=round(logo_height / 2), fill="#078fa9", outline="white", width=max(1, round(2 * scale)))
-    draw.text((logo_right - logo_width / 2, logo_top + logo_height / 2), "360°",
-              font=logo_font, anchor="mm", fill="white")
+    if not has_3d:
+        logo_top = y
+    if has_360:
+        draw.rounded_rectangle((logo_right - logo_width, logo_top, logo_right, logo_top + logo_height),
+                               radius=round(logo_height / 2), fill="#078fa9", outline="white", width=max(1, round(2 * scale)))
+        draw.text((logo_right - logo_width / 2, logo_top + logo_height / 2), "360°",
+                  font=logo_font, anchor="mm", fill="white")
     draw.text((x, height + band / 2), title, font=title_font, anchor="lm", fill="#292929")
     output = io.BytesIO()
     for quality in (82, 74, 65, 55):
@@ -200,22 +207,22 @@ def cover(image, ref, title, font_path, price=""):
     return output.getvalue(), result.size
 
 
-def share_page(base_url, ref, title, image_url, dimensions, revision):
+def share_page(base_url, ref, title, image_url, dimensions, revision, title_separator="|"):
     esc = lambda value: html.escape(str(value), quote=True)
     share_url = f"{base_url}/program/share/ref-{ref}-{revision}.html"
     description = "3D ve 360° interaktif gayrimenkul sunumu"
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ref: {esc(ref)} | {esc(title)}</title>
+<title>Ref: {esc(ref)} {esc(title_separator)} {esc(title)}</title>
 <link rel="canonical" href="{esc(share_url)}">
 <meta name="description" content="{esc(description)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{esc(share_url)}">
-<meta property="og:title" content="Ref: {esc(ref)} | {esc(title)}">
+<meta property="og:title" content="Ref: {esc(ref)} {esc(title_separator)} {esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:image" content="{esc(image_url)}"><meta property="og:image:secure_url" content="{esc(image_url)}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">
 <meta property="og:image:alt" content="{esc(title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: {esc(ref)} | {esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: {esc(ref)} {esc(title_separator)} {esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
 </head><body style="margin:0;overflow:hidden"><iframe title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;height:100vh;height:100dvh;border:0"></iframe></body></html>
 '''
 
