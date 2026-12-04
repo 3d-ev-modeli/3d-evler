@@ -1942,7 +1942,10 @@ function initViewer() {
   camera.position.set(0, 10, 10);
 
   renderer = new THREE.WebGLRenderer({
-    antialias: true
+    antialias: true,
+    // GLB floors are small, detailed assemblies with near-coplanar wall joins.
+    // Log depth precision reduces visible z-fighting while the camera orbits.
+    logarithmicDepthBuffer: true
   });
 
   renderer.setPixelRatio(window.devicePixelRatio || 1);
@@ -3187,4 +3190,5 @@ if (!tourClosed && file && isGLB(file)) {
 </script>
 </body>
 </html>
+
 
