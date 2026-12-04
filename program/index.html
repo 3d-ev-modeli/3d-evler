@@ -767,6 +767,24 @@ const panoMessage = document.getElementById("panoMessage");
 const panoClose = document.getElementById("panoClose");
 
 let tourClosed = false;
+const catalogPaths = new Set([
+  "/3d-evler/program/catalogs/villa_katalog_2.pdf", "/3d-evler/program/catalogs/villa_katalog_3.pdf",
+  "/3d-evler/program/catalogs/daire_katalog_2.pdf", "/3d-evler/program/catalogs/daire_katalog_3.pdf"
+]);
+const legacyGreenCatalogIds = new Set(["1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe", "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"]);
+function catalogUrlForPortfolio(ref) {
+  const fallback = ref.endsWith("d") ? "https://3d-ev-modeli.github.io/3d-evler/program/catalogs/daire_katalog_2.pdf" : "https://3d-ev-modeli.github.io/3d-evler/program/catalogs/villa_katalog_2.pdf";
+  try {
+    const returnTo = new URLSearchParams(location.search).get("returnTo");
+    if (returnTo) {
+      const target = new URL(returnTo);
+      if (target.protocol === "https:" && target.hostname === "3d-ev-modeli.github.io" && catalogPaths.has(target.pathname) && !target.search && !target.hash) return target.href;
+      const legacyMatch = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
+      if (target.protocol === "https:" && target.hostname === "drive.google.com" && legacyMatch && legacyGreenCatalogIds.has(legacyMatch[1])) return target.href;
+    }
+  } catch { /* Unknown return targets use the standard blue catalog. */ }
+  return fallback;
+}
 document.getElementById("reopenTour").addEventListener("click", () => location.reload());
 document.getElementById("tourClose").addEventListener("click", closeTour);
 
@@ -800,13 +818,12 @@ function closeTour() {
   if (returnTo) {
     try {
       const target = new URL(returnTo);
-      const pdfIDs = new Set([
-        "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe",
-        "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"
-      ]);
-      const match = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
-      if (target.protocol === "https:" && target.hostname === "drive.google.com" &&
-          match && pdfIDs.has(match[1])) {
+      const legacyMatch = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
+      const isPagesCatalog = target.protocol === "https:" && target.hostname === "3d-ev-modeli.github.io" &&
+          catalogPaths.has(target.pathname) && !target.search && !target.hash;
+      const isLegacyGreenCatalog = target.protocol === "https:" && target.hostname === "drive.google.com" && legacyMatch &&
+          legacyGreenCatalogIds.has(legacyMatch[1]);
+      if (isPagesCatalog || isLegacyGreenCatalog) {
         host.location.replace(target.href);
         return;
       }
@@ -1141,17 +1158,17 @@ function applyVideo(folder, name) {
   [photosButton,droneButton,locationButton,videoButton,detailButton].forEach(b=>{b.disabled=!!b.hidden;});
   const catalogButton = document.getElementById("catalogOpenButton");
   if(catalogButton){
-    const id = ref.endsWith("v") ? "1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe" : ref.endsWith("d") ? "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw" : "";
-    catalogButton.disabled = !id;
+    const catalogUrl = ref.endsWith("v") || ref.endsWith("d") ? catalogUrlForPortfolio(ref) : "";
+    catalogButton.disabled = !catalogUrl;
     catalogButton.onclick = () => {
-      if(!id || tourClosed || catalogButton.disabled) return;
+      if(!catalogUrl || tourClosed || catalogButton.disabled) return;
       portfolioReport("katalog");
       closePanorama();
       ++musicRequest;
       backgroundMusic.pause();
       musicNeedsGesture = false;
       document.getElementById("detailHeading").textContent = "Katalog";
-      openCatalogDetail("https://drive.google.com/file/d/" + id + "/preview");
+      openCatalogDetail(catalogUrl);
     };
   }
 }
@@ -3190,5 +3207,4 @@ if (!tourClosed && file && isGLB(file)) {
 </script>
 </body>
 </html>
-
 
