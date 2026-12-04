@@ -3,6 +3,45 @@ from pathlib import Path
 import shutil
 
 root = Path.cwd()
+
+# Never package a portfolio with a missing or truncated configured model.
+import json
+import struct
+
+config_path = root / "program" / "config" / "portfolios.json"
+portfolio_config = json.loads(config_path.read_text(encoding="utf-8"))
+for ref, portfolio in portfolio_config.get("villas", {}).items():
+    floors = portfolio.get("floors", {})
+    if not isinstance(floors, dict):
+        raise RuntimeError(f"{ref}: kat modeli ayarı okunamadı.")
+    configured_floors = portfolio.get("activeFloors") or list(floors)
+    for filename in configured_floors:
+        if filename not in floors:
+            raise RuntimeError(f"{ref}: etkin kat yapılandırmada bulunamadı: {filename}")
+        model_path = root / "program" / ref / filename
+        if not model_path.is_file():
+            raise RuntimeError(f"{ref}: yayın durduruldu; model dosyası eksik: {model_path}")
+        with model_path.open("rb") as model_file:
+            header = model_file.read(20)
+            if len(header) < 20:
+                raise RuntimeError(f"{ref}: GLB dosyası eksik veya bozuk: {filename}")
+            magic, version, declared_size = struct.unpack_from("<4sII", header)
+            json_size, json_type = struct.unpack_from("<II", header, 12)
+            if (
+                magic != b"glTF"
+                or version != 2
+                or declared_size != model_path.stat().st_size
+                or json_type != 0x4E4F534A
+                or json_size < 2
+                or 20 + json_size > declared_size
+            ):
+                raise RuntimeError(f"{ref}: GLB doğrulaması başarısız; yayın durduruldu: {filename}")
+            json_chunk = model_file.read(json_size)
+            try:
+                json.loads(json_chunk)
+            except (UnicodeDecodeError, json.JSONDecodeError) as error:
+                raise RuntimeError(f"{ref}: GLB model bilgisi bozuk; yayın durduruldu: {filename}") from error
+    print(f"{ref}: {len(configured_floors)} kat modeli yayından önce doğrulandı.")
 site = root / "_site"
 if site.exists() and any(site.iterdir()):
     raise RuntimeError("Yayin klasoru bos olmali.")
