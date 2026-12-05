@@ -37,3 +37,11 @@ Sunum adresine compareLight=1 parametresi eklenince Mevcut ve Nötr düğmeleri 
 Mevcut önceki ek ışıkları aynen kullanır. Nötr ek yönlü ışıkları kapatır. Modelde gömülü ışık varsa onu kullanır; yoksa modeli karartmamak için tek nötr ortam ışığı kullanır. Zemin yansıması, kamera ve malzemeler iki seçenekte de korunur. Bu, Blender render motorunun birebir kopyası değildir.
 
 Normal paylaşım bağlantıları aynı aydınlatmayla çalışır. compareLight=1 kaldırıldığında eski görünüm ve kamera hareketi geri gelir.
+
+
+## Yuvarlak video olmayan portföylerde fotoğraf slaytı
+
+- Yuvarlak video alanında müzikli veya sessiz video yoksa, portföyün Fotoğraflar klasöründeki fotoğraflar bu alanda slayt gösterisi olarak kullanılabilir.
+- Slayt görünür Oynat düğmesine basılınca başlar; portföy müziği bir kez başlayıp slayt boyunca sürer. Tarayıcı otomatik ses başlatmayı engellerse aynı düğme müziği kullanıcı etkileşimiyle başlatır.
+- Fotoğraflar arasında yumuşak çapraz geçiş olur. Özgün yön ve en-boy oranı korunur; kırpma veya esnetme yapılmaz.
+- Yuvarlak video varsa mevcut video davranışı ve Fotoğraflar galerisi ayrı ayrı çalışmaya devam eder.
