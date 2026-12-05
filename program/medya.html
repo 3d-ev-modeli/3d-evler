@@ -196,7 +196,10 @@ function show(i){
         current = document.createElement("video");
         current.playsInline = true;
         current.controls = true;
-        current.muted = mode !== "original";
+        current.muted = false;
+        current.volume = 1;
+        music.pause();
+        document.getElementById("musicStart").hidden = true;
         current.disablePictureInPicture = true;
         current.setAttribute("controlslist",
             "nodownload noremoteplayback");
@@ -204,8 +207,8 @@ function show(i){
 
         current.addEventListener("playing",()=>{
             switchingMedia = false;
-            if(mode === "original") music.pause();
-            else startMusic();
+            music.pause();
+            document.getElementById("musicStart").hidden = true;
         });
 
         current.addEventListener("pause",()=>{
