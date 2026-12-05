@@ -151,6 +151,11 @@ let touchX = 0;
 let touchY = 0;
 
 function startMusic(){
+    if(mode === "original"){
+        music.pause();
+        document.getElementById("musicStart").hidden = true;
+        return;
+    }
     if(!music.getAttribute("src")) return;
     music.volume = 0.08;
     music.play().then(()=>{
@@ -191,7 +196,7 @@ function show(i){
         current = document.createElement("video");
         current.playsInline = true;
         current.controls = true;
-        current.muted = mode === "muted" || mode === "legacy_video";
+        current.muted = mode !== "original";
         current.disablePictureInPicture = true;
         current.setAttribute("controlslist",
             "nodownload noremoteplayback");
@@ -199,7 +204,8 @@ function show(i){
 
         current.addEventListener("playing",()=>{
             switchingMedia = false;
-            startMusic();
+            if(mode === "original") music.pause();
+            else startMusic();
         });
 
         current.addEventListener("pause",()=>{
@@ -383,4 +389,5 @@ window.loadMedia = loadMedia;
 </script>
 </body>
 </html>
+
 
