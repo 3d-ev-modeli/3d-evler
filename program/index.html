@@ -2899,7 +2899,7 @@ async function openVilla(folder) {
 function createItem(name, type, count) {
 
   const url = new URL("./", location.href);
-  url.searchParams.set("v", "17005");
+  url.searchParams.set("v", "20261205floorfix");
   const shareConfig = type === "villa"
     ? (appConfig.villas?.[name] || {})
     : (appConfig.models?.[name] || {});
