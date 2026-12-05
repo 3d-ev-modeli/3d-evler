@@ -2512,12 +2512,16 @@ function openModel(folder, name) {
 
   if (tourClosed) return;
 
+  const portfolioChanged = currentFolder !== folder || (!folder && currentFileName !== name);
   initViewer();
   currentFolder = folder;
   currentFileName = name;
   closePanorama();
-  applyVideo(folder, name);
-  applyMusic(folder, name);
+  // Floor switches within one portfolio must preserve both video players and background audio.
+  if (portfolioChanged) {
+    applyVideo(folder, name);
+    applyMusic(folder, name);
+  }
 
   const requestID = ++loadID;
 
