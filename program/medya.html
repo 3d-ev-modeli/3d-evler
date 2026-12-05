@@ -199,7 +199,7 @@ function show(i){
 
         current.addEventListener("playing",()=>{
             switchingMedia = false;
-            if(mode === "muted") startMusic();
+            startMusic();
         });
 
         current.addEventListener("pause",()=>{
