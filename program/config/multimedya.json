@@ -3001,11 +3001,25 @@
   "ref-066v": {
     "video": {
       "mode": "original",
-      "files": []
+      "files": [
+        {
+          "id": "066v-yuvarlak-video.mp4",
+          "name": "066v-yuvarlak-video.mp4",
+          "mimeType": "video/mp4",
+          "url": "./media/066v-yuvarlak-video.mp4"
+        }
+      ]
     },
     "drone": {
       "mode": "original",
-      "files": []
+      "files": [
+        {
+          "id": "066v-drone.mp4",
+          "name": "066v-drone.mp4",
+          "mimeType": "video/mp4",
+          "url": "./media/066v-yuvarlak-video.mp4"
+        }
+      ]
     },
     "photos": {
       "mode": "gallery",
@@ -3149,6 +3163,14 @@
           "url": "./media/066v-foto-23-bb018c1be1bb.jpg"
         }
       ]
-    }
+    },
+    "music": [
+      {
+        "id": "066v-muzik.mp3",
+        "name": "066v-muzik.mp3",
+        "mimeType": "audio/mpeg",
+        "url": "./media/066v-muzik.mp3"
+      }
+    ]
   }
 }
