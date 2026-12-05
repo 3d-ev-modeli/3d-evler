@@ -667,7 +667,7 @@ button, .open {
     border-radius:12px;
     box-shadow:0 4px 12px #0005;
 }
-#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:translateX(clamp(24px,6vw,56px)) scale(.9); transform-origin:center center; }
+#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:translateX(clamp(34px,9vw,68px)) scale(.9); transform-origin:center center; }
 #portraitControlRow { display:grid; grid-template-columns:19px 50px 19px; gap:3px; width:94px; height:30px; align-items:center; justify-items:center; }
 #portraitControlRow[hidden] { display:none !important; }
 #portraitControlRow #portraitVideoPlay { grid-column:2; grid-row:1; }
@@ -3153,7 +3153,7 @@ if (!tourClosed && file && isGLB(file)) {
  const record=config.villas?.[folder]; if(!record)return;
  const key=String(parseInt(folder.slice(4),10))+folder.slice(-1);
  if(String(links.statuses?.[key]||'').trim())return;
- const cover=record.roundImage || record.coverImage;
+ const cover=record.coverImage || record.roundImage;
  if(typeof cover!=='string'||!cover.startsWith('./covers/')||!['.jpg','.jpeg','.png','.webp'].some(ext=>cover.toLowerCase().endsWith(ext)))return;
  photo.src=cover; round.hidden=false;
  let roundActive=false;
@@ -3183,6 +3183,8 @@ if (!tourClosed && file && isGLB(file)) {
   const leave=pauseRound;document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
   const pano=document.getElementById('panoOverlay');if(pano)new MutationObserver(()=>{if(!pano.hidden)leave();}).observe(pano,{attributes:true,attributeFilter:['hidden']});
   document.getElementById('tourClose')?.addEventListener('click',leave);
+  roundActive=true;
+  return;
  }
  roundActive=true;
  const next=document.getElementById('roundSlideNext');
