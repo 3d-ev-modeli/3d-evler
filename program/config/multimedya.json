@@ -2997,5 +2997,158 @@
       "files": []
     },
     "music": []
+  },
+  "ref-066v": {
+    "video": {
+      "mode": "original",
+      "files": []
+    },
+    "drone": {
+      "mode": "original",
+      "files": []
+    },
+    "photos": {
+      "mode": "gallery",
+      "files": [
+        {
+          "id": "066v-foto-01-0cbdfca78bb6.jpg",
+          "name": "Akdeniz’de Kiremit Çatılar ve Deniz",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-01-0cbdfca78bb6.jpg"
+        },
+        {
+          "id": "066v-foto-02-8d6c2a5b23db.jpg",
+          "name": "Aydınlık Modern Salon ve Balkon Manzarası",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-02-8d6c2a5b23db.jpg"
+        },
+        {
+          "id": "066v-foto-03-37012f5ec2b4.jpg",
+          "name": "Deniz Manzaralı Modern Aydınlık Oda",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-03-37012f5ec2b4.jpg"
+        },
+        {
+          "id": "066v-foto-04-88fc64359af3.jpg",
+          "name": "Gün Işığında Modern Boş Salon",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-04-88fc64359af3.jpg"
+        },
+        {
+          "id": "066v-foto-05-1059f5a18500.jpg",
+          "name": "Güneşli Deniz Manzaralı Modern İç Mekân",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-05-1059f5a18500.jpg"
+        },
+        {
+          "id": "066v-foto-06-9386d00d204f.jpg",
+          "name": "Güneşli Deniz Manzaralı Modern Teras",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-06-9386d00d204f.jpg"
+        },
+        {
+          "id": "066v-foto-07-a30d89979c39.jpg",
+          "name": "Güneşli Modern Köşe Bina",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-07-a30d89979c39.jpg"
+        },
+        {
+          "id": "066v-foto-08-7d4988882071.jpg",
+          "name": "Güneşli Çatıların Ötesinde Mavi Deniz",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-08-7d4988882071.jpg"
+        },
+        {
+          "id": "066v-foto-09-40ac9e8b6e74.jpg",
+          "name": "Kablolarsız Modern Ev Cephesi",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-09-40ac9e8b6e74.jpg"
+        },
+        {
+          "id": "066v-foto-10-26b514d8b00a.jpg",
+          "name": "Kablolarsız Moderns Ev Cephesi",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-10-26b514d8b00a.jpg"
+        },
+        {
+          "id": "066v-foto-11-7f1991226376.jpg",
+          "name": "Lüks Mermer Banyoda Modern Işıklar",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-11-7f1991226376.jpg"
+        },
+        {
+          "id": "066v-foto-12-92a038eab8e2.jpg",
+          "name": "Mermer Dokulu Lüks Dar Banyo",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-12-92a038eab8e2.jpg"
+        },
+        {
+          "id": "066v-foto-13-42a2290d3a7b.jpg",
+          "name": "Mermer Teras ve Mavi Ufuk",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-13-42a2290d3a7b.jpg"
+        },
+        {
+          "id": "066v-foto-14-e427f2e77eb7.jpg",
+          "name": "Modern Beyaz Mutfak ve Mermer Tezgâh",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-14-e427f2e77eb7.jpg"
+        },
+        {
+          "id": "066v-foto-15-0b4180c856d4.jpg",
+          "name": "Modern Beyaz Salon ve Mermer Detaylar",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-15-0b4180c856d4.jpg"
+        },
+        {
+          "id": "066v-foto-16-bbaf9c5cf2e1.jpg",
+          "name": "Modern Boş Oda ve Gölge Yansımaları",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-16-bbaf9c5cf2e1.jpg"
+        },
+        {
+          "id": "066v-foto-17-8999aa2f638d.jpg",
+          "name": "Modern Boş Oda ve Şehir Manzarası",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-17-8999aa2f638d.jpg"
+        },
+        {
+          "id": "066v-foto-18-3b1a0ca5ab5f.jpg",
+          "name": "Modern Mermer Desenli Fayanslı Banyo",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-18-3b1a0ca5ab5f.jpg"
+        },
+        {
+          "id": "066v-foto-19-aa26812ee4ee.jpg",
+          "name": "Modern Mermer Görünümlü Banyo",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-19-aa26812ee4ee.jpg"
+        },
+        {
+          "id": "066v-foto-20-9a23432956da.jpg",
+          "name": "Modern Mermer Merdiven Holü",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-20-9a23432956da.jpg"
+        },
+        {
+          "id": "066v-foto-21-26af8b57f797.jpg",
+          "name": "Okyanus Manzaralı Aydınlık Çatı Odası",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-21-26af8b57f797.jpg"
+        },
+        {
+          "id": "066v-foto-22-45858bd5f075.jpg",
+          "name": "Portakal Detaylı Modern Ev",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-22-45858bd5f075.jpg"
+        },
+        {
+          "id": "066v-foto-23-bb018c1be1bb.jpg",
+          "name": "Sahil Mahallesinde ADM Beton Kamyonu",
+          "mimeType": "image/jpeg",
+          "url": "./media/066v-foto-23-bb018c1be1bb.jpg"
+        }
+      ]
+    }
   }
 }
