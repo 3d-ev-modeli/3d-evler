@@ -3160,6 +3160,17 @@
         "mimeType": "audio/mpeg",
         "url": "./media/066v-muzik-web.mp3"
       }
-    ]
+    ],
+    "video": {
+      "mode": "original",
+      "files": [
+        {
+          "id": "1q0F-VkOLYEVa6FvQoIy3VWFaLQshS3F-",
+          "name": "039.mp4",
+          "mimeType": "video/mp4",
+          "url": "https://portfoy-medya.muratkahveci73.workers.dev/media/1q0F-VkOLYEVa6FvQoIy3VWFaLQshS3F-"
+        }
+      ]
+    }
   }
 }
