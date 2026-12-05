@@ -1174,7 +1174,7 @@ function applyVideo(folder, name) {
       backgroundMusic.pause();
       musicNeedsGesture = false;
       document.getElementById("detailHeading").textContent = "Katalog";
-      openCatalogDetail(catalogUrl);
+      window.location.assign(catalogUrl);
     };
   }
 }
