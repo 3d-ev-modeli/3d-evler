@@ -3283,9 +3283,11 @@ if (!tourClosed && file && isGLB(file)) {
     const tourRect = tour.getBoundingClientRect();
     const roundRect = round.getBoundingClientRect();
     if (matchMedia('(max-width: 600px)').matches) {
-      const gap = 10;
-      close.style.top = Math.max(0, roundRect.top - tourRect.top + (roundRect.height - close.offsetHeight) / 2) + 'px';
-      close.style.right = Math.max(0, tourRect.right - roundRect.left + gap) + 'px';
+      const photos = document.getElementById('photosOpenButton');
+      const photosRect = photos.getBoundingClientRect();
+      const gap = 8;
+      close.style.top = Math.max(0, photosRect.top - tourRect.top - close.offsetHeight - gap) + 'px';
+      close.style.right = Math.max(0, tourRect.right - photosRect.right) + 'px';
       close.style.transform = 'none';
     } else {
       const top = viewer.getBoundingClientRect().top - tourRect.top;
