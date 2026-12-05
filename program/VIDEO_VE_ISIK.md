@@ -28,6 +28,8 @@ Detay yeşil, Video kırmızıdır. Video açılırken arka plan müziği durur.
 
 Video kapanınca makete yeniden dokunulduğunda müzik devam edebilir. Detay bağlantısı yeni sekmede açılır ve müzik durur. Herhangi bir bağlantı yoksa o düğme görünmez.
 
+Medya düğmeleri türlerine göre bağımsızdır. Video düğmesi yalnızca normal video kaydı varsa aktiftir; yuvarlak video ve drone kayıtları bu düğmeyi etkinleştirmez. Normal video kaydı silinirse düğme pasif kalır, normal video eklendiğinde etkinleşir. Fotoğraf, drone ve yuvarlak video düğmeleri de yalnız kendi türünde kayıt varsa aktif olur.
+
 ## Işık karşılaştırması
 
 Sunum adresine compareLight=1 parametresi eklenince Mevcut ve Nötr düğmeleri görünür. Varsayılan Mevcut kalır. Karşılaştırmada otomatik kamera hareketi kapalıdır; maketi elle döndürebilirsiniz.
