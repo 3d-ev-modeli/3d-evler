@@ -914,6 +914,7 @@ function embeddedMediaTarget(value) {
     const url = new URL(value, location.href);
     if (url.origin === location.origin && /\/medya\.html$/i.test(url.pathname)) {
       url.searchParams.set("embed", "1");
+      url.searchParams.set("v", "b43380e");
       return url.href;
     }
   } catch {}
