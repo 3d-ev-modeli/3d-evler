@@ -535,7 +535,19 @@
               "thumbnailUrl": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg"
             }
           ],
-          "panoramas": [],
+          "panoramas": [
+            {
+              "driveFileId": "bodrum_IMG_20261201_152050_00_017.jpg",
+              "title": "IMG_20261201_152050_00_017",
+              "url": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg",
+              "thumbnailUrl": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg",
+              "position": [
+                -0.003777209110390598,
+                0.015488078048568974,
+                -0.03439284851689998
+              ]
+            }
+          ],
           "entranceArrow": null,
           "stairArrows": []
         },
@@ -556,8 +568,44 @@
               "thumbnailUrl": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg"
             }
           ],
-          "panoramas": [],
-          "entranceArrow": null,
+          "panoramas": [
+            {
+              "driveFileId": "zemin_dış mekan .jpg",
+              "title": "dış mekan ",
+              "url": "./360/066v/zemin_dış mekan .jpg",
+              "thumbnailUrl": "./360/066v/zemin_dış mekan .jpg",
+              "position": [
+                0.2765000469468135,
+                0.01158651918172858,
+                0.2572515355360584
+              ]
+            },
+            {
+              "driveFileId": "zemin_IMG_20261201_152018_00_016.jpg",
+              "title": "IMG_20261201_152018_00_016",
+              "url": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg",
+              "thumbnailUrl": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg",
+              "position": [
+                0.017978140941909002,
+                0.021167748311669742,
+                0.00090399962667315
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.21666662196738354,
+              0.013807725886140971,
+              -0.07370540014725538
+            ],
+            "direction": [
+              -0.9993908270190958,
+              0,
+              -0.03489949670250076
+            ],
+            "length": 0.09370894137092879,
+            "moveAmount": 0.011245072964511455
+          },
           "stairArrows": []
         },
         "1-kat.glb": {
@@ -570,7 +618,19 @@
               "thumbnailUrl": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg"
             }
           ],
-          "panoramas": [],
+          "panoramas": [
+            {
+              "driveFileId": "1._kat_IMG_20261201_152134_00_018.jpg",
+              "title": "IMG_20261201_152134_00_018",
+              "url": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg",
+              "thumbnailUrl": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg",
+              "position": [
+                -0.028283480577145158,
+                0.014277247608972518,
+                -0.07971817125307784
+              ]
+            }
+          ],
           "entranceArrow": null,
           "stairArrows": []
         },
@@ -591,7 +651,30 @@
               "thumbnailUrl": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg"
             }
           ],
-          "panoramas": [],
+          "panoramas": [
+            {
+              "driveFileId": "2._kat_IMG_20261201_152216_00_019.jpg",
+              "title": "IMG_20261201_152216_00_019",
+              "url": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg",
+              "position": [
+                -0.0598319971124015,
+                0.0700911775750395,
+                0.07305863381757531
+              ]
+            },
+            {
+              "driveFileId": "2._kat_2. kat.jpg",
+              "title": "2. kat",
+              "url": "./360/066v/2._kat_2. kat.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_2. kat.jpg",
+              "position": [
+                -0.012307597406232919,
+                0.07007617076070341,
+                -0.12535139273803475
+              ]
+            }
+          ],
           "entranceArrow": null,
           "stairArrows": []
         }
