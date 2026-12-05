@@ -625,6 +625,60 @@ button, .open {
     #roundTestPlay { animation:none !important; }
 }
 </style>
+
+<style id="portfolio-media-layout">
+/* Keep the model camera centered while arranging the two media cards on the sides. */
+#portfolioRound { left:14px !important; right:auto !important; }
+#portfolioPrice {
+    left:auto !important;
+    right:18px !important;
+    text-align:right;
+    color:#b31319 !important;
+    -webkit-text-fill-color:#b31319 !important;
+    background:none !important;
+    -webkit-background-clip:border-box !important;
+    background-clip:border-box !important;
+    -webkit-text-stroke:0 !important;
+    filter:drop-shadow(0 1px 2px #0004) !important;
+}
+#portfolioPrice::after { -webkit-text-fill-color:transparent !important; }
+#portraitVideoStage {
+    position:absolute;
+    z-index:6;
+    left:14px;
+    top:147px;
+    width:94px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:5px;
+}
+#portraitVideoStage[hidden], #portraitVideoStage button[hidden] { display:none !important; }
+#portraitVideoPlayer {
+    display:block;
+    width:94px;
+    aspect-ratio:9 / 16;
+    height:auto;
+    object-fit:contain;
+    background:#111;
+    border:2px solid #374151;
+    border-radius:12px;
+    box-shadow:0 4px 12px #0005;
+}
+#portraitVideoPlay {
+    width:100%;
+    min-height:30px;
+    margin:0;
+    padding:3px;
+    border:0;
+    border-radius:18px;
+    background:#fff;
+    color:#b31319;
+    font-size:17px;
+    font-weight:700;
+    box-shadow:0 2px 6px #0003;
+}
+</style>
 </head>
 
 <body>
@@ -648,6 +702,7 @@ button, .open {
   <div id="status" hidden></div>
 
   <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><img id="roundSlideNext" alt="Portföy fotoğrafı" hidden><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
+    <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
     <div id="portfolioPrice" hidden></div>
 
     <div id="panoOverlay" hidden>
@@ -919,7 +974,7 @@ function embeddedMediaTarget(value) {
     const url = new URL(value, location.href);
     if (url.origin === location.origin && /\/medya\.html$/i.test(url.pathname)) {
       url.searchParams.set("embed", "1");
-      url.searchParams.set("v", "b43380e");
+      url.searchParams.set("v", "audio-layout-20261205");
       return url.href;
     }
   } catch {}
@@ -1102,9 +1157,15 @@ try {
             const key = "ref-" + Number(m[1]) + m[2];
             sharedMediaAvailability[key] = {};
 
-            for (const kind of ["video", "photos", "drone"]) {
-                sharedMediaAvailability[key][kind] =
-                    (record[kind]?.files || []).some(f => !!f.url);
+            for (const kind of ["video", "photos", "drone", "music"]) {
+                const mediaRecord = record[kind] || {};
+                const files = (kind === "music" ? mediaRecord.files || record.music || [] : mediaRecord.files || [])
+                    .filter(file => typeof file?.url === "string" && file.url.trim());
+                sharedMediaAvailability[key][kind] = {
+                    available: files.length > 0,
+                    files,
+                    mode: mediaRecord.mode || ""
+                };
             }
         }
     }
@@ -1117,18 +1178,101 @@ function sharedMediaUrl(ref, kind) {
     const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
     if (!match) return "";
     const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
-    if (!sharedMediaAvailability[key]?.[kind]) return "";
+    if (!sharedMediaAvailability[key]?.[kind]?.available) return "";
     const url = new URL("medya.html", location.href);
     url.searchParams.set("ref", key);
     url.searchParams.set("type", kind);
     url.searchParams.set("embed", "1");
-    url.searchParams.set("v", "b43380e");
+    url.searchParams.set("v", "audio-layout-20261205");
     return url.href;
+}
+
+function sharedMediaFiles(ref, kind) {
+    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
+    if (!match) return [];
+    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
+    return sharedMediaAvailability[key]?.[kind]?.files || [];
+}
+
+function sharedMediaMode(ref, kind) {
+    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
+    if (!match) return "";
+    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
+    return sharedMediaAvailability[key]?.[kind]?.mode || "";
 }
 
 let sharedVideoUrl = "";
 
 let activePhotos = null;
+const portraitStage = document.getElementById("portraitVideoStage");
+const portraitPlayer = document.getElementById("portraitVideoPlayer");
+const portraitPlayButton = document.getElementById("portraitVideoPlay");
+let portraitFiles = [];
+let portraitIndex = 0;
+let portraitPlaying = false;
+
+function stopPortraitVideo(pauseMusic = true) {
+    if (!portraitPlayer) return;
+    portraitPlaying = false;
+    portraitPlayer.pause();
+    portraitPlayer.removeAttribute("src");
+    portraitPlayer.load();
+    portraitIndex = 0;
+    if (portraitPlayButton) {
+        portraitPlayButton.textContent = "▶";
+        portraitPlayButton.setAttribute("aria-label", "Videoyu oynat");
+    }
+    if (pauseMusic && typeof backgroundMusic !== "undefined") backgroundMusic.pause();
+}
+
+function setPortraitClip(index, play = false) {
+    if (!portraitFiles.length) return;
+    portraitIndex = index;
+    const source = portraitFiles[index]?.url;
+    if (!source) return;
+    portraitPlayer.pause();
+    portraitPlayer.src = new URL(source, location.href).href;
+    portraitPlayer.muted = true;
+    portraitPlayer.volume = 0;
+    portraitPlayer.load();
+    if (play) portraitPlayer.play().catch(() => stopPortraitVideo());
+}
+
+portraitPlayButton.addEventListener("click", async () => {
+    if (!portraitFiles.length || tourClosed) return;
+    if (portraitPlaying) {
+        stopPortraitVideo();
+        return;
+    }
+    window.dispatchEvent(new Event("portraitvideo:playrequest"));
+    portraitPlaying = true;
+    portraitPlayButton.textContent = "■";
+    portraitPlayButton.setAttribute("aria-label", "Videoyu durdur");
+    setPortraitClip(portraitIndex, true);
+    if (backgroundMusic.dataset.url) {
+        backgroundMusic.volume = 0.08;
+        backgroundMusic.play().catch(() => {});
+    }
+});
+
+portraitPlayer.addEventListener("ended", () => {
+    if (!portraitPlaying) return;
+    if (portraitIndex + 1 < portraitFiles.length) setPortraitClip(portraitIndex + 1, true);
+    else stopPortraitVideo();
+});
+
+portraitPlayer.addEventListener("error", () => {
+    if (portraitPlaying) stopPortraitVideo();
+});
+
+const stopPortraitObserver = new MutationObserver(() => {
+    if (document.querySelector("dialog[open]") || !document.getElementById("panoOverlay")?.hidden) {
+        stopPortraitVideo();
+    }
+});
+document.querySelectorAll("dialog").forEach(dialog => stopPortraitObserver.observe(dialog, {attributes:true, attributeFilter:["open"]}));
+const portraitPano = document.getElementById("panoOverlay");
+if (portraitPano) stopPortraitObserver.observe(portraitPano, {attributes:true, attributeFilter:["hidden"]});
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
@@ -1153,6 +1297,13 @@ function applyVideo(folder, name) {
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
   activePhotos = sharedMediaUrl(ref, "photos") || detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
   activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
+  portraitFiles = sharedMediaFiles(ref, "video").slice();
+  if (!portraitFiles.length && videoTarget(activeVideoUrl)?.kind === "video") {
+    portraitFiles = [{url:activeVideoUrl}];
+  }
+  stopPortraitVideo();
+  portraitStage.hidden = portraitFiles.length === 0;
+  if (portraitFiles.length) setPortraitClip(0, false);
   activeDrone = sharedMediaUrl(ref, "drone") || detailTarget(droneLinks[ref]);
   droneButton.hidden = !activeDrone;
   activeLocation = locationTarget(locationLinks[ref]);
@@ -1179,7 +1330,7 @@ function applyVideo(folder, name) {
       backgroundMusic.pause();
       musicNeedsGesture = false;
       document.getElementById("detailHeading").textContent = "Katalog";
-      window.location.assign(catalogUrl);
+      openCatalogDetail(catalogUrl);
     };
   }
 }
@@ -1216,6 +1367,7 @@ function closeVideo(allowMusicGesture = true) {
 function openVideo() {
   const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
+  stopPortraitVideo();
   portfolioReport("video");
   closePanorama();
   ++musicRequest;
@@ -1506,6 +1658,15 @@ function applyMusic(folder, name) {
   backgroundMusic.load();
   musicControls.hidden = true;
   musicMessage.textContent = "";
+  const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
+  const track = sharedMediaFiles(ref, "music")[0];
+  if (track?.url) {
+    const src = new URL(track.url, location.href).href;
+    backgroundMusic.src = src;
+    backgroundMusic.dataset.url = src;
+    backgroundMusic.volume = 0.08;
+    backgroundMusic.load();
+  }
 }
 function resumeMusicOnGesture(event) {
   return;
@@ -3015,6 +3176,7 @@ if (!tourClosed && file && isGLB(file)) {
   photo.addEventListener('click',toggle);video.addEventListener('click',toggle);btn.addEventListener('click',toggle);
   video.addEventListener('ended',advanceClip);video.addEventListener('error',()=>{if(playing&&clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);}else{stop();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');}});
   const leave=()=>{resumeMusic=false;stop();};
+   window.addEventListener('portraitvideo:playrequest',leave);
   document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
   const pano=document.getElementById('panoOverlay');if(pano)new MutationObserver(()=>{if(!pano.hidden)leave();}).observe(pano,{attributes:true,attributeFilter:['hidden']});
   document.getElementById('tourClose')?.addEventListener('click',leave);
@@ -3305,4 +3467,5 @@ if (!tourClosed && file && isGLB(file)) {
 </script>
 </body>
 </html>
+
 
