@@ -516,7 +516,9 @@ button, .open {
 #portfolioRoundFaces.round-slideshow > img.round-slide-layer { opacity:0; z-index:2; pointer-events:none; }
 #portfolioRoundFaces.round-slideshow > img.round-slide-layer.is-visible { opacity:1; }
 
-#roundTestPlay { width:28px; height:28px; padding:0; margin:0; border:0; border-radius:0; background:transparent; color:#d51011; font-size:20px; font-weight:700; box-shadow:none; display:grid; place-items:center; }
+#roundTestPlay { width:50px; height:30px; padding:0; margin:0; border:1px solid #9f1711; border-radius:15px; background:linear-gradient(180deg,#ff5a50 0%,#ed3027 48%,#c91c15 100%); color:#fff; font-size:17px; line-height:1; font-weight:800; box-shadow:inset 0 1px 1px #ffffffb8,0 3px 0 #8f1711,0 4px 7px #0005; display:grid; place-items:center; cursor:pointer; transition:transform .12s ease,box-shadow .12s ease,filter .12s ease; }
+#roundTestPlay:hover, #portraitVideoPlay:hover { filter:brightness(1.06); }
+#roundTestPlay:active, #portraitVideoPlay:active { transform:translateY(2px); box-shadow:inset 0 1px 2px #0003,0 1px 0 #8f1711,0 2px 4px #0004; }
 #tour.inactive-portfolio #portfolioRound { display:none !important; }
 </style>
 <style id="price-shine-effect">
@@ -564,14 +566,14 @@ button, .open {
 
 
 <style id="round-equalizer-style">
-#roundControlRow { display:grid; grid-template-columns:29px 28px 29px; gap:4px; width:94px; height:28px; align-items:center; justify-items:center; }
+#roundControlRow { display:grid; grid-template-columns:19px 50px 19px; gap:3px; width:94px; height:30px; align-items:center; justify-items:center; }
 #roundControlRow[hidden] { display:none !important; }
 #roundControlRow #roundTestPlay { grid-column:2; grid-row:1; }
-#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:2px; width:29px; height:28px; pointer-events:none; }
+#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:1px; width:19px; height:30px; pointer-events:none; }
 #roundControlRow .eq-left { grid-column:1; grid-row:1; }
 #roundControlRow .eq-right { grid-column:3; grid-row:1; }
 #roundControlRow .eq-side[hidden] { display:none !important; }
-#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span { display:block; width:2px; height:4px; flex:0 0 2px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
 #roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
 #roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
 #roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
@@ -627,7 +629,7 @@ button, .open {
 </style>
 
 <style id="portfolio-media-layout">
-/* Keep the model camera centered while arranging the two media cards on the sides. */
+/* Keep the model at a fixed, slightly right-shifted position while video controls occupy the left column. */
 #portfolioRound { left:14px !important; right:auto !important; }
 #portfolioPrice {
     left:auto !important;
@@ -646,7 +648,7 @@ button, .open {
     position:absolute;
     z-index:6;
     left:14px;
-    top:147px;
+    top:162px;
     width:94px;
     display:flex;
     flex-direction:column;
@@ -665,18 +667,23 @@ button, .open {
     border-radius:12px;
     box-shadow:0 4px 12px #0005;
 }
+#viewer > canvas { transform:translateX(clamp(12px,4vw,34px)); }
 #portraitVideoPlay {
     width:100%;
+    height:30px;
     min-height:30px;
     margin:0;
-    padding:3px;
-    border:0;
-    border-radius:18px;
-    background:#fff;
-    color:#b31319;
+    padding:0;
+    border:1px solid #9f1711;
+    border-radius:15px;
+    background:linear-gradient(180deg,#ff5a50 0%,#ed3027 48%,#c91c15 100%);
+    color:#fff;
     font-size:17px;
-    font-weight:700;
-    box-shadow:0 2px 6px #0003;
+    line-height:1;
+    font-weight:800;
+    box-shadow:inset 0 1px 1px #ffffffb8,0 3px 0 #8f1711,0 4px 7px #0005;
+    cursor:pointer;
+    transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
 }
 </style>
 </head>
