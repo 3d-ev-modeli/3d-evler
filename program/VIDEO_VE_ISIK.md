@@ -44,4 +44,4 @@ Normal paylaşım bağlantıları aynı aydınlatmayla çalışır. compareLight
 - Yuvarlak video alanında müzikli veya sessiz video yoksa, portföyün Fotoğraflar klasöründeki fotoğraflar bu alanda slayt gösterisi olarak kullanılabilir.
 - Slayt görünür Oynat düğmesine basılınca başlar; portföy müziği bir kez başlayıp slayt boyunca sürer. Tarayıcı otomatik ses başlatmayı engellerse aynı düğme müziği kullanıcı etkileşimiyle başlatır.
 - Fotoğraflar arasında yumuşak çapraz geçiş olur. Özgün yön ve en-boy oranı korunur; kırpma veya esnetme yapılmaz.
-- Yuvarlak video varsa mevcut video davranışı ve Fotoğraflar galerisi ayrı ayrı çalışmaya devam eder.
+- Yuvarlak Video klasöründe müzikli veya sessiz video varsa yuvarlak alanda bu video oynatılır; fotoğraf slaytı yedeği kesinlikle devreye girmez. Fotoğraflar galerisi ayrı düğme olarak çalışmaya devam eder.
