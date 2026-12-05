@@ -14,14 +14,16 @@
     "65v": "https://drive.google.com/file/d/1n9SMlcgsOAEC3xpp9emQvAFD0GgTTx9Q/view"
   },
   "locations": {
-    "65v": "https://www.google.com/maps/search/?api=1&query=40.97852021808175%2C28.601236083225125"
+    "65v": "https://www.google.com/maps/search/?api=1&query=40.97852021808175%2C28.601236083225125",
+    "66v": "https://www.google.com/maps/search/?api=1&query=41.06234835940068,28.313029632760507"
   },
   "prices": {
     "64v": "25000000",
     "998d": "5250000",
     "999d": "",
     "999v": "1000000",
-    "65v": "23500000"
+    "65v": "23500000",
+    "66v": "11000000"
   },
   "webVideos": {
     "64v": "./media/64v-e4d864dedf8ce735.mp4",
@@ -30,8 +32,8 @@
   "photos": {},
   "drones": {},
   "statuses": {
-    "999d": "\u0130ptal",
-    "999v": "\u0130ptal",
-    "64v": "\u0130ptal"
+    "999d": "İptal",
+    "999v": "İptal",
+    "64v": "İptal"
   }
 }
