@@ -3280,13 +3280,23 @@ if (!tourClosed && file && isGLB(file)) {
   const close = document.getElementById('tourClose');
   function alignClose() {
     if (tour.hidden) return;
-    const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
-    const roundTop = parseFloat(getComputedStyle(round).top) || 19;
-    const mobileOffset = matchMedia('(max-width: 600px)').matches ? 34 : 0;
-    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight + mobileOffset) + 'px';
+    const tourRect = tour.getBoundingClientRect();
+    const roundRect = round.getBoundingClientRect();
+    if (matchMedia('(max-width: 600px)').matches) {
+      const gap = 10;
+      close.style.top = Math.max(0, roundRect.top - tourRect.top + (roundRect.height - close.offsetHeight) / 2) + 'px';
+      close.style.right = Math.max(0, tourRect.right - roundRect.left + gap) + 'px';
+      close.style.transform = 'none';
+    } else {
+      const top = viewer.getBoundingClientRect().top - tourRect.top;
+      const roundTop = parseFloat(getComputedStyle(round).top) || 19;
+      close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
+      close.style.removeProperty('right');
+      close.style.removeProperty('transform');
+    }
   }
   const observer = new ResizeObserver(alignClose);
-  [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
+  [tour, viewer, round, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
   window.addEventListener('resize', alignClose);
   alignClose();
 })();
