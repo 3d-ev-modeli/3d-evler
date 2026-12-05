@@ -522,7 +522,7 @@
     },
     "ref-066v": {
       "ref": "066v",
-      "location": "Silivri · Selimpaşa",
+      "location": "Silivri - Selimpaşa",
       "details": "3+2 Satılık Villa",
       "floors": {
         "bodrum-kat.glb": {
@@ -684,7 +684,9 @@
         "zemin-kat.glb",
         "1-kat.glb",
         "2-kat.glb"
-      ]
+      ],
+      "coverImage": "./covers/066v-b207402ac132.jpg",
+      "roundImage": "./covers/066v-b207402ac132.jpg"
     }
   }
 }
