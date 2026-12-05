@@ -3203,7 +3203,8 @@ if (!tourClosed && file && isGLB(file)) {
     if (tour.hidden) return;
     const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
     const roundTop = parseFloat(getComputedStyle(round).top) || 19;
-    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
+    const mobileOffset = matchMedia('(max-width: 600px)').matches ? 34 : 0;
+    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight + mobileOffset) + 'px';
   }
   const observer = new ResizeObserver(alignClose);
   [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
