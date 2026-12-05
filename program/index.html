@@ -1116,6 +1116,7 @@ function sharedMediaUrl(ref, kind) {
     const url = new URL("medya.html", location.href);
     url.searchParams.set("ref", key);
     url.searchParams.set("type", kind);
+    url.searchParams.set("embed", "1");
     url.searchParams.set("v", "b43380e");
     return url.href;
 }
