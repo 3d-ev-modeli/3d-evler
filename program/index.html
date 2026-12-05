@@ -2985,7 +2985,7 @@ if (!tourClosed && file && isGLB(file)) {
  const mediaRecord=mediaConfig[folder]||{};
  const entry=entries[key]||{};
  const assets=(Array.isArray(entry.assets)?entry.assets.map(item=>item?.asset):[entry.asset]).filter(asset=>typeof asset==='string'&&asset.startsWith('./media/')&&asset.toLowerCase().endsWith('.mp4'));
- const photoFiles=(mediaRecord.photos?.files||[]).filter(item=>typeof item?.url==='string'&&['.jpg','.jpeg','.png','.webp'].some(ext=>item.url.toLowerCase().endsWith(ext)));
+ const photoFiles=(mediaRecord.photos?.files||[]).filter(item=>typeof item?.url==='string'&&(String(item.mimeType||'').startsWith('image/')||['.jpg','.jpeg','.png','.webp'].some(ext=>item.url.toLowerCase().endsWith(ext))));
  const musicUrl=mediaRecord.music?.find(item=>typeof item?.url==='string')?.url||record.musicUrl||'';
  const music=document.getElementById('backgroundMusic');
  if(assets.length){
