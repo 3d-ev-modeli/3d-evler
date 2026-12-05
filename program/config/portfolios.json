@@ -685,8 +685,9 @@
         "1-kat.glb",
         "2-kat.glb"
       ],
-      "coverImage": "./covers/066v-b207402ac132.jpg",
-      "roundImage": "./covers/066v-b207402ac132.jpg"
+      "coverImage": "./covers/066v-cover.jpg",
+      "roundImage": "./covers/066v-cover.jpg",
+      "musicUrl": "./media/066v-muzik.mp3"
     }
   }
 }
