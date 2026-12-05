@@ -667,24 +667,22 @@ button, .open {
     border-radius:12px;
     box-shadow:0 4px 12px #0005;
 }
-#viewer > canvas { transform:translateX(clamp(12px,4vw,34px)); }
-#portraitVideoPlay {
-    width:100%;
-    height:30px;
-    min-height:30px;
-    margin:0;
-    padding:0;
-    border:1px solid #9f1711;
-    border-radius:15px;
-    background:linear-gradient(180deg,#ff5a50 0%,#ed3027 48%,#c91c15 100%);
-    color:#fff;
-    font-size:17px;
-    line-height:1;
-    font-weight:800;
-    box-shadow:inset 0 1px 1px #ffffffb8,0 3px 0 #8f1711,0 4px 7px #0005;
-    cursor:pointer;
-    transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;
-}
+#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:translateX(clamp(24px,6vw,56px)) scale(.9); transform-origin:center center; }
+#portraitControlRow { display:grid; grid-template-columns:19px 50px 19px; gap:3px; width:94px; height:30px; align-items:center; justify-items:center; }
+#portraitControlRow[hidden] { display:none !important; }
+#portraitControlRow #portraitVideoPlay { grid-column:2; grid-row:1; }
+#portraitControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:1px; width:19px; height:30px; pointer-events:none; }
+#portraitControlRow .eq-left { grid-column:1; grid-row:1; }
+#portraitControlRow .eq-right { grid-column:3; grid-row:1; }
+#portraitControlRow .eq-side[hidden] { display:none !important; }
+#portraitControlRow .eq-side span { display:block; width:2px; height:4px; flex:0 0 2px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#portraitControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#portraitControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#portraitControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#portraitControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
+#portraitVideoPlay { width:50px; height:30px; min-height:30px; padding:0; margin:0; border:1px solid #9f1711; border-radius:15px; background:linear-gradient(180deg,#ff5a50 0%,#ed3027 48%,#c91c15 100%); color:#fff; font-size:17px; line-height:1; font-weight:800; box-shadow:inset 0 1px 1px #ffffffb8,0 3px 0 #8f1711,0 4px 7px #0005; display:grid; place-items:center; cursor:pointer; transition:transform .12s ease,box-shadow .12s ease,filter .12s ease; }
+#portraitVideoPlay:hover { filter:brightness(1.06); }
+#portraitVideoPlay:active { transform:translateY(2px); box-shadow:inset 0 1px 2px #0003,0 1px 0 #8f1711,0 2px 4px #0004; }
 </style>
 </head>
 
@@ -709,7 +707,7 @@ button, .open {
   <div id="status" hidden></div>
 
   <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><img id="roundSlideNext" alt="Portföy fotoğrafı" hidden><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
-    <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
+    <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline preload="metadata" aria-label="Portföy videosu önizlemesi"></video><div id="portraitControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
 
     <div id="panoOverlay" hidden>
@@ -1218,63 +1216,69 @@ let portraitFiles = [];
 let portraitIndex = 0;
 let portraitPlaying = false;
 
-function stopPortraitVideo(pauseMusic = true) {
+const portraitControlRow = document.getElementById("portraitControlRow");
+const portraitEqualizers = [...portraitControlRow.querySelectorAll(".eq-side")];
+function syncPortraitEqualizer(playing) { portraitEqualizers.forEach(group => { group.hidden = !playing; }); }
+function pausePortraitVideo() {
     if (!portraitPlayer) return;
     portraitPlaying = false;
     portraitPlayer.pause();
+    portraitPlayButton.textContent = "▶";
+    portraitPlayButton.setAttribute("aria-label", "Videoyu oynat");
+    syncPortraitEqualizer(false);
+}
+function stopPortraitVideo(pauseMusic = true) {
+    if (!portraitPlayer) return;
+    pausePortraitVideo();
     portraitPlayer.removeAttribute("src");
     portraitPlayer.load();
     portraitIndex = 0;
-    if (portraitPlayButton) {
-        portraitPlayButton.textContent = "▶";
-        portraitPlayButton.setAttribute("aria-label", "Videoyu oynat");
-    }
     if (pauseMusic && typeof backgroundMusic !== "undefined") backgroundMusic.pause();
 }
-
 function setPortraitClip(index, play = false) {
     if (!portraitFiles.length) return;
     portraitIndex = index;
     const source = portraitFiles[index]?.url;
     if (!source) return;
-    portraitPlayer.pause();
-    portraitPlayer.src = new URL(source, location.href).href;
-    portraitPlayer.muted = true;
-    portraitPlayer.volume = 0;
-    portraitPlayer.load();
-    if (play) portraitPlayer.play().catch(() => stopPortraitVideo());
-}
-
-portraitPlayButton.addEventListener("click", async () => {
-    if (!portraitFiles.length || tourClosed) return;
-    if (portraitPlaying) {
-        stopPortraitVideo();
-        return;
+    const resolved = new URL(source, location.href).href;
+    if (portraitPlayer.src !== resolved) {
+        portraitPlayer.pause();
+        portraitPlayer.src = resolved;
+        portraitPlayer.load();
     }
-    window.dispatchEvent(new Event("portraitvideo:playrequest"));
+    portraitPlayer.muted = false;
+    portraitPlayer.volume = 1;
+    if (play) portraitPlayer.play().catch(() => pausePortraitVideo());
+}
+portraitPlayButton.addEventListener("click", () => {
+    if (!portraitFiles.length || tourClosed) return;
+    if (portraitPlaying) { pausePortraitVideo(); return; }
+    window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:portraitPlayer}}));
+    backgroundMusic?.pause();
     portraitPlaying = true;
     portraitPlayButton.textContent = "■";
     portraitPlayButton.setAttribute("aria-label", "Videoyu durdur");
-    setPortraitClip(portraitIndex, true);
-    if (backgroundMusic.dataset.url) {
-        backgroundMusic.volume = 0.08;
-        backgroundMusic.play().catch(() => {});
-    }
+    syncPortraitEqualizer(true);
+    if (portraitPlayer.ended) { portraitIndex = 0; setPortraitClip(0, false); }
+    else if (!portraitPlayer.src) setPortraitClip(portraitIndex, false);
+    portraitPlayer.muted = false;
+    portraitPlayer.volume = 1;
+    portraitPlayer.play().catch(() => pausePortraitVideo());
 });
-
+window.addEventListener("portfolio-video-playrequest", event => {
+    if (event.detail?.player !== portraitPlayer) pausePortraitVideo();
+});
+window.addEventListener("portraitvideo:playrequest", pausePortraitVideo);
 portraitPlayer.addEventListener("ended", () => {
     if (!portraitPlaying) return;
     if (portraitIndex + 1 < portraitFiles.length) setPortraitClip(portraitIndex + 1, true);
-    else stopPortraitVideo();
+    else pausePortraitVideo();
 });
-
-portraitPlayer.addEventListener("error", () => {
-    if (portraitPlaying) stopPortraitVideo();
-});
+portraitPlayer.addEventListener("error", () => { if (portraitPlaying) pausePortraitVideo(); });
 
 const stopPortraitObserver = new MutationObserver(() => {
     if (document.querySelector("dialog[open]") || !document.getElementById("panoOverlay")?.hidden) {
-        stopPortraitVideo();
+        pausePortraitVideo();
     }
 });
 document.querySelectorAll("dialog").forEach(dialog => stopPortraitObserver.observe(dialog, {attributes:true, attributeFilter:["open"]}));
@@ -1310,6 +1314,9 @@ function applyVideo(folder, name) {
   }
   stopPortraitVideo();
   portraitStage.hidden = portraitFiles.length === 0;
+  portraitPlayButton.hidden = portraitFiles.length === 0;
+  portraitControlRow.hidden = portraitFiles.length === 0;
+  syncPortraitEqualizer(false);
   if (portraitFiles.length) setPortraitClip(0, false);
   activeDrone = sharedMediaUrl(ref, "drone") || detailTarget(droneLinks[ref]);
   droneButton.hidden = !activeDrone;
@@ -1374,7 +1381,8 @@ function closeVideo(allowMusicGesture = true) {
 function openVideo() {
   const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
-  stopPortraitVideo();
+  pausePortraitVideo();
+  window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:null}}));
   portfolioReport("video");
   closePanorama();
   ++musicRequest;
@@ -3157,39 +3165,25 @@ if (!tourClosed && file && isGLB(file)) {
  const musicUrl=mediaRecord.music?.find(item=>typeof item?.url==='string')?.url||record.musicUrl||'';
  const music=document.getElementById('backgroundMusic');
  if(assets.length){
-  let clipIndex=0;
-  video.src=assets[clipIndex];video.hidden=false;btn.hidden=false;faces.classList.add('has-video');
-  let playing=false, resumeMusic=false;
-  video.volume=1;
-  function stop(){
-   if(!playing)return;
-   playing=false;video.dataset.roundPlaylistActive='false';video.pause();clipIndex=0;if(video.src!==new URL(assets[0],location.href).href){video.src=assets[0];video.load();}faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');
-   if(resumeMusic&&!document.querySelector('dialog[open]')&&document.getElementById('panoOverlay')?.hidden&&!document.getElementById('tour')?.hidden)music?.play().catch(()=>{});
-   resumeMusic=false;
-  }
+  let clipIndex=0, playing=false;
+  video.src=assets[clipIndex];video.hidden=false;btn.hidden=false;faces.classList.add('has-video');video.volume=1;video.muted=false;
+  function pauseRound(){if(!playing)return;playing=false;video.dataset.roundPlaylistActive='false';video.pause();faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');}
   function toggle(e){
    e?.stopPropagation();
-   if(playing){stop();return;}
-   resumeMusic=!!music&&!music.paused;music?.pause();
-   playing=true;video.dataset.roundPlaylistActive='true';faces.classList.add('playing');btn.textContent='■';btn.setAttribute('aria-label','Durdur');
-   clipIndex=0;video.src=assets[clipIndex];try{video.currentTime=0;}catch{}
-   video.play().catch(stop);
+   if(playing){pauseRound();return;}
+   window.dispatchEvent(new CustomEvent('portfolio-video-playrequest',{detail:{player:video}}));music?.pause();
+   playing=true;video.dataset.roundPlaylistActive='true';faces.classList.add('playing');btn.textContent='■';btn.setAttribute('aria-label','Durdur');video.muted=false;video.volume=1;
+   if(video.ended){clipIndex=0;video.src=assets[clipIndex];video.load();}else if(!video.src){video.src=assets[clipIndex];video.load();}
+   video.play().catch(pauseRound);
   }
-  function advanceClip(){
-   if(!playing)return;
-   if(clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);return;}
-   stop();
-  }
-  photo.addEventListener('click',toggle);video.addEventListener('click',toggle);btn.addEventListener('click',toggle);
-  video.addEventListener('ended',advanceClip);video.addEventListener('error',()=>{if(playing&&clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);}else{stop();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');}});
-  const leave=()=>{resumeMusic=false;stop();};
-   window.addEventListener('portraitvideo:playrequest',leave);
-  document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
+  function advanceClip(){if(!playing)return;if(clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.load();video.play().catch(pauseRound);return;}pauseRound();}
+  photo.addEventListener('click',toggle);video.addEventListener('click',toggle);btn.addEventListener('click',toggle);video.addEventListener('ended',advanceClip);
+  video.addEventListener('error',()=>{if(playing&&clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.load();video.play().catch(pauseRound);}else{pauseRound();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');}});
+  window.addEventListener('portfolio-video-playrequest',event=>{if(event.detail?.player!==video)pauseRound();});window.addEventListener('portraitvideo:playrequest',pauseRound);
+  const leave=pauseRound;document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
   const pano=document.getElementById('panoOverlay');if(pano)new MutationObserver(()=>{if(!pano.hidden)leave();}).observe(pano,{attributes:true,attributeFilter:['hidden']});
   document.getElementById('tourClose')?.addEventListener('click',leave);
-  return;
  }
- if(!photoFiles.length)return;
  roundActive=true;
  const next=document.getElementById('roundSlideNext');
  const urls=photoFiles.map(item=>item.url);
