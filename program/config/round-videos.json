@@ -29,6 +29,16 @@
         "source": "5.mp4"
       }
     ]
+  },
+  "66v": {
+    "fingerprint": "066v-web-720p",
+    "asset": "./media/066v-yuvarlak-video.mp4",
+    "assets": [
+      {
+        "asset": "./media/066v-yuvarlak-video.mp4",
+        "fingerprint": "066v-web-720p",
+        "source": "066v-yuvarlak-video.mp4"
+      }
+    ]
   }
 }
-
