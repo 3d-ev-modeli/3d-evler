@@ -1018,12 +1018,21 @@ const detailFrame = document.getElementById("detailFrame");
 let activeDetail = null;
 let catalogHistoryActive = false;
 function openCatalogDetail(url) {
+  const target = new URL(url, location.href);
+  const sameOriginCatalog = target.origin === location.origin && catalogPaths.has(target.pathname);
+  const iosBrowser = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (sameOriginCatalog && iosBrowser) {
+    const pdfTab = window.open(target.href, "_blank");
+    if (pdfTab) {
+      pdfTab.opener = null;
+      return;
+    }
+  }
   if (!catalogHistoryActive) {
     history.pushState({...history.state, __catalogPreview: true}, "", location.href);
     catalogHistoryActive = true;
   }
-  const target = new URL(url, location.href);
-  const sameOriginCatalog = target.origin === location.origin && catalogPaths.has(target.pathname);
   if (sameOriginCatalog) detailFrame.removeAttribute("sandbox");
   else detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
   detailFrame.setAttribute("allow", "fullscreen");
