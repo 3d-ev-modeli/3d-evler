@@ -2999,17 +2999,6 @@
     "music": []
   },
   "ref-066v": {
-    "video": {
-      "mode": "original",
-      "files": [
-        {
-          "id": "066v-yuvarlak-video.mp4",
-          "name": "066v-yuvarlak-video.mp4",
-          "mimeType": "video/mp4",
-          "url": "./media/066v-yuvarlak-video.mp4"
-        }
-      ]
-    },
     "drone": {
       "mode": "original",
       "files": [
