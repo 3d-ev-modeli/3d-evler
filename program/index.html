@@ -956,9 +956,12 @@ function openCatalogDetail(url) {
     history.pushState({...history.state, __catalogPreview: true}, "", location.href);
     catalogHistoryActive = true;
   }
-  detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
+  const target = new URL(url, location.href);
+  const sameOriginCatalog = target.origin === location.origin && catalogPaths.has(target.pathname);
+  if (sameOriginCatalog) detailFrame.removeAttribute("sandbox");
+  else detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
   detailFrame.setAttribute("allow", "fullscreen");
-  detailFrame.src = url;
+  detailFrame.src = target.href;
   detailDialog.showModal();
 }
 window.addEventListener("popstate", () => {
