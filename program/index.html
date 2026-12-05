@@ -2969,7 +2969,7 @@ if (!tourClosed && file && isGLB(file)) {
 <script>
 (async()=>{
  const folder=new URLSearchParams(location.search).get('villa');
- if(!folder || !/^ref-\\d+[vd]$/.test(folder))return;
+ if(!folder || !/^ref-[0-9]+[vd]$/.test(folder))return;
  const round=document.getElementById('portfolioRound'), faces=document.getElementById('portfolioRoundFaces'), photo=document.getElementById('portfolioTestPhoto'), video=document.getElementById('roundTestVideo'), btn=document.getElementById('roundTestPlay');
  const read=async(path)=>{const res=await fetch(path,{cache:'no-store'});return res.ok?res.json():{};};
  try{
@@ -2978,14 +2978,14 @@ if (!tourClosed && file && isGLB(file)) {
  const key=String(parseInt(folder.slice(4),10))+folder.slice(-1);
  if(String(links.statuses?.[key]||'').trim())return;
  const cover=record.roundImage || record.coverImage;
- if(typeof cover!=='string'||!/^\\.\\/covers\\/[\\w-]+\\.(jpg|jpeg|png|webp)$/i.test(cover))return;
+ if(typeof cover!=='string'||!cover.startsWith('./covers/')||!['.jpg','.jpeg','.png','.webp'].some(ext=>cover.toLowerCase().endsWith(ext)))return;
  photo.src=cover; round.hidden=false;
  let roundActive=false;
  photo.addEventListener('error',()=>{if(!roundActive)round.hidden=true;});
  const mediaRecord=mediaConfig[folder]||{};
  const entry=entries[key]||{};
- const assets=(Array.isArray(entry.assets)?entry.assets.map(item=>item?.asset):[entry.asset]).filter(asset=>typeof asset==='string'&&/^\\.\\/media\\/[\\w-]+\\.mp4$/.test(asset));
- const photoFiles=(mediaRecord.photos?.files||[]).filter(item=>typeof item?.url==='string'&&/\\.(jpg|jpeg|png|webp)$/i.test(item.url));
+ const assets=(Array.isArray(entry.assets)?entry.assets.map(item=>item?.asset):[entry.asset]).filter(asset=>typeof asset==='string'&&asset.startsWith('./media/')&&asset.toLowerCase().endsWith('.mp4'));
+ const photoFiles=(mediaRecord.photos?.files||[]).filter(item=>typeof item?.url==='string'&&['.jpg','.jpeg','.png','.webp'].some(ext=>item.url.toLowerCase().endsWith(ext)));
  const musicUrl=mediaRecord.music?.find(item=>typeof item?.url==='string')?.url||record.musicUrl||'';
  const music=document.getElementById('backgroundMusic');
  if(assets.length){
