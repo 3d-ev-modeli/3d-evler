@@ -687,7 +687,8 @@
       ],
       "coverImage": "./covers/066v-cover-v3.jpg",
       "roundImage": "./covers/066v-cover-v3.jpg",
-      "musicUrl": "./media/066v-muzik-web.mp3"
+      "musicUrl": "./media/066v-muzik-web.mp3",
+      "sharePath": "./share/ref-066v-v4.html"
     }
   }
 }
