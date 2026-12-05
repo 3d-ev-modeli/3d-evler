@@ -3399,7 +3399,6 @@ if (!tourClosed && file && isGLB(file)) {
             reset();
         }
 
-        updateDucking();
         frame=requestAnimationFrame(draw);
     }
 
@@ -3407,7 +3406,6 @@ if (!tourClosed && file && isGLB(file)) {
         if(video.dataset.roundPlaylistActive!=='true') stopDucking();
         showEqualizer(true);
         prepare();
-        startDucking();
 
         if(frame) cancelAnimationFrame(frame);
         frame=requestAnimationFrame(draw);
