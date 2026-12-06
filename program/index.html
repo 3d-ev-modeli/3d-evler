@@ -568,7 +568,7 @@ button, .open {
 
 
 <style id="portfolio-media-layout">
-/* Video remains at the right; model and price keep the left side clear. */
+/* Price remains on the left; portrait video and model share the right side. */
 #portfolioPrice {
     left:18px !important;
     right:auto !important;
@@ -609,7 +609,7 @@ button, .open {
     box-shadow:0 4px 12px #0005;
     cursor:pointer;
 }
-#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:translateX(clamp(-96px,-14vw,-52px)) scale(.9); transform-origin:center center; }
+#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:translateX(clamp(52px,14vw,96px)) scale(.9); transform-origin:center center; }
 #portraitControlRow { display:grid; grid-template-columns:19px 50px 19px; gap:3px; width:94px; height:30px; align-items:center; justify-items:center; }
 #portraitControlRow[hidden] { display:none !important; }
 #portraitControlRow #portraitVideoPlay { grid-column:2; grid-row:1; }
@@ -1166,7 +1166,7 @@ function applyPortfolioMediaCanvasShift() {
   const canvas = viewer.querySelector("canvas");
   if (!canvas) return;
   const occupied = !portraitStage.hidden;
-  canvas.style.transform = occupied ? "translateX(clamp(-96px, -14vw, -52px)) scale(.9)" : "";
+  canvas.style.transform = occupied ? "translateX(clamp(52px, 14vw, 96px)) scale(.9)" : "";
   canvas.style.transformOrigin = "center center";
 }
 new MutationObserver(applyPortfolioMediaCanvasShift).observe(viewer,{childList:true});
