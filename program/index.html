@@ -628,15 +628,6 @@ button, .open {
 #portraitVideoStage.is-playing #portraitVideoPlay{opacity:.72}
 @media(max-width:600px){#portraitVideoStage{left:12px;top:145px;width:clamp(74px,22vw,92px)}}
 </style>
-<style id="ref-066v-minimal-style">
-body.ref-066v-minimal #portfolioActions,
-body.ref-066v-minimal #tour button:not(.floor-button),
-body.ref-066v-minimal #portraitVideoStage,
-body.ref-066v-minimal #portfolioPrice,
-body.ref-066v-minimal #portfolioRound,
-body.ref-066v-minimal #roundControlRow,
-body.ref-066v-minimal #roundTestVideo{display:none!important}
-</style>
 </head>
 
 <body>
@@ -734,9 +725,7 @@ const API =
   "https://api.github.com/repos/3d-ev-modeli/3d-evler";
 
 const params = new URLSearchParams(location.search);
-if (new URLSearchParams(location.search).get("villa") === "ref-066v") {
-  document.body.classList.add("ref-066v-minimal");
-}
+
 
 const file = params.get("model");
 let villa = params.get("villa");
@@ -3030,6 +3019,20 @@ if (!tourClosed && file && isGLB(file)) {
 
 }
 
+
+// Ref 066v: keep the floor selector, remove the old media and action UI from this page.
+if (params.get("villa") === "ref-066v") {
+  setTimeout(() => {
+    [
+      "#portfolioActions",
+      "#portraitVideoStage",
+      "#portfolioPrice",
+      "#portfolioRound",
+      "#tourClose"
+    ].forEach(selector => document.querySelector(selector)?.remove());
+    document.querySelectorAll("#tour button:not(.floor-button)").forEach(button => button.remove());
+  }, 0);
+}
 </script>
 
 <script>
