@@ -22,19 +22,21 @@
     * { box-sizing:border-box; }
     body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
     .page { width:min(1120px,100%); margin:auto; padding:18px clamp(14px,3vw,32px) 12px; }
-    header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:8px 2px 12px; }
-    .ref { display:inline-block; border-radius:20px; background:var(--accent); color:#fff; padding:6px 14px; font-size:13px; letter-spacing:.06em; }
-    h1 { font-size:clamp(21px,4vw,32px); line-height:1.12; margin:10px 0 4px; letter-spacing:.01em; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 2px 14px; }
+    .listing-heading { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:16px; row-gap:4px; }
+    .ref { display:inline-block; border-radius:20px; background:var(--accent); color:#fff; padding:6px 14px; font-size:13px; letter-spacing:.06em; white-space:nowrap; }
+    h1 { font-size:clamp(21px,4vw,32px); line-height:1.12; margin:0; letter-spacing:.01em; }
     .location { color:var(--muted); font-size:clamp(14px,2.4vw,17px); }
     .model-card { overflow:hidden; border-radius:18px; background:#fff; box-shadow:0 10px 32px #26323d14; }
-    #model { height:min(66vh,680px); min-height:360px; width:100%; display:block; touch-action:none; background:linear-gradient(#edf2f4,#f9faf9); }
+    #model { height:min(66vh,680px); min-height:360px; width:100%; display:block; touch-action:none; background:#fff; }
     .hint { padding:9px 16px 12px; color:var(--muted); font-size:13px; text-align:center; }
     .details { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; padding:12px 8px 2px; }
     .tag { background:#fff; border:1px solid #e4e7e8; border-radius:18px; padding:7px 13px; color:#4c5660; font-size:14px; }
     footer { padding:14px 8px max(8px,env(safe-area-inset-bottom)); text-align:center; color:#899197; font-size:14px; }
     @media(max-width:650px) {
       .page { padding:12px 12px 8px; }
-      header { align-items:center; }
+      header { align-items:flex-start; }
+      .listing-heading { column-gap:10px; }
       #model { height:56vh; min-height:330px; }
     }
   </style>
@@ -43,43 +45,54 @@
   <main class="page">
     <header>
       <div>
-        <span class="ref">Ref: 080d</span>
-        <h1>AHENK İSTANBUL</h1>
-        <div class="location">Beylikdüzü · Adnan Kahveci</div>
+        <div class="listing-heading">
+          <h1>2+1 SATILIK DAİRE</h1>
+          <div class="location">Beylikdüzü · Adnan Kahveci</div>
+        </div>
       </div>
+      <span class="ref">Ahenk İstanbul · Ref: 080d</span>
     </header>
     <section class="model-card" aria-label="Dairenin 3 boyutlu maketi">
       <canvas id="model" aria-label="3 boyutlu daire modeli"></canvas>
       <div class="hint">Modeli çevirmek için sürükleyin · Yakınlaştırmak için iki parmağınızı kullanın</div>
     </section>
-    <div class="details"><span class="tag">2+1 Satılık Daire</span><span class="tag">1. Kat</span></div>
     <footer>360° Sunum</footer>
   </main>
   <script type="module">
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { Reflector } from "three/addons/objects/Reflector.js";
 
     const canvas = document.querySelector("#model");
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color("#f2f5f5");
+    scene.background = new THREE.Color(0xffffff);
     const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
     const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = .06;
     controls.minDistance = 2;
     controls.maxDistance = 90;
     controls.target.set(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xffffff,0x777b79,2.0));
-    const key = new THREE.DirectionalLight(0xffffff,2.4); key.position.set(5,9,6); scene.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff,1.0); fill.position.set(-6,4,-4); scene.add(fill);
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xf0f2ef,roughness:1}));
-    ground.rotation.x=-Math.PI/2; ground.position.y=-.015; scene.add(ground);
+    scene.add(new THREE.HemisphereLight(0xffffff,0xaaaaaa,1.8));
+    const key = new THREE.DirectionalLight(0xffffff,2);
+    key.position.set(5,10,5); key.castShadow=true;
+    key.shadow.mapSize.set(2048,2048); key.shadow.normalBias=.02; key.shadow.intensity=.55; scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff,.5); fill.position.set(-5,6,-5); scene.add(fill);
+    const ground = new Reflector(new THREE.PlaneGeometry(200,200),{
+      color:0xffffff, textureWidth:2048, textureHeight:2048
+    });
+    ground.rotation.x=-Math.PI/2; scene.add(ground);
+    ground.material.fragmentShader=ground.material.fragmentShader.replace(
+      "blendOverlay( base.rgb, color )", "mix(color, base.rgb, 0.13)"
+    );
+    ground.material.needsUpdate=true;
+    controls.maxPolarAngle=Math.PI/2-.02;
     const resize = () => { const r=canvas.getBoundingClientRect(); if (!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); };
     new ResizeObserver(resize).observe(canvas); resize();
     new GLTFLoader().load("1.kat.glb", gltf => {
@@ -88,7 +101,20 @@
       const bounds=new THREE.Box3().setFromObject(model);
       const center=bounds.getCenter(new THREE.Vector3());
       const dimensions=bounds.getSize(new THREE.Vector3());
-      model.position.set(-center.x,-bounds.min.y,-center.z);
+      model.position.set(-center.x,-bounds.min.y+.01,-center.z);
+      const anisotropy=renderer.capabilities.getMaxAnisotropy();
+      model.traverse(object=>{
+        if(!object.isMesh) return;
+        object.castShadow=true; object.receiveShadow=true;
+        const materials=Array.isArray(object.material)?object.material:[object.material];
+        for(const material of materials){
+          if(!material) continue;
+          for(const key of ["map","emissiveMap"]){
+            const texture=material[key];
+            if(texture){texture.anisotropy=anisotropy;texture.needsUpdate=true;}
+          }
+        }
+      });
       scene.add(model);
       const sphere=bounds.getBoundingSphere(new THREE.Sphere());
       const radius=Math.max(sphere.radius,.5);
@@ -105,3 +131,4 @@
   </script>
 </body>
 </html>
+
