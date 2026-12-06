@@ -692,8 +692,8 @@
     },
     "080d": {
       "ref": "080d",
-      "location": "Beylikdüzü Adnan Kahveci · Ahenk İstanbul",
-      "details": "2+1 Satılık Daire",
+      "location": "Beylikdüzü Adnan Kahveci",
+      "details": "Ahenk İstanbul · Satılık 2+1 Daire",
       "driveFolderId": "",
       "floors": {
         "1.kat.glb": {
@@ -735,8 +735,77 @@
               "thumbnailUrl": "./080d/assets/360-05.jpg"
             }
           ],
-          "panoramas": [],
-          "entranceArrow": null,
+          "panoramas": [
+            {
+              "driveFileId": "080d-360-01",
+              "title": "Salon",
+              "url": "./080d/assets/360-01.jpg",
+              "thumbnailUrl": "./080d/assets/360-01.jpg",
+              "position": [
+                -0.0024919609814627814,
+                0.01609248010909405,
+                -0.20501613959904208
+              ]
+            },
+            {
+              "driveFileId": "080d-360-02",
+              "title": "Banyo",
+              "url": "./080d/assets/360-02.jpg",
+              "thumbnailUrl": "./080d/assets/360-02.jpg",
+              "position": [
+                0.23742509202927167,
+                0.016099978757479327,
+                0.2423119962342169
+              ]
+            },
+            {
+              "driveFileId": "080d-360-03",
+              "title": "Yatak Odası",
+              "url": "./080d/assets/360-03.jpg",
+              "thumbnailUrl": "./080d/assets/360-03.jpg",
+              "position": [
+                -0.007032908599491202,
+                0.016107474803452804,
+                0.23542806271698066
+              ]
+            },
+            {
+              "driveFileId": "080d-360-04",
+              "title": "Mutfak",
+              "url": "./080d/assets/360-04.jpg",
+              "thumbnailUrl": "./080d/assets/360-04.jpg",
+              "position": [
+                -0.05534988600076933,
+                0.016099957676615987,
+                -0.050675671681257486
+              ]
+            },
+            {
+              "driveFileId": "080d-360-05",
+              "title": "Banyo 2",
+              "url": "./080d/assets/360-05.jpg",
+              "thumbnailUrl": "./080d/assets/360-05.jpg",
+              "position": [
+                0.2211837484870613,
+                0.016092469782010486,
+                0.06146556549390314
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.3068876417878656,
+              0.010900163937467042,
+              -0.05763247028760533
+            ],
+            "direction": [
+              -0.9998476951563913,
+              0,
+              -0.017452406437283498
+            ],
+            "length": 0.10428847609197124,
+            "moveAmount": 0.012514617131036548
+          },
           "stairArrows": []
         }
       },
