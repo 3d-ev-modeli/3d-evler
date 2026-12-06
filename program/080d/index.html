@@ -3,42 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f4">
-  <meta name="description" content="Beylikdüzü Adnan Kahveci, Ahenk İstanbul 2+1 daire. 3D maket sunumu.">
+  <meta name="theme-color" content="#f8f8f7">
+  <meta name="description" content="Beylikdüzü Adnan Kahveci, Ahenk İstanbul satılık 2+1 daire. 3D maket sunumu.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
-  <meta property="og:title" content="Ahenk İstanbul · 2+1 Satılık Daire | Ref 080d">
-  <meta property="og:description" content="Beylikdüzü Adnan Kahveci · 3D maket sunumu">
+  <meta property="og:title" content="Beylikdüzü Adnan Kahveci · Satılık 2+1 Daire | Ref 080d">
+  <meta property="og:description" content="Ahenk İstanbul · 3D maket sunumu">
   <meta property="og:image" content="https://3d-ev-modeli.github.io/3d-evler/program/080d/assets/kapak.jpg">
   <meta property="og:image:alt" content="Ahenk İstanbul konutları">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Ahenk İstanbul · Ref 080d</title>
+  <title>Beylikdüzü Adnan Kahveci · Ref 080d</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.176.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.176.0/examples/jsm/"}}
   </script>
   <style>
-    :root { color-scheme:light; --ink:#25303a; --muted:#68727c; --accent:#b71f2b; --paper:#f6f7f4; --card:#fff; }
+    :root { color-scheme:light; --ink:#28313a; --muted:#6f777e; --red:#bd2029; --cyan:#00d8ff; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
-    .page { width:min(1120px,100%); margin:auto; padding:18px clamp(14px,3vw,32px) 12px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 2px 14px; }
-    .listing-heading { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:16px; row-gap:4px; }
-    .ref { display:inline-block; border-radius:20px; background:var(--accent); color:#fff; padding:6px 14px; font-size:13px; letter-spacing:.06em; white-space:nowrap; }
-    h1 { font-size:clamp(21px,4vw,32px); line-height:1.12; margin:0; letter-spacing:.01em; }
-    .location { color:var(--muted); font-size:clamp(14px,2.4vw,17px); }
-    .subtitle { margin:6px 0 0; color:var(--muted); font-size:clamp(15px,2.5vw,18px); font-weight:600; letter-spacing:.01em; }
-    .model-card { overflow:hidden; border-radius:18px; background:#fff; box-shadow:0 10px 32px #26323d14; }
-    #model { height:min(66vh,680px); min-height:360px; width:100%; display:block; touch-action:none; background:#fff; }
-    .status { padding:9px 16px 12px; color:var(--muted); font-size:13px; text-align:center; }
-    .details { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; padding:12px 8px 2px; }
-    .tag { background:#fff; border:1px solid #e4e7e8; border-radius:18px; padding:7px 13px; color:#4c5660; font-size:14px; }
-    footer { padding:14px 8px max(8px,env(safe-area-inset-bottom)); text-align:center; color:#899197; font-size:14px; }
+    html,body { min-height:100%; margin:0; }
+    body { background:#fafaf9; color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .page { width:min(1440px,100%); margin:0 auto; padding:16px clamp(14px,2.8vw,34px) 20px; }
+    header { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:18px; padding:3px 3px 14px; }
+    h1 { margin:0; font-size:clamp(22px,3.2vw,34px); line-height:1.12; font-weight:750; letter-spacing:.005em; }
+    .subtitle { margin:6px 0 0; color:#565f66; font-size:clamp(15px,2.2vw,21px); line-height:1.25; font-weight:620; }
+    .ref { flex:none; border-radius:999px; background:var(--red); color:white; padding:9px 17px; font-size:clamp(15px,1.8vw,19px); font-weight:650; letter-spacing:.04em; white-space:nowrap; }
+    .model-card { position:relative; overflow:hidden; border-radius:20px; background:#fff; box-shadow:0 12px 34px #26323d18; }
+    #model { width:100%; height:min(69vh,760px); min-height:390px; display:block; touch-action:none; background:#fff; }
+    .status { position:absolute; inset:auto 12px 12px; margin:0; padding:10px 14px; border-radius:12px; background:#ffffffec; color:#63434a; font-size:14px; text-align:center; }
+    #markers { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    .marker { position:absolute; transform:translate(-50%,-50%); width:clamp(40px,5vw,56px); height:clamp(40px,5vw,56px); border:2px solid #fff; border-radius:50%; background:radial-gradient(circle at 35% 30%,#55efff,#008be8 67%,#004baf); box-shadow:0 0 0 2px #00cfff,0 0 17px 5px #00cfff9c,0 5px 13px #153f72aa; color:#fff; font-weight:800; font-size:11px; letter-spacing:-.04em; display:grid; place-items:center; cursor:pointer; pointer-events:auto; text-shadow:0 1px 2px #07518e; }
+    .marker:active { transform:translate(-50%,-50%) scale(.94); }
+    .viewer { position:fixed; z-index:5; inset:0; display:none; background:#101316; }
+    .viewer.open { display:block; }
+    #pano { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+    .pano-top { position:absolute; top:max(14px,env(safe-area-inset-top)); left:14px; right:14px; display:flex; align-items:center; justify-content:space-between; gap:12px; pointer-events:none; }
+    .pano-title,.return { border:1px solid #ffffff62; border-radius:999px; background:#121820cf; color:white; backdrop-filter:blur(10px); }
+    .pano-title { padding:10px 16px; font-size:16px; font-weight:650; }
+    .return { pointer-events:auto; padding:10px 17px; font:650 15px system-ui,sans-serif; cursor:pointer; }
     @media(max-width:650px) {
-      .page { padding:12px 12px 8px; }
-      header { align-items:flex-start; }
-      .listing-heading { column-gap:10px; }
-      #model { height:56vh; min-height:330px; }
+      .page { padding:12px 12px 14px; }
+      header { align-items:flex-start; min-height:auto; padding-bottom:12px; gap:10px; }
+      h1 { font-size:clamp(20px,5.2vw,29px); }
+      .subtitle { font-size:clamp(14px,3.7vw,18px); }
+      .ref { padding:8px 12px; font-size:14px; }
+      .model-card { border-radius:16px; }
+      #model { height:62vh; min-height:360px; }
+      .marker { width:44px; height:44px; font-size:10px; }
     }
   </style>
 </head>
@@ -46,111 +56,123 @@
   <main class="page">
     <header>
       <div>
-        <h1>BEYLİKDÜZÜ · ADNAN KAHVECİ</h1>
+        <h1>BEYLİKDÜZÜ ADNAN KAHVECİ</h1>
         <p class="subtitle">AHENK İSTANBUL · SATILIK 2+1 DAİRE</p>
       </div>
-      <span class="ref">Ahenk İstanbul · Ref: 080d</span>
+      <span class="ref">Ref: 080d</span>
     </header>
     <section class="model-card" aria-label="Dairenin 3 boyutlu maketi">
       <canvas id="model" aria-label="3 boyutlu daire modeli"></canvas>
-      <p id="modelStatus" class="status" aria-live="polite" hidden></p>
+      <div id="markers" aria-label="360 derece fotoğraf noktaları"></div>
+      <p id="modelStatus" class="status" hidden></p>
     </section>
-    <footer>360° Sunum</footer>
   </main>
+  <section id="viewer" class="viewer" aria-modal="true" role="dialog" aria-label="360 derece oda görünümü">
+    <canvas id="pano" aria-label="360 derece görünüm"></canvas>
+    <div class="pano-top"><span id="panoTitle" class="pano-title"></span><button id="return" class="return" type="button">← Makete dön</button></div>
+  </section>
   <script type="module">
     import * as THREE from "three";
     import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { Reflector } from "three/addons/objects/Reflector.js";
 
-    const canvas = document.querySelector("#model");
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xffffff);
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
-    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    const controls = new OrbitControls(camera, canvas);
-    controls.enableDamping = true;
-    controls.dampingFactor = .06;
-    controls.minDistance = 2;
-    controls.maxDistance = 90;
-    controls.target.set(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xffffff,0xaaaaaa,1.55));
-    const key = new THREE.DirectionalLight(0xffffff,2.1);
-    key.position.set(5,10,5); key.castShadow=true;
-    key.shadow.mapSize.set(2048,2048); key.shadow.normalBias=.02; key.shadow.intensity=.55; scene.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff,.4); fill.position.set(-5,6,-5); scene.add(fill);
-    const ground = new Reflector(new THREE.PlaneGeometry(200,200),{
-      color:0xffffff, textureWidth:2048, textureHeight:2048
-    });
-    ground.rotation.x=-Math.PI/2; scene.add(ground);
-    ground.material.fragmentShader=ground.material.fragmentShader.replace(
-      "blendOverlay( base.rgb, color )", "mix(color, base.rgb, 0.13)"
-    );
-    ground.material.needsUpdate=true;
-    const shadowCatcher = new THREE.Mesh(
-      new THREE.PlaneGeometry(200,200),
-      new THREE.ShadowMaterial({color:0x30343a,opacity:.18})
-    );
-    shadowCatcher.rotation.x=-Math.PI/2;
-    shadowCatcher.position.y=.001;
-    shadowCatcher.receiveShadow=true;
-    shadowCatcher.material.depthWrite=false;
-    scene.add(shadowCatcher);
-    controls.maxPolarAngle=Math.PI/2-.02;
-    const resize = () => { const r=canvas.getBoundingClientRect(); if (!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); };
-    new ResizeObserver(resize).observe(canvas); resize();
-    new GLTFLoader().load("1.kat.glb", gltf => {
-      const model=gltf.scene;
-      model.updateMatrixWorld(true);
-      const bounds=new THREE.Box3().setFromObject(model);
-      const center=bounds.getCenter(new THREE.Vector3());
-      const dimensions=bounds.getSize(new THREE.Vector3());
-      model.position.set(-center.x,-bounds.min.y+.01,-center.z);
-      const modelRadius=Math.max(bounds.getBoundingSphere(new THREE.Sphere()).radius,.5);
-      const shadowExtent=modelRadius*1.35;
-      key.shadow.camera.left=-shadowExtent;
-      key.shadow.camera.right=shadowExtent;
-      key.shadow.camera.top=shadowExtent;
-      key.shadow.camera.bottom=-shadowExtent;
-      key.shadow.camera.near=.1;
-      key.shadow.camera.far=modelRadius*5;
-      key.shadow.camera.updateProjectionMatrix();
-      key.shadow.camera.updateMatrixWorld();
-      const anisotropy=renderer.capabilities.getMaxAnisotropy();
-      model.traverse(object=>{
-        if(!object.isMesh) return;
-        object.castShadow=true; object.receiveShadow=true;
-        const materials=Array.isArray(object.material)?object.material:[object.material];
-        for(const material of materials){
-          if(!material) continue;
-          for(const key of ["map","emissiveMap"]){
-            const texture=material[key];
-            if(texture){texture.anisotropy=anisotropy;texture.needsUpdate=true;}
-          }
-        }
-      });
-      scene.add(model);
-      const radius=modelRadius;
-      const target=new THREE.Vector3(0,dimensions.y*.5,0);
-      controls.target.copy(target);
-      camera.near=Math.max(radius/1000,.005); camera.far=radius*100; camera.updateProjectionMatrix();
-      camera.position.copy(target).add(new THREE.Vector3(radius*1.55,radius*1.2,radius*1.75));
-      controls.minDistance=radius*.7; controls.maxDistance=radius*9;
-      controls.update();
-    }, undefined, error => {
-      console.error(error);
-      const status=document.querySelector("#modelStatus");
-      status.textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
-      status.hidden=false;
-    });
-    function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera); }
-    animate();
+    const points = [
+      {title:"Salon", url:"./assets/360-01.jpg", position:[-0.0024919609814627814,0.01609248010909405,-0.20501613959904208]},
+      {title:"Banyo", url:"./assets/360-02.jpg", position:[0.23742509202927167,0.016099978757479327,0.2423119962342169]},
+      {title:"Yatak Odası", url:"./assets/360-03.jpg", position:[-0.007032908599491202,0.016107474803452804,0.23542806271698066]},
+      {title:"Mutfak", url:"./assets/360-04.jpg", position:[-0.05534988600076933,0.016099957676615987,-0.050675671681257486]},
+      {title:"Banyo 2", url:"./assets/360-05.jpg", position:[0.2211837484870613,0.016092469782010486,0.06146556549390314]}
+    ];
+    const entrance = {position:[0.3068876417878656,0.010900163937467042,-0.05763247028760533],direction:[-0.9998476951563913,0,-0.017452406437283498],length:0.10428847609197124};
 
+    const canvas=document.querySelector("#model"), markerLayer=document.querySelector("#markers");
+    const scene=new THREE.Scene(); scene.background=new THREE.Color(0xffffff);
+    const camera=new THREE.PerspectiveCamera(34,1,.001,10000);
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:"high-performance"});
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));
+    renderer.outputColorSpace=THREE.SRGBColorSpace;
+    renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.18;
+    renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+    const controls=new OrbitControls(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.055;
+    controls.minDistance=.5; controls.maxDistance=30; controls.maxPolarAngle=Math.PI/2-.015;
+    scene.add(new THREE.HemisphereLight(0xffffff,0xc5c3bf,1.35));
+    const sun=new THREE.DirectionalLight(0xfff8ed,2.35); sun.position.set(-4,8,5); sun.castShadow=true;
+    sun.shadow.mapSize.set(2048,2048); sun.shadow.normalBias=.018; sun.shadow.bias=-.00008; scene.add(sun);
+    const fill=new THREE.DirectionalLight(0xffffff,.65); fill.position.set(4,5,-6); scene.add(fill);
+    const floor=new Reflector(new THREE.PlaneGeometry(8,8),{color:0xffffff,textureWidth:1024,textureHeight:1024});
+    floor.rotation.x=-Math.PI/2; floor.position.y=.001;
+    floor.material.fragmentShader=floor.material.fragmentShader.replace("blendOverlay( base.rgb, color )","mix(color, base.rgb, 0.12)");
+    floor.material.needsUpdate=true; scene.add(floor);
+    const shadow=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({color:0x33302c,opacity:.17}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=.002; shadow.receiveShadow=true; shadow.material.depthWrite=false; scene.add(shadow);
+
+    let root=null, markerObjects=[], markerEls=[], frameRequest=0;
+    const status=document.querySelector("#modelStatus");
+    const loader=new GLTFLoader();
+    loader.load("./zemin_isik_islenmis.glb",({scene:model})=>{
+      model.updateMatrixWorld(true);
+      const bounds=new THREE.Box3().setFromObject(model), center=bounds.getCenter(new THREE.Vector3());
+      const size=bounds.getSize(new THREE.Vector3()), offset=new THREE.Vector3(-center.x,-bounds.min.y+.012,-center.z);
+      root=new THREE.Group(); root.position.copy(offset); root.add(model); scene.add(root);
+      const radius=Math.max(size.length()*.5,.1), span=radius*1.55;
+      sun.shadow.camera.left=-span; sun.shadow.camera.right=span; sun.shadow.camera.top=span; sun.shadow.camera.bottom=-span;
+      sun.shadow.camera.near=.1; sun.shadow.camera.far=radius*8; sun.shadow.camera.updateProjectionMatrix();
+      const anisotropy=renderer.capabilities.getMaxAnisotropy();
+      model.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(!m)continue;m.needsUpdate=true;for(const k of ["map","emissiveMap"]){if(m[k]){m[k].colorSpace=THREE.SRGBColorSpace;m[k].anisotropy=anisotropy;m[k].needsUpdate=true;}}}});
+      const target=offset.clone().add(new THREE.Vector3(0,size.y*.53,0));
+      controls.target.copy(target);
+      camera.position.copy(target).add(new THREE.Vector3(radius*1.42,radius*1.16,radius*1.7));
+      camera.near=Math.max(radius/1500,.001); camera.far=radius*80; camera.updateProjectionMatrix();
+      controls.minDistance=radius*.7; controls.maxDistance=radius*8; controls.update();
+      points.forEach((p,i)=>{
+        const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:makeMarkerTexture(),transparent:true,depthTest:false,depthWrite:false}));
+        sprite.position.set(...p.position).add(offset).setY(p.position[1]+offset.y+.032);
+        sprite.scale.set(radius*.17,radius*.17,1); sprite.renderOrder=4; sprite.userData.point=p; scene.add(sprite); markerObjects.push(sprite);
+        const el=document.createElement("button"); el.type="button"; el.className="marker"; el.textContent="360°"; el.setAttribute("aria-label",p.title+" 360 derece fotoğrafını aç");
+        el.addEventListener("click",()=>openPano(p)); markerLayer.append(el); markerEls.push(el);
+      });
+      const dir=new THREE.Vector3(...entrance.direction).normalize();
+      const arrow=new THREE.ArrowHelper(dir,new THREE.Vector3(...entrance.position).add(offset).setY(entrance.position[1]+offset.y+.021),entrance.length,0xffc928,entrance.length*.34,entrance.length*.23);
+      arrow.line.material.color.set(0xffc928); arrow.cone.material.color.set(0xffc928); arrow.line.material.transparent=true; arrow.line.material.opacity=.96;
+      arrow.line.material.depthTest=false; arrow.cone.material.depthTest=false; arrow.renderOrder=5; arrow.line.renderOrder=5; arrow.cone.renderOrder=5; scene.add(arrow);
+    },undefined,error=>{console.error(error);status.textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin.";status.hidden=false;});
+
+    function makeMarkerTexture(){
+      const c=document.createElement("canvas"); c.width=c.height=256; const x=c.getContext("2d");
+      const glow=x.createRadialGradient(128,128,35,128,128,126); glow.addColorStop(0,"#61f5ff");glow.addColorStop(.48,"#00aaff");glow.addColorStop(.76,"#0873df");glow.addColorStop(1,"#034a9d");
+      x.shadowColor="#00cfff";x.shadowBlur=30;x.fillStyle=glow;x.beginPath();x.arc(128,128,99,0,Math.PI*2);x.fill();
+      x.shadowBlur=0;x.lineWidth=10;x.strokeStyle="white";x.beginPath();x.arc(128,128,94,0,Math.PI*2);x.stroke();
+      x.fillStyle="white";x.font="bold 43px system-ui";x.textAlign="center";x.textBaseline="middle";x.fillText("360°",128,128);
+      return new THREE.CanvasTexture(c);
+    }
+    function resizeMain(){
+      const r=canvas.getBoundingClientRect(); if(!r.width||!r.height)return;
+      renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix();
+    }
+    function positionMarkers(){
+      const rect=canvas.getBoundingClientRect(); if(!rect.width||!rect.height)return;
+      markerObjects.forEach((obj,i)=>{const v=obj.position.clone().project(camera);const visible=v.z<1&&v.z>-1&&v.x>-1.08&&v.x<1.08&&v.y>-1.08&&v.y<1.08;const el=markerEls[i];el.style.display=visible?"grid":"none";if(visible){el.style.left=((v.x*.5+.5)*rect.width)+"px";el.style.top=((-v.y*.5+.5)*rect.height)+"px";}});
+    }
+    new ResizeObserver(resizeMain).observe(canvas); resizeMain();
+    const raycaster=new THREE.Raycaster(), pointer=new THREE.Vector2();
+    canvas.addEventListener("click",e=>{const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-((e.clientY-rect.top)/rect.height)*2+1);raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(markerObjects)[0];if(hit?.object.userData.point)openPano(hit.object.userData.point);});
+
+    const viewer=document.querySelector("#viewer"), panoCanvas=document.querySelector("#pano"), panoTitle=document.querySelector("#panoTitle");
+    let panoRenderer=null,panoScene=null,panoCamera=null,panoControls=null,panoMesh=null;
+    function openPano(point){
+      viewer.classList.add("open"); panoTitle.textContent=point.title;
+      if(!panoRenderer){panoScene=new THREE.Scene();panoCamera=new THREE.PerspectiveCamera(75,1,.1,100);panoRenderer=new THREE.WebGLRenderer({canvas:panoCanvas,antialias:true,powerPreference:"high-performance"});panoRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));panoRenderer.outputColorSpace=THREE.SRGBColorSpace;panoControls=new OrbitControls(panoCamera,panoCanvas);panoControls.enableDamping=true;panoControls.enableZoom=true;panoControls.minDistance=.1;panoControls.maxDistance=1;panoCamera.position.set(0,0,0.01);}
+      new THREE.TextureLoader().load(point.url,texture=>{texture.colorSpace=THREE.SRGBColorSpace;if(panoMesh){panoScene.remove(panoMesh);panoMesh.geometry.dispose();panoMesh.material.dispose();}const geo=new THREE.SphereGeometry(20,64,48);geo.scale(-1,1,1);panoMesh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:texture}));panoScene.add(panoMesh);});
+      resizePano();cancelAnimationFrame(frameRequest);panoLoop();
+    }
+    function resizePano(){const r=panoCanvas.getBoundingClientRect();if(!r.width||!r.height||!panoRenderer)return;panoRenderer.setSize(r.width,r.height,false);panoCamera.aspect=r.width/r.height;panoCamera.updateProjectionMatrix();}
+    function panoLoop(){if(!viewer.classList.contains("open"))return;panoControls.update();panoRenderer.render(panoScene,panoCamera);frameRequest=requestAnimationFrame(panoLoop);}
+    document.querySelector("#return").addEventListener("click",()=>{viewer.classList.remove("open");cancelAnimationFrame(frameRequest);requestAnimationFrame(renderLoop);});
+    window.addEventListener("keydown",e=>{if(e.key==="Escape"&&viewer.classList.contains("open"))document.querySelector("#return").click();});
+    new ResizeObserver(resizePano).observe(panoCanvas);
+    function renderLoop(){controls.update();renderer.render(scene,camera);positionMarkers();requestAnimationFrame(renderLoop);}
+    renderLoop();
   </script>
 </body>
 </html>
-
