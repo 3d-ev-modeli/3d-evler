@@ -816,6 +816,60 @@
       "roundImage": "./080d/assets/kapak.jpg",
       "musicUrl": "",
       "sharePath": "./080d/"
+    },
+    "ref-078d": {
+      "ref": "078d",
+      "location": "Beylikdüzü Adnan Kahveci",
+      "details": "Ahenk İstanbul Satılık 2+1 Daire",
+      "localPortfolioId": "local-2d18a3a420657468382bc8f8",
+      "floors": {
+        "2-kat-iyilestirilmis.glb": {
+          "modelAssetId": "local-076c4ceda38d556a505e2dee",
+          "panoramaPhotos": [
+            {
+              "id": "local-056b230dfe7372411a5994d5",
+              "sourceName": "IMG_20261204_161855_00_001.jpg",
+              "title": "IMG_20261204_161855_00_001",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-056b230dfe7372411a5994d5-cc36b5731cc5.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-056b230dfe7372411a5994d5-cc36b5731cc5.jpg"
+            },
+            {
+              "id": "local-6ccc03a39bdb77bfabcff4b7",
+              "sourceName": "IMG_20261204_161912_00_002.jpg",
+              "title": "IMG_20261204_161912_00_002",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-6ccc03a39bdb77bfabcff4b7-983211fea61f.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-6ccc03a39bdb77bfabcff4b7-983211fea61f.jpg"
+            },
+            {
+              "id": "local-3d24cb5398e7b07432a57f05",
+              "sourceName": "IMG_20261204_161935_00_003.jpg",
+              "title": "IMG_20261204_161935_00_003",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-3d24cb5398e7b07432a57f05-415fe0ed4172.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-3d24cb5398e7b07432a57f05-415fe0ed4172.jpg"
+            },
+            {
+              "id": "local-73efa4e4a34a703b333486b6",
+              "sourceName": "IMG_20261204_161951_00_004.jpg",
+              "title": "IMG_20261204_161951_00_004",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-73efa4e4a34a703b333486b6-0f04e758fdb2.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-73efa4e4a34a703b333486b6-0f04e758fdb2.jpg"
+            },
+            {
+              "id": "local-ef439b3d6cbdf7882d765359",
+              "sourceName": "IMG_20261204_162028_00_005.jpg",
+              "title": "IMG_20261204_162028_00_005",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-ef439b3d6cbdf7882d765359-c552d76403e3.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-ef439b3d6cbdf7882d765359-c552d76403e3.jpg"
+            }
+          ],
+          "panoramas": []
+        }
+      },
+      "activeFloors": [
+        "2-kat-iyilestirilmis.glb"
+      ],
+      "coverImage": "./covers/078d-bab04c1ea8c8.jpg",
+      "sharePath": "./share/ref-078d-bab04c1ea8c8.html"
     }
   }
 }
