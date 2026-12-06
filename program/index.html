@@ -1278,17 +1278,8 @@ portraitPlayer.addEventListener("ended", () => {
 });
 portraitPlayer.addEventListener("error", () => { if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); } });
 
-const stopPortraitObserver = new MutationObserver(() => {
-    // 360 fotoğraf ve Bilgiler açıkken dikey video arka planda sürer.
-    const openDialog = document.querySelector("dialog[open]");
-    if (openDialog && openDialog.id !== "detailDialog" && !portraitFullscreenOpen) {
-        if (portraitPlaying) {
-            pausePortraitVideo();
-            resumeMusicAfterVideo();
-        }
-    }
-});
-document.querySelectorAll("dialog").forEach(dialog => stopPortraitObserver.observe(dialog, {attributes:true, attributeFilter:["open"]}));
+// Dikey video ekran geçişlerinde otomatik duraklatılmaz. Kullanıcı maketteki durdurma
+// düğmesiyle durdurur; ayrı video penceresi açılırsa açıkça durdurulur.
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
