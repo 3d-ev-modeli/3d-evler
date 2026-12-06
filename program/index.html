@@ -1737,11 +1737,20 @@ function closePanorama() {
   panoRenderer = panoScene = panoCamera = panoControls = null;
 }
 
-panoClose.addEventListener("click", closePanorama);
+let panoramaMusicWasPlaying = false;
+panoClose.addEventListener("click", () => {
+  const resume = panoramaMusicWasPlaying && !!backgroundMusic.dataset.url;
+  closePanorama();
+  panoramaMusicWasPlaying = false;
+  if (resume && backgroundMusic.paused) startMusic();
+});
 
 function openPanorama(pano) {
   if (!pano || !pano.url) return;
+  const musicWasPlaying = !backgroundMusic.paused && !!backgroundMusic.dataset.url;
   closePanorama();
+  panoramaMusicWasPlaying = musicWasPlaying;
+  if (musicWasPlaying) startMusic();
   activePanorama = pano;
   panoTitle.textContent = "";
   panoTitle.hidden = true;
