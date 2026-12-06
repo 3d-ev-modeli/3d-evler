@@ -500,7 +500,7 @@ button, .open {
 #portfolioActions { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; max-width:660px; box-sizing:border-box; margin:0 auto; }
 #portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:40px; min-width:0; margin:0; }
 #portfolioActions > button svg { width:17px; height:17px; flex:0 0 17px; }
-#portfolioActions > button[hidden], #portfolioActions > button:disabled { display:none !important; }
+#portfolioActions > button[hidden], #portfolioActions > button:disabled { display:inline-flex !important; visibility:visible !important; background:#e5e7eb !important; color:#27272a !important; opacity:1; pointer-events:none; cursor:default; }
 #portfolioActions > #droneOpenButton, #portfolioActions > #videoOpenButton, #portfolioActions > #catalogOpenButton { display:none !important; }
 #locationOpenButton { background:#0891b2; color:#fff; border-radius:9px; }
 #photosOpenButton { background:#d97706; color:#fff; border-radius:9px; }
@@ -1162,6 +1162,15 @@ let sharedVideoUrl = "";
 
 let activePhotos = null;
 const portraitStage = document.getElementById("portraitVideoStage");
+function applyPortfolioMediaCanvasShift() {
+  const canvas = viewer.querySelector("canvas");
+  if (!canvas) return;
+  const occupied = !portraitStage.hidden;
+  canvas.style.transform = occupied ? "translateX(clamp(-96px, -14vw, -52px)) scale(.9)" : "";
+  canvas.style.transformOrigin = "center center";
+}
+new MutationObserver(applyPortfolioMediaCanvasShift).observe(viewer,{childList:true});
+new MutationObserver(applyPortfolioMediaCanvasShift).observe(portraitStage,{attributes:true,attributeFilter:["hidden"]});
 const portraitPlayer = document.getElementById("portraitVideoPlayer");
 const portraitPlayButton = document.getElementById("portraitVideoPlay");
 let portraitFiles = [];
