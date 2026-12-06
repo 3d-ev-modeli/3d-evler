@@ -29,7 +29,7 @@
     .location { color:var(--muted); font-size:clamp(14px,2.4vw,17px); }
     .model-card { overflow:hidden; border-radius:18px; background:#fff; box-shadow:0 10px 32px #26323d14; }
     #model { height:min(66vh,680px); min-height:360px; width:100%; display:block; touch-action:none; background:#fff; }
-    .hint { padding:9px 16px 12px; color:var(--muted); font-size:13px; text-align:center; }
+    .status { padding:9px 16px 12px; color:var(--muted); font-size:13px; text-align:center; }
     .details { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; padding:12px 8px 2px; }
     .tag { background:#fff; border:1px solid #e4e7e8; border-radius:18px; padding:7px 13px; color:#4c5660; font-size:14px; }
     footer { padding:14px 8px max(8px,env(safe-area-inset-bottom)); text-align:center; color:#899197; font-size:14px; }
@@ -54,7 +54,7 @@
     </header>
     <section class="model-card" aria-label="Dairenin 3 boyutlu maketi">
       <canvas id="model" aria-label="3 boyutlu daire modeli"></canvas>
-      <div class="hint">Modeli çevirmek için sürükleyin · Yakınlaştırmak için iki parmağınızı kullanın</div>
+      <p id="modelStatus" class="status" aria-live="polite" hidden></p>
     </section>
     <footer>360° Sunum</footer>
   </main>
@@ -142,7 +142,12 @@
       camera.position.copy(target).add(new THREE.Vector3(radius*1.55,radius*1.2,radius*1.75));
       controls.minDistance=radius*.7; controls.maxDistance=radius*9;
       controls.update();
-    }, undefined, error => { console.error(error); document.querySelector(".hint").textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin."; });
+    }, undefined, error => {
+      console.error(error);
+      const status=document.querySelector("#modelStatus");
+      status.textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin.";
+      status.hidden=false;
+    });
     function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera); }
     animate();
 
