@@ -1207,9 +1207,11 @@ function applyVideo(folder, name) {
   activeLocation = locationTarget(locationLinks[ref]);
   locationButton.hidden = !activeLocation;
   const price = document.getElementById("portfolioPrice");
-  price.textContent = displayPrice(prices[ref]);
-  price.dataset.shine = price.textContent;
-  price.hidden = !price.textContent;
+  if (price) {
+    price.textContent = displayPrice(prices[ref]);
+    price.dataset.shine = price.textContent;
+    price.hidden = !price.textContent;
+  }
   sharedVideoUrl = sharedMediaUrl(ref, "video");
   videoButton.hidden = !sharedVideoUrl && !videoTarget(activeVideoUrl);
   stopPortraitVideo();
