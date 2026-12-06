@@ -353,12 +353,11 @@ button, .open {
 }
 
 #portfolioActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:4px 12px; background:#fff; }
-#portfolioActions > [hidden] { display:none !important; }
-#portfolioActions #droneOpenButton,#portfolioActions #videoOpenButton,#portfolioActions #catalogOpenButton { display:none !important; }
+#portfolioActions > [hidden] { display:flex !important; visibility:hidden; pointer-events:none; }
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
-#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; display:inline-block; width:max-content; color:transparent; background:linear-gradient(180deg,#ffe4e4 0%,#e64a4a 20%,#a00000 43%,#f02b2b 55%,#760000 78%,#cb1515 100%); -webkit-background-clip:text; background-clip:text; font:700 clamp(18px,4vw,24px) "Cambria","Avenir Next",Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none; max-width:calc(100% - 110px); white-space:nowrap; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
+#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; display:inline-block; width:max-content; color:transparent; background:linear-gradient(180deg,#ffe4e4 0%,#e64a4a 20%,#a00000 43%,#f02b2b 55%,#760000 78%,#cb1515 100%); -webkit-background-clip:text; background-clip:text; font:700 clamp(18px,4vw,24px) Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none; max-width:calc(100% - 110px); white-space:nowrap; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
 #locationDialog { border:0; padding:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; }
 #locationDialog::backdrop { background:#000b; }
 #locationClose { position:absolute; top:8px; right:12px; z-index:1; }
@@ -499,14 +498,21 @@ button, .open {
 </style>
 <style id="portfolio-final-layout">
 #portfolioActions { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; max-width:660px; box-sizing:border-box; margin:0 auto; }
-#portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:40px; min-width:0; margin:0; }
-#portfolioActions > button svg { width:17px; height:17px; flex:0 0 17px; }
+#portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:36px; min-width:0; margin:0; }
+#portfolioActions > button svg { width:15px; height:15px; flex:0 0 15px; }
 #portfolioActions > button[hidden], #portfolioActions > button:disabled { display:inline-flex !important; visibility:visible !important; background:#e5e7eb !important; color:#27272a !important; opacity:1; pointer-events:none; cursor:default; }
-#portfolioActions > #droneOpenButton, #portfolioActions > #videoOpenButton, #portfolioActions > #catalogOpenButton { display:none !important; }
-#locationOpenButton { background:#0891b2; color:#fff; border-radius:9px; }
-#photosOpenButton { background:#d97706; color:#fff; border-radius:9px; }
-#detailOpenButton { background:#e5e7eb; color:#27272a; border-radius:9px; }
-@keyframes roundEqPulse { from { height:5px; } to { height:19px; } }
+#catalogOpenButton { background:#db2777; color:white; border-radius:7px; }
+#catalogOpenButton svg { fill:currentColor; }
+#portfolioRound { position:absolute; top:68px; right:14px; width:94px; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:5; }
+#portfolioRound[hidden], #portfolioRound button[hidden] { display:none !important; }
+#portfolioRoundFaces { position:relative; width:94px; height:94px; perspective:500px; }
+#portfolioRoundFaces > img, #portfolioRoundFaces > video { position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; border-radius:50%; object-fit:cover; border:2px solid #374151; box-shadow:0 4px 12px #0005; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:transform .85s cubic-bezier(.22,.75,.22,1); }
+#portfolioRoundFaces > video { transform:rotateY(-180deg); pointer-events:none; }
+#portfolioRoundFaces.has-video > img { cursor:pointer; }
+#portfolioRoundFaces.playing > img { transform:rotateY(180deg); pointer-events:none; }
+#portfolioRoundFaces.playing > video { transform:rotateY(0deg); pointer-events:auto; cursor:pointer; }
+#roundTestPlay { width:28px; height:28px; padding:0; margin:0; border:0; border-radius:0; background:transparent; color:#d51011; font-size:20px; font-weight:700; box-shadow:none; display:grid; place-items:center; }
+#tour.inactive-portfolio #portfolioRound { display:none !important; }
 </style>
 <style id="price-shine-effect">
 
@@ -552,10 +558,35 @@ button, .open {
 </style>
 
 
+<style id="round-equalizer-style">
+#roundControlRow { display:grid; grid-template-columns:29px 28px 29px; gap:4px; width:94px; height:28px; align-items:center; justify-items:center; }
+#roundControlRow[hidden] { display:none !important; }
+#roundControlRow #roundTestPlay { grid-column:2; grid-row:1; }
+#roundControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:2px; width:29px; height:28px; pointer-events:none; }
+#roundControlRow .eq-left { grid-column:1; grid-row:1; }
+#roundControlRow .eq-right { grid-column:3; grid-row:1; }
+#roundControlRow .eq-side[hidden] { display:none !important; }
+#roundControlRow .eq-side span { display:block; width:3px; height:4px; flex:0 0 3px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
+#roundControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
+#roundControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
+#roundControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
+/* Mirror fallback animation phases; audio-driven heights already use mirrored indices. */
+#roundControlRow .eq-right span:nth-child(1) { animation-delay:-.43s; }
+#roundControlRow .eq-right span:nth-child(2) { animation-delay:-.16s; }
+#roundControlRow .eq-right span:nth-child(3) { animation-delay:-.58s; }
+#roundControlRow .eq-right span:nth-child(4) { animation-delay:-.31s; }
+#roundControlRow .eq-right span:nth-child(5) { animation-delay:0s; }
+#roundControlRow.audio-reactive .eq-side span { animation:none; }
+@keyframes roundEqPulse { from { height:5px; } to { height:19px; } }
+@media(prefers-reduced-motion:reduce) { #roundControlRow .eq-side span { animation:none; } }
+</style>
+
+
 <style id="v5-layout">
 #tour { position:relative; }
 #portfolioPrice { top:19px; line-height:1; }
-
+#portfolioRound { top:19px; }
 #tourClose { top:8px; right:14px; min-height:28px; padding:4px 10px; display:inline-flex; align-items:center; gap:5px; border:1px solid #d8dde3; border-radius:18px; background:#fff; color:#475569; font:600 11px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 5px #00000012; }
 #tourClose span { font-size:17px; line-height:1; font-weight:400; }
 #tourClose:hover { background:#f4f6f8; }
@@ -564,95 +595,29 @@ button, .open {
 .footer-subtitle { margin:0; }
 #footer .footer-title { display:none !important; }
 @media (max-width:600px) { #footer { padding-bottom:6px; } }
-#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; display:none !important; }
+#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; }
 </style>
 
 
-<style id="portfolio-media-layout">
-/* Price remains on the left; portrait video and model share the right side. */
-#portfolioPrice {
-    left:18px !important;
-    right:auto !important;
-    top:128px !important;
-    text-align:left;
-    color:#b31319 !important;
-    -webkit-text-fill-color:#b31319 !important;
-    background:none !important;
-    -webkit-background-clip:border-box !important;
-    background-clip:border-box !important;
-    -webkit-text-stroke:0 !important;
-    filter:drop-shadow(0 1px 2px #0004) !important;
-    max-width:calc(100% - 125px) !important;
+<style id="round-play-effect">
+#roundTestPlay:not([hidden]) {
+    animation: roundPlayHint 4s ease-in-out infinite;
 }
-#portfolioPrice::after { -webkit-text-fill-color:transparent !important; }
-#portraitVideoStage {
-    position:absolute;
-    z-index:6;
-    right:14px;
-    left:auto;
-    top:124px;
-    width:94px;
-    display:flex;
-    flex-direction:column;
-    align-items:stretch;
-    gap:7px;
+@keyframes roundPlayHint {
+    0%,65%,100% {
+        transform:scale(1);
+        filter:none;
+    }
+    78% {
+        transform:scale(1.17);
+        filter:drop-shadow(0 0 4px #d5101188);
+    }
 }
-#portraitVideoStage[hidden], #portraitVideoStage button[hidden] { display:none !important; }
-#portraitVideoPlayer {
-    display:block;
-    width:100%;
-    aspect-ratio:9 / 16;
-    height:auto;
-    object-fit:cover;
-    object-position:center center;
-    background:#111;
-    border:2px solid #374151;
-    border-radius:12px;
-    box-shadow:0 4px 12px #0005;
-    cursor:pointer;
+#portfolioRound:has(.playing) #roundTestPlay {
+    animation:none;
 }
-#viewer:has(#portraitVideoStage:not([hidden])) > canvas { transform:scale(.9); transform-origin:center center; }
-#portraitControlRow { display:grid; grid-template-columns:19px 50px 19px; gap:3px; width:94px; height:30px; align-items:center; justify-items:center; }
-#portraitControlRow[hidden] { display:none !important; }
-#portraitControlRow #portraitVideoPlay { grid-column:2; grid-row:1; }
-#portraitControlRow .eq-side { display:flex; align-items:center; justify-content:center; gap:1px; width:19px; height:30px; pointer-events:none; }
-#portraitControlRow .eq-left { grid-column:1; grid-row:1; }
-#portraitControlRow .eq-right { grid-column:3; grid-row:1; }
-#portraitControlRow .eq-side[hidden] { display:none !important; }
-#portraitControlRow .eq-side span { display:block; width:2px; height:4px; flex:0 0 2px; border-radius:2px; background:#d51011; animation:roundEqPulse .72s ease-in-out infinite alternate; }
-#portraitControlRow .eq-side span:nth-child(2) { animation-delay:-.31s; }
-#portraitControlRow .eq-side span:nth-child(3) { animation-delay:-.58s; }
-#portraitControlRow .eq-side span:nth-child(4) { animation-delay:-.16s; }
-#portraitControlRow .eq-side span:nth-child(5) { animation-delay:-.43s; }
-#portraitVideoPlay { width:50px; height:30px; min-height:30px; padding:0; margin:0; border:1px solid #9f1711; border-radius:15px; background:linear-gradient(180deg,#ff5a50 0%,#ed3027 48%,#c91c15 100%); color:#fff; font-size:17px; line-height:1; font-weight:800; box-shadow:inset 0 1px 1px #ffffffb8,0 3px 0 #8f1711,0 4px 7px #0005; display:grid; place-items:center; cursor:pointer; transition:transform .12s ease,box-shadow .12s ease,filter .12s ease; }
-#portraitVideoPlay:hover { filter:brightness(1.06); }
-#portraitVideoPlay:active { transform:translateY(2px); box-shadow:inset 0 1px 2px #0003,0 1px 0 #8f1711,0 2px 4px #0004; }
-</style>
-<style id="mobile-action-row-fit">
-@media (max-width:600px) {
-  /* Maket alanını aksiyon satırı ve alt yazı için kısalt; üç düğme ilk ekranda kalsın. */
-  #tour { height:calc(100vh - 74px); height:calc(100dvh - 74px); }
-}
-</style>
-<style id="portrait-inline-fullscreen">
-#portraitVideoStage.portrait-fullscreen {
-  position:fixed !important; inset:0 !important; top:0 !important; right:0 !important; bottom:0 !important; left:0 !important;
-  z-index:10000 !important; width:100vw !important; height:100vh !important; height:100dvh !important;
-  max-width:none !important; max-height:none !important; aspect-ratio:auto !important; margin:0 !important; padding:0 !important;
-  display:flex !important; align-items:center !important; justify-content:center !important;
-  border:0 !important; border-radius:0 !important; background:#000 !important; box-shadow:none !important; transform:none !important;
-}
-#portraitVideoStage.portrait-fullscreen #portraitVideoPlayer {
-  width:100vw !important; height:100vh !important; height:100dvh !important; max-width:100vw !important; max-height:100dvh !important;
-  aspect-ratio:auto !important; object-fit:contain !important; border:0 !important; border-radius:0 !important;
-  background:#000 !important; box-shadow:none !important;
-}
-#portraitVideoStage.portrait-fullscreen #portraitControlRow { display:none !important; }
-#portraitFullscreenClose:not([hidden]) {
-  display:inline-flex; position:fixed; top:calc(env(safe-area-inset-top,0px) + 14px); right:calc(env(safe-area-inset-right,0px) + 14px);
-  z-index:10001; align-items:center; justify-content:center; min-height:42px; padding:8px 14px;
-  border:1px solid #ffffff80; border-radius:22px; background:#202020cc; color:#fff;
-  font:600 14px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 10px #0008; cursor:pointer;
+@media(prefers-reduced-motion:reduce) {
+    #roundTestPlay { animation:none !important; }
 }
 </style>
 </head>
@@ -677,8 +642,7 @@ button, .open {
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"></div>
-    <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitFullscreenClose" type="button" hidden>× Kapat</button><div id="portraitControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
+  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portfolioPrice" hidden></div>
 
     <div id="panoOverlay" hidden>
@@ -950,7 +914,6 @@ function embeddedMediaTarget(value) {
     const url = new URL(value, location.href);
     if (url.origin === location.origin && /\/medya\.html$/i.test(url.pathname)) {
       url.searchParams.set("embed", "1");
-      url.searchParams.set("v", "audio-layout-20261205");
       return url.href;
     }
   } catch {}
@@ -962,6 +925,9 @@ locationButton.addEventListener("click", () => {
   if (!mapTarget) return;
   portfolioReport("konum");
   closePanorama();
+  ++musicRequest;
+  backgroundMusic.pause();
+  musicNeedsGesture = !!backgroundMusic.dataset.url;
   locationFrame.src = mapTarget;
   locationDialog.showModal();
 });
@@ -986,25 +952,13 @@ const detailFrame = document.getElementById("detailFrame");
 let activeDetail = null;
 let catalogHistoryActive = false;
 function openCatalogDetail(url) {
-  const target = new URL(url, location.href);
-  const sameOriginCatalog = target.origin === location.origin && catalogPaths.has(target.pathname);
-  const iosBrowser = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (sameOriginCatalog && iosBrowser) {
-    const pdfTab = window.open(target.href, "_blank");
-    if (pdfTab) {
-      pdfTab.opener = null;
-      return;
-    }
-  }
   if (!catalogHistoryActive) {
     history.pushState({...history.state, __catalogPreview: true}, "", location.href);
     catalogHistoryActive = true;
   }
-  if (sameOriginCatalog) detailFrame.removeAttribute("sandbox");
-  else detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
+  detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
   detailFrame.setAttribute("allow", "fullscreen");
-  detailFrame.src = target.href;
+  detailFrame.src = url;
   detailDialog.showModal();
 }
 window.addEventListener("popstate", () => {
@@ -1035,29 +989,13 @@ document.getElementById("detailClose").addEventListener("click", () => closeDeta
 // Keep mobile zoom/back gestures inside the catalog preview. The visible
 // Kapat button remains the deliberate way to return to the model.
 detailDialog.addEventListener("cancel", event => event.preventDefault());
-detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); });
+detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url; });
 const videoButton = document.getElementById("videoOpenButton");
 const videoDialog = document.getElementById("videoDialog");
 const videoContent = document.getElementById("videoContent");
 const videoSourceLink = document.getElementById("videoSourceLink");
 let videoIsOpen = false;
-let portraitFullscreenOpen = false;
-let musicWasPlayingBeforeVideo = false;
 let activeVideoUrl = "";
-function pauseMusicForVideo() {
-  if (!musicWasPlayingBeforeVideo && !backgroundMusic.paused && backgroundMusic.dataset.url) {
-    musicWasPlayingBeforeVideo = true;
-  }
-  if (!backgroundMusic.paused) {
-    ++musicRequest;
-    backgroundMusic.pause();
-  }
-}
-function resumeMusicAfterVideo() {
-  if (!musicWasPlayingBeforeVideo || tourClosed || portraitPlaying || videoIsOpen || portraitFullscreenOpen) return;
-  musicWasPlayingBeforeVideo = false;
-  if (backgroundMusic.dataset.url) startMusic();
-}
 
 
 const countedPortfolioViews = new Set();
@@ -1155,15 +1093,9 @@ try {
             const key = "ref-" + Number(m[1]) + m[2];
             sharedMediaAvailability[key] = {};
 
-            for (const kind of ["video", "photos", "drone", "music"]) {
-                const mediaRecord = record[kind] || {};
-                const files = (kind === "music" ? mediaRecord.files || record.music || [] : mediaRecord.files || [])
-                    .filter(file => typeof file?.url === "string" && file.url.trim());
-                sharedMediaAvailability[key][kind] = {
-                    available: files.length > 0,
-                    files,
-                    mode: mediaRecord.mode || ""
-                };
+            for (const kind of ["video", "photos", "drone"]) {
+                sharedMediaAvailability[key][kind] =
+                    (record[kind]?.files || []).some(f => !!f.url);
             }
         }
     }
@@ -1176,115 +1108,24 @@ function sharedMediaUrl(ref, kind) {
     const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
     if (!match) return "";
     const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
-    if (!sharedMediaAvailability[key]?.[kind]?.available) return "";
+    if (!sharedMediaAvailability[key]?.[kind]) return "";
     const url = new URL("medya.html", location.href);
     url.searchParams.set("ref", key);
     url.searchParams.set("type", kind);
-    url.searchParams.set("embed", "1");
-    url.searchParams.set("v", "audio-layout-20261205");
     return url.href;
-}
-
-function sharedMediaFiles(ref, kind) {
-    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
-    if (!match) return [];
-    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
-    return sharedMediaAvailability[key]?.[kind]?.files || [];
-}
-
-function sharedMediaMode(ref, kind) {
-    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
-    if (!match) return "";
-    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
-    return sharedMediaAvailability[key]?.[kind]?.mode || "";
 }
 
 let sharedVideoUrl = "";
 
 let activePhotos = null;
-const portraitStage = document.getElementById("portraitVideoStage");
-function applyPortfolioMediaCanvasShift() {
-  const canvas = viewer.querySelector("canvas");
-  if (!canvas) return;
-  const occupied = !portraitStage.hidden;
-  canvas.style.transform = occupied ? "scale(.9)" : "";
-  canvas.style.transformOrigin = "center center";
-}
-new MutationObserver(applyPortfolioMediaCanvasShift).observe(viewer,{childList:true});
-new MutationObserver(applyPortfolioMediaCanvasShift).observe(portraitStage,{attributes:true,attributeFilter:["hidden"]});
-const portraitPlayer = document.getElementById("portraitVideoPlayer");
-const portraitPlayButton = document.getElementById("portraitVideoPlay");
-let portraitFiles = [];
-let portraitIndex = 0;
-let portraitPlaying = false;
-
-const portraitControlRow = document.getElementById("portraitControlRow");
-const portraitEqualizers = [...portraitControlRow.querySelectorAll(".eq-side")];
-function syncPortraitEqualizer(playing) { portraitEqualizers.forEach(group => { group.hidden = !playing; }); }
-function pausePortraitVideo() {
-    if (!portraitPlayer) return;
-    portraitPlaying = false;
-    portraitPlayer.pause();
-    portraitPlayButton.textContent = "▶";
-    portraitPlayButton.setAttribute("aria-label", "Videoyu oynat");
-    syncPortraitEqualizer(false);
-}
-function stopPortraitVideo(pauseMusic = true) {
-    if (!portraitPlayer) return;
-    pausePortraitVideo();
-    portraitPlayer.removeAttribute("src");
-    portraitPlayer.load();
-    portraitIndex = 0;
-    if (pauseMusic && typeof backgroundMusic !== "undefined") backgroundMusic.pause();
-}
-function setPortraitClip(index, play = false) {
-    if (!portraitFiles.length) return;
-    portraitIndex = index;
-    const source = portraitFiles[index]?.url;
-    if (!source) return;
-    const resolved = new URL(source, location.href).href;
-    if (portraitPlayer.src !== resolved) {
-        portraitPlayer.pause();
-        portraitPlayer.src = resolved;
-        portraitPlayer.load();
-    }
-    portraitPlayer.muted = false;
-    portraitPlayer.volume = 1;
-    if (play) portraitPlayer.play().catch(() => pausePortraitVideo());
-}
-portraitPlayButton.addEventListener("click", () => {
-    if (!portraitFiles.length || tourClosed) return;
-    if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); return; }
-    window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:portraitPlayer}}));
-    pauseMusicForVideo();
-    portraitPlaying = true;
-    portraitPlayButton.textContent = "■";
-    portraitPlayButton.setAttribute("aria-label", "Videoyu durdur");
-    syncPortraitEqualizer(true);
-    if (portraitPlayer.ended) { portraitIndex = 0; setPortraitClip(0, false); }
-    else if (!portraitPlayer.src) setPortraitClip(portraitIndex, false);
-    portraitPlayer.muted = false;
-    portraitPlayer.volume = 1;
-    portraitPlayer.play().catch(() => pausePortraitVideo());
-});
-window.addEventListener("portfolio-video-playrequest", event => {
-    if (event.detail?.player !== portraitPlayer) pausePortraitVideo();
-});
-window.addEventListener("portraitvideo:playrequest", pausePortraitVideo);
-portraitPlayer.addEventListener("ended", () => {
-    if (!portraitPlaying) return;
-    if (portraitIndex + 1 < portraitFiles.length) setPortraitClip(portraitIndex + 1, true);
-    else { pausePortraitVideo(); resumeMusicAfterVideo(); }
-});
-portraitPlayer.addEventListener("error", () => { if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); } });
-
-// Dikey video ekran geçişlerinde otomatik duraklatılmaz. Kullanıcı maketteki durdurma
-// düğmesiyle durdurur; ayrı video penceresi açılırsa açıkça durdurulur.
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
   portfolioReport("fotograflar");
     closePanorama();
+    ++musicRequest;
+    backgroundMusic.pause();
+    musicNeedsGesture = false;
     photosFrame.src = embeddedMediaTarget(activePhotos);
     photosDialog.showModal();
 });
@@ -1293,6 +1134,7 @@ document.getElementById("photosClose").addEventListener("click", () => photosDia
 
 photosDialog.addEventListener("close", () => {
     photosFrame.removeAttribute("src");
+    musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url;
 });
 
 function applyVideo(folder, name) {
@@ -1300,16 +1142,6 @@ function applyVideo(folder, name) {
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
   activePhotos = sharedMediaUrl(ref, "photos") || detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
   activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
-  portraitFiles = sharedMediaFiles(ref, "video").slice();
-  if (!portraitFiles.length && videoTarget(activeVideoUrl)?.kind === "video") {
-    portraitFiles = [{url:activeVideoUrl}];
-  }
-  stopPortraitVideo();
-  portraitStage.hidden = portraitFiles.length === 0;
-  portraitPlayButton.hidden = portraitFiles.length === 0;
-  portraitControlRow.hidden = portraitFiles.length === 0;
-  syncPortraitEqualizer(false);
-  if (portraitFiles.length) setPortraitClip(0, false);
   activeDrone = sharedMediaUrl(ref, "drone") || detailTarget(droneLinks[ref]);
   droneButton.hidden = !activeDrone;
   activeLocation = locationTarget(locationLinks[ref]);
@@ -1345,6 +1177,9 @@ detailButton.addEventListener("click", () => {
   if (!activeDetail || tourClosed) return;
   portfolioReport("bilgiler");
   closePanorama();
+  ++musicRequest;
+  backgroundMusic.pause();
+  musicNeedsGesture = false;
   document.getElementById("detailHeading").textContent = "Portföy bilgileri";
   detailFrame.src = activeDetail;
   detailDialog.showModal();
@@ -1370,11 +1205,11 @@ function closeVideo(allowMusicGesture = true) {
 function openVideo() {
   const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
-  pausePortraitVideo();
-  window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:null}}));
   portfolioReport("video");
   closePanorama();
-  pauseMusicForVideo();
+  ++musicRequest;
+  musicNeedsGesture = false;
+  backgroundMusic.pause();
   videoIsOpen = true;
   videoContent.replaceChildren();
   videoSourceLink.href = target.source;
@@ -1410,42 +1245,7 @@ function openVideo() {
 }
 videoButton.addEventListener("click", openVideo);
 document.getElementById("videoClose").addEventListener("click", () => closeVideo());
-function openPortraitFullscreen() {
-  if (!portraitFiles.length || tourClosed) return;
-  if (!portraitPlayer.src) setPortraitClip(portraitIndex, false);
-  if (!portraitPlayer.src) return;
-  closePanorama();
-  pauseMusicForVideo();
-  portraitFullscreenOpen = true;
-  videoIsOpen = false;
-  portraitStage.classList.add("portrait-fullscreen");
-  document.getElementById("portraitFullscreenClose").hidden = false;
-  portraitControlRow.hidden = true;
-  if (portraitPlayer.paused) {
-    portraitPlaying = true;
-    portraitPlayButton.textContent = "■";
-    portraitPlayButton.setAttribute("aria-label", "Videoyu durdur");
-    syncPortraitEqualizer(true);
-    portraitPlayer.play().catch(() => pausePortraitVideo());
-  }
-}
-function closePortraitFullscreen() {
-  if (!portraitFullscreenOpen) return;
-  portraitFullscreenOpen = false;
-  portraitStage.classList.remove("portrait-fullscreen");
-  document.getElementById("portraitFullscreenClose").hidden = true;
-  portraitControlRow.hidden = portraitFiles.length === 0;
-}
-portraitPlayer.addEventListener("click", openPortraitFullscreen);
-document.getElementById("portraitFullscreenClose").addEventListener("click", closePortraitFullscreen);
-document.getElementById("videoClose").addEventListener("click", () => {
-  if (portraitFullscreenOpen) closePortraitFullscreen();
-  else closeVideo();
-});
-videoDialog.addEventListener("cancel", event => {
-  if (portraitFullscreenOpen) { event.preventDefault(); closePortraitFullscreen(); }
-});
-videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); resumeMusicAfterVideo(); });
+videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); });
 
 const compareLighting = params.get("compareLight") === "1";
 const lightingControl = document.getElementById("lightingComparison");
@@ -1687,7 +1487,6 @@ async function startMusic() {
   }
 }
 function applyMusic(folder, name) {
-  musicWasPlayingBeforeVideo = false;
   ++musicRequest;
   musicNeedsGesture = false;
   backgroundMusic.pause();
@@ -1696,15 +1495,6 @@ function applyMusic(folder, name) {
   backgroundMusic.load();
   musicControls.hidden = true;
   musicMessage.textContent = "";
-  const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
-  const track = sharedMediaFiles(ref, "music")[0];
-  if (track?.url) {
-    const src = new URL(track.url, location.href).href;
-    backgroundMusic.src = src;
-    backgroundMusic.dataset.url = src;
-    backgroundMusic.volume = 0.08;
-    backgroundMusic.load();
-  }
 }
 function resumeMusicOnGesture(event) {
   return;
@@ -1764,20 +1554,11 @@ function closePanorama() {
   panoRenderer = panoScene = panoCamera = panoControls = null;
 }
 
-let panoramaMusicWasPlaying = false;
-panoClose.addEventListener("click", () => {
-  const resume = panoramaMusicWasPlaying && !!backgroundMusic.dataset.url;
-  closePanorama();
-  panoramaMusicWasPlaying = false;
-  if (resume && backgroundMusic.paused) startMusic();
-});
+panoClose.addEventListener("click", closePanorama);
 
 function openPanorama(pano) {
   if (!pano || !pano.url) return;
-  const musicWasPlaying = !backgroundMusic.paused && !!backgroundMusic.dataset.url;
   closePanorama();
-  panoramaMusicWasPlaying = musicWasPlaying;
-  if (musicWasPlaying) startMusic();
   activePanorama = pano;
   panoTitle.textContent = "";
   panoTitle.hidden = true;
@@ -1915,7 +1696,7 @@ function createPanoramaBadgeTexture(){
   canvas.height=256;
   const ctx=canvas.getContext("2d");
   ctx.shadowColor="#00d9ff";
-  ctx.shadowBlur=0;
+  ctx.shadowBlur=42;
   ctx.fillStyle="#087ee8";
   ctx.beginPath();
   ctx.roundRect(12,12,488,232,98);
@@ -2544,16 +2325,12 @@ function openModel(folder, name) {
 
   if (tourClosed) return;
 
-  const portfolioChanged = currentFolder !== folder || (!folder && currentFileName !== name);
   initViewer();
   currentFolder = folder;
   currentFileName = name;
   closePanorama();
-  // Floor switches within one portfolio must preserve both video players and background audio.
-  if (portfolioChanged) {
-    applyVideo(folder, name);
-    applyMusic(folder, name);
-  }
+  applyVideo(folder, name);
+  applyMusic(folder, name);
 
   const requestID = ++loadID;
 
@@ -2931,7 +2708,7 @@ async function openVilla(folder) {
 function createItem(name, type, count) {
 
   const url = new URL("./", location.href);
-  url.searchParams.set("v", "20261205iospdf");
+  url.searchParams.set("v", "17005");
   const shareConfig = type === "villa"
     ? (appConfig.villas?.[name] || {})
     : (appConfig.models?.[name] || {});
@@ -3178,36 +2955,256 @@ if (!tourClosed && file && isGLB(file)) {
 
 </script>
 
+<script>
+(async()=>{
+ const folder=new URLSearchParams(location.search).get('villa');
+ if(!folder || !/^ref-\d+[vd]$/.test(folder))return;
+ const round=document.getElementById('portfolioRound'), faces=document.getElementById('portfolioRoundFaces'), photo=document.getElementById('portfolioTestPhoto'), video=document.getElementById('roundTestVideo'), btn=document.getElementById('roundTestPlay');
+ const read=async(path)=>{const res=await fetch(path,{cache:'no-store'});return res.ok?res.json():{};};
+ try{
+ const [config,links,entries]=await Promise.all([read('./config/portfolios.json'),read('./config/video-links.json'),read('./config/round-videos.json').catch(()=>({}))]);
+ const record=config.villas?.[folder]; if(!record)return;
+ const key=String(parseInt(folder.slice(4),10))+folder.slice(-1);
+ if(String(links.statuses?.[key]||'').trim())return;
+ const cover=record.roundImage || record.coverImage;
+ if(typeof cover!=='string'||!/^\.\/covers\/[\w-]+\.(jpg|jpeg|png|webp)$/i.test(cover))return;
+ photo.src=cover; round.hidden=false;
+ photo.addEventListener('error',()=>{round.hidden=true;});
+ const entry=entries[key]||{};
+ const assets=(Array.isArray(entry.assets)?entry.assets.map(item=>item?.asset):[entry.asset]).filter(asset=>typeof asset==='string'&&/^\.\/media\/[\w-]+\.mp4$/.test(asset));
+ if(!assets.length)return;
+ let clipIndex=0;
+ video.src=assets[clipIndex];video.hidden=false;btn.hidden=false;faces.classList.add('has-video');
+ let playing=false, resumeMusic=false;
+ const music=document.getElementById('backgroundMusic');
+ video.volume=1;
+ function stop(){
+  if(!playing)return;
+  playing=false;video.dataset.roundPlaylistActive='false';video.pause();clipIndex=0;if(video.src!==new URL(assets[0],location.href).href){video.src=assets[0];video.load();}faces.classList.remove('playing');btn.textContent='▶';btn.setAttribute('aria-label','Oynat');
+  if(resumeMusic&&!document.querySelector('dialog[open]')&&document.getElementById('panoOverlay')?.hidden&&!document.getElementById('tour')?.hidden)music?.play().catch(()=>{});
+  resumeMusic=false;
+ }
+ function toggle(e){
+  e?.stopPropagation();
+  if(playing){stop();return;}
+  resumeMusic=!!music&&!music.paused;music?.pause();
+  playing=true;video.dataset.roundPlaylistActive='true';faces.classList.add('playing');btn.textContent='■';btn.setAttribute('aria-label','Durdur');
+  clipIndex=0;video.src=assets[clipIndex];try{video.currentTime=0;}catch{}
+  video.play().catch(stop);
+ }
+ function advanceClip(){
+  if(!playing)return;
+  if(clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);return;}
+  stop();
+ }
+ photo.addEventListener('click',toggle);video.addEventListener('click',toggle);btn.addEventListener('click',toggle);
+ video.addEventListener('ended',advanceClip);video.addEventListener('error',()=>{if(playing&&clipIndex+1<assets.length){clipIndex++;video.src=assets[clipIndex];video.play().catch(stop);}else{stop();btn.hidden=true;video.hidden=true;faces.classList.remove('has-video');}});
+ const leave=()=>{resumeMusic=false;stop();};
+ document.querySelectorAll('dialog').forEach(d=>new MutationObserver(()=>{if(d.open)leave();}).observe(d,{attributes:true,attributeFilter:['open']}));
+ const pano=document.getElementById('panoOverlay');if(pano)new MutationObserver(()=>{if(!pano.hidden)leave();}).observe(pano,{attributes:true,attributeFilter:['hidden']});
+ document.getElementById('tourClose')?.addEventListener('click',leave);
+ }catch(error){console.warn('Yuvarlak medya yüklenemedi',error);}
+})();
+</script>
+<script id="round-equalizer-script">
+(()=>{
+    const video = document.getElementById("roundTestVideo");
+    const play = document.getElementById("roundTestPlay");
+    const faces = document.getElementById("portfolioRoundFaces");
 
-<script id="v7-close-position">
+    const eq = document.getElementById("roundControlRow");
+    const groups = [...eq.querySelectorAll(".eq-side")];
+    const bars = [...eq.querySelectorAll(".eq-side span")];
+    function showEqualizer(show){ groups.forEach(group => { group.hidden = !show; }); }
+    function syncControlRow(){ eq.hidden = play.hidden; }
+    new MutationObserver(syncControlRow).observe(play,{attributes:true,attributeFilter:["hidden"]});
+    syncControlRow();
+    let audioContext, analyser, source, data;
+    let frame = 0;
+    let duckingMusic, musicGain;
+    let musicSession = 0;
+    let lastVoice = 0;
+
+    async function startDucking(){
+        if(duckingMusic && musicGain) return;
+        const session = ++musicSession;
+        if(!audioContext || !analyser) return;
+        try {
+            const ref = new URLSearchParams(location.search).get("villa");
+            const res = await fetch("./config/portfolios.json");
+            if(!res.ok) return;
+            const config = await res.json();
+            const raw = config.villas?.[ref]?.musicUrl;
+            if(!raw) return;
+            const url = new URL(raw,location.href);
+            if(url.origin !== location.origin) return;
+            const response = await fetch(url.href);
+            if(!response.ok) return;
+            const buffer = await audioContext.decodeAudioData(
+                await response.arrayBuffer()
+            );
+            if(session !== musicSession || video.paused) return;
+
+            duckingMusic = audioContext.createBufferSource();
+            musicGain = audioContext.createGain();
+            duckingMusic.buffer = buffer;
+            duckingMusic.loop = true;
+            musicGain.gain.value = 0;
+            duckingMusic.connect(musicGain);
+            musicGain.connect(audioContext.destination);
+            duckingMusic.start();
+            lastVoice = performance.now();
+        } catch(e){
+            console.warn("Fon muzigi:",e);
+        }
+    }
+
+    function updateDucking(){
+        if(!analyser || !musicGain) return;
+        const wave = new Float32Array(analyser.fftSize);
+        analyser.getFloatTimeDomainData(wave);
+        let sum = 0;
+        for(const x of wave) sum += x*x;
+        const rms = Math.sqrt(sum/wave.length);
+        const now = performance.now();
+        if(rms > 0.018) lastVoice = now;
+        const target = now-lastVoice < 650 ? 0.05 : 0.16;
+        musicGain.gain.setTargetAtTime(
+            target,audioContext.currentTime,
+            target === 0.05 ? 0.08 : 0.4
+        );
+    }
+
+    function stopDucking(){
+        ++musicSession;
+        if(duckingMusic && musicGain){
+            const now = audioContext.currentTime;
+            musicGain.gain.cancelScheduledValues(now);
+            musicGain.gain.setTargetAtTime(0,now,0.06);
+            try { duckingMusic.stop(now+0.3); } catch {}
+            duckingMusic = null;
+            musicGain = null;
+        }
+    }
+
+
+    function reset(){
+        eq.classList.remove("audio-reactive");
+        bars.forEach(b=>b.style.height="4px");
+    }
+
+    function prepare(){
+        try {
+            if(!audioContext){
+                const Audio = window.AudioContext ||
+                              window.webkitAudioContext;
+                if(!Audio) return;
+
+                const url = new URL(video.currentSrc || video.src, location.href);
+                if(url.origin !== location.origin) return;
+
+                audioContext = new Audio();
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 256;
+                analyser.smoothingTimeConstant = 0.65;
+
+                source = audioContext.createMediaElementSource(video);
+                source.connect(audioContext.destination);
+                source.connect(analyser);
+
+                data = new Uint8Array(analyser.frequencyBinCount);
+            }
+
+            audioContext.resume().catch(()=>{});
+        } catch(error){
+            console.warn("Equalizer:", error);
+        }
+    }
+
+    function draw(){
+        frame = 0;
+
+        if(((video.paused || video.ended) && video.dataset.roundPlaylistActive!=='true') ||
+           !faces.classList.contains("playing")){
+            showEqualizer(false);
+            reset();
+            return;
+        }
+
+        if(analyser && !video.muted && video.volume > 0){
+            analyser.getByteFrequencyData(data);
+            const ranges = [[1,3],[3,6],[6,12],[12,24],[24,48]];
+
+            const levels = ranges.map(([a,b])=>{
+                let sum=0;
+                for(let j=a;j<b;j++) sum+=data[j];
+                return sum/(b-a)/255;
+            });
+            const audible = audioContext?.state === "running" && levels.some(level=>level>0.025);
+            eq.classList.toggle("audio-reactive", audible);
+            levels.forEach((level,i)=>{
+                const height=(4+level*18)+"px";
+                bars[i].style.height=height;
+                bars[9-i].style.height=height;
+            });
+        } else {
+            reset();
+        }
+
+        updateDucking();
+        frame=requestAnimationFrame(draw);
+    }
+
+    function start(){
+        if(video.dataset.roundPlaylistActive!=='true') stopDucking();
+        showEqualizer(true);
+        prepare();
+        startDucking();
+
+        if(frame) cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(draw);
+    }
+
+    function stop(){
+        stopDucking();
+        if(frame) cancelAnimationFrame(frame);
+        frame=0;
+        showEqualizer(false);
+        reset();
+    }
+
+    video.addEventListener("playing",start);
+    const stopWhenPlaylistEnds=()=>{if(video.dataset.roundPlaylistActive!=='true')stop();};
+    video.addEventListener("pause",stopWhenPlaylistEnds);
+    video.addEventListener("ended",stopWhenPlaylistEnds);
+    video.addEventListener("emptied",stopWhenPlaylistEnds);
+    video.addEventListener("error",stopWhenPlaylistEnds);
+
+
+    play.addEventListener("click",()=>{
+        if(audioContext) audioContext.resume().catch(()=>{});
+    });
+})();
+</script>
+
+<script id="v6-close-position">
 (() => {
   const tour = document.getElementById('tour');
   const viewer = document.getElementById('viewer');
-  const stage = document.getElementById('portraitVideoStage');
+  const round = document.getElementById('portfolioRound');
   const close = document.getElementById('tourClose');
   function alignClose() {
     if (tour.hidden) return;
-    const tourRect = tour.getBoundingClientRect();
-    if (matchMedia('(max-width: 600px)').matches) {
-      const photos = document.getElementById('photosOpenButton');
-      const photosRect = photos.getBoundingClientRect();
-      close.style.top = Math.max(0, photosRect.top - tourRect.top - close.offsetHeight - 8) + 'px';
-      close.style.right = Math.max(0, tourRect.right - photosRect.right) + 'px';
-      close.style.transform = 'none';
-    } else {
-      const top = viewer.getBoundingClientRect().top - tourRect.top;
-      close.style.top = Math.max(0, top + 4) + 'px';
-      close.style.removeProperty('right');
-      close.style.removeProperty('transform');
-    }
+    const top = viewer.getBoundingClientRect().top - tour.getBoundingClientRect().top;
+    const roundTop = parseFloat(getComputedStyle(round).top) || 19;
+    close.style.top = Math.max(0, top + roundTop - 15 - close.offsetHeight) + 'px';
   }
   const observer = new ResizeObserver(alignClose);
-  [tour, viewer, stage, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].filter(Boolean).forEach(el => observer.observe(el));
+  [tour, viewer, close, document.getElementById('propertyTitle'), document.getElementById('floors'), document.getElementById('tourActions'), document.getElementById('status')].forEach(el => observer.observe(el));
   window.addEventListener('resize', alignClose);
   alignClose();
 })();
 </script>
 </body>
 </html>
-
 

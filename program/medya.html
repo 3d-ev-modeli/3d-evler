@@ -65,11 +65,9 @@ body.embedded #close { display:none !important; }
     touch-action:pan-y;
 }
 #stage.gallery img {
-    width:auto;
-    height:auto;
-    max-width:100%;
-    max-height:100%;
-    object-fit:contain;
+    width:min(100vw,calc((100dvh - 96px)*9/16));
+    aspect-ratio:9/16;
+    object-fit:cover;
     object-position:center;
     user-select:none;
     -webkit-user-drag:none;
@@ -151,11 +149,6 @@ let touchX = 0;
 let touchY = 0;
 
 function startMusic(){
-    if(mode === "original"){
-        music.pause();
-        document.getElementById("musicStart").hidden = true;
-        return;
-    }
     if(!music.getAttribute("src")) return;
     music.volume = 0.08;
     music.play().then(()=>{
@@ -196,10 +189,7 @@ function show(i){
         current = document.createElement("video");
         current.playsInline = true;
         current.controls = true;
-        current.muted = false;
-        current.volume = 1;
-        music.pause();
-        document.getElementById("musicStart").hidden = true;
+        current.muted = mode === "muted" || mode === "legacy_video";
         current.disablePictureInPicture = true;
         current.setAttribute("controlslist",
             "nodownload noremoteplayback");
@@ -207,8 +197,7 @@ function show(i){
 
         current.addEventListener("playing",()=>{
             switchingMedia = false;
-            music.pause();
-            document.getElementById("musicStart").hidden = true;
+            if(mode === "muted") startMusic();
         });
 
         current.addEventListener("pause",()=>{
@@ -392,5 +381,3 @@ window.loadMedia = loadMedia;
 </script>
 </body>
 </html>
-
-
