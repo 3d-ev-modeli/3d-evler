@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f4">
+  <meta name="description" content="Beylikdüzü Adnan Kahveci, Ahenk İstanbul 2+1 daire. 3D maket sunumu.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Ahenk İstanbul · 2+1 Satılık Daire | Ref 080d">
+  <meta property="og:description" content="Beylikdüzü Adnan Kahveci · 3D maket sunumu">
+  <meta property="og:image" content="https://3d-ev-modeli.github.io/3d-evler/program/080d/assets/kapak.jpg">
+  <meta property="og:image:alt" content="Ahenk İstanbul konutları">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Ahenk İstanbul · Ref 080d</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.176.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.176.0/examples/jsm/"}}
+  </script>
+  <style>
+    :root { color-scheme:light; --ink:#25303a; --muted:#68727c; --accent:#b71f2b; --paper:#f6f7f4; --card:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .page { width:min(1120px,100%); margin:auto; padding:18px clamp(14px,3vw,32px) 12px; }
+    header { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:8px 2px 12px; }
+    .ref { display:inline-block; border-radius:20px; background:var(--accent); color:#fff; padding:6px 14px; font-size:13px; letter-spacing:.06em; }
+    h1 { font-size:clamp(21px,4vw,32px); line-height:1.12; margin:10px 0 4px; letter-spacing:.01em; }
+    .location { color:var(--muted); font-size:clamp(14px,2.4vw,17px); }
+    .model-card { overflow:hidden; border-radius:18px; background:#fff; box-shadow:0 10px 32px #26323d14; }
+    #model { height:min(66vh,680px); min-height:360px; width:100%; display:block; touch-action:none; background:linear-gradient(#edf2f4,#f9faf9); }
+    .hint { padding:9px 16px 12px; color:var(--muted); font-size:13px; text-align:center; }
+    .details { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; padding:12px 8px 2px; }
+    .tag { background:#fff; border:1px solid #e4e7e8; border-radius:18px; padding:7px 13px; color:#4c5660; font-size:14px; }
+    footer { padding:14px 8px max(8px,env(safe-area-inset-bottom)); text-align:center; color:#899197; font-size:14px; }
+    @media(max-width:650px) {
+      .page { padding:12px 12px 8px; }
+      header { align-items:center; }
+      #model { height:56vh; min-height:330px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <span class="ref">Ref: 080d</span>
+        <h1>AHENK İSTANBUL</h1>
+        <div class="location">Beylikdüzü · Adnan Kahveci</div>
+      </div>
+    </header>
+    <section class="model-card" aria-label="Dairenin 3 boyutlu maketi">
+      <canvas id="model" aria-label="3 boyutlu daire modeli"></canvas>
+      <div class="hint">Modeli çevirmek için sürükleyin · Yakınlaştırmak için iki parmağınızı kullanın</div>
+    </section>
+    <div class="details"><span class="tag">2+1 Satılık Daire</span><span class="tag">1. Kat</span></div>
+    <footer>360° Sunum</footer>
+  </main>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const canvas = document.querySelector("#model");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#f2f5f5");
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 10000);
+    const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = true;
+    controls.dampingFactor = .06;
+    controls.minDistance = 2;
+    controls.maxDistance = 90;
+    controls.target.set(0,0,0);
+    scene.add(new THREE.HemisphereLight(0xffffff,0x777b79,2.0));
+    const key = new THREE.DirectionalLight(0xffffff,2.4); key.position.set(5,9,6); scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffffff,1.0); fill.position.set(-6,4,-4); scene.add(fill);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xf0f2ef,roughness:1}));
+    ground.rotation.x=-Math.PI/2; ground.position.y=-.015; scene.add(ground);
+    const resize = () => { const r=canvas.getBoundingClientRect(); if (!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); };
+    new ResizeObserver(resize).observe(canvas); resize();
+    new GLTFLoader().load("1.kat.glb", gltf => {
+      const model=gltf.scene;
+      model.updateMatrixWorld(true);
+      const bounds=new THREE.Box3().setFromObject(model);
+      const center=bounds.getCenter(new THREE.Vector3());
+      const dimensions=bounds.getSize(new THREE.Vector3());
+      model.position.set(-center.x,-bounds.min.y,-center.z);
+      scene.add(model);
+      const sphere=bounds.getBoundingSphere(new THREE.Sphere());
+      const radius=Math.max(sphere.radius,.5);
+      const target=new THREE.Vector3(0,dimensions.y*.5,0);
+      controls.target.copy(target);
+      camera.near=Math.max(radius/1000,.005); camera.far=radius*100; camera.updateProjectionMatrix();
+      camera.position.copy(target).add(new THREE.Vector3(radius*1.55,radius*1.2,radius*1.75));
+      controls.minDistance=radius*.7; controls.maxDistance=radius*9;
+      controls.update();
+    }, undefined, error => { console.error(error); document.querySelector(".hint").textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin."; });
+    function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera); }
+    animate();
+
+  </script>
+</body>
+</html>

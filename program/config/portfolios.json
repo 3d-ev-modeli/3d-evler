@@ -689,6 +689,64 @@
       "roundImage": "./covers/066v-cover-v3.jpg",
       "musicUrl": "./media/066v-muzik-web.mp3",
       "sharePath": "./share/ref-066v-v4.html"
+    },
+    "080d": {
+      "ref": "080d",
+      "location": "Beylikdüzü Adnan Kahveci · Ahenk İstanbul",
+      "details": "2+1 Satılık Daire",
+      "driveFolderId": "",
+      "floors": {
+        "1.kat.glb": {
+          "driveModelId": "",
+          "panoramaPhotos": [
+            {
+              "id": "080d-360-01",
+              "sourceName": "360-01.jpg",
+              "title": "Salon",
+              "url": "./080d/assets/360-01.jpg",
+              "thumbnailUrl": "./080d/assets/360-01.jpg"
+            },
+            {
+              "id": "080d-360-02",
+              "sourceName": "360-02.jpg",
+              "title": "Banyo",
+              "url": "./080d/assets/360-02.jpg",
+              "thumbnailUrl": "./080d/assets/360-02.jpg"
+            },
+            {
+              "id": "080d-360-03",
+              "sourceName": "360-03.jpg",
+              "title": "Yatak Odası",
+              "url": "./080d/assets/360-03.jpg",
+              "thumbnailUrl": "./080d/assets/360-03.jpg"
+            },
+            {
+              "id": "080d-360-04",
+              "sourceName": "360-04.jpg",
+              "title": "Mutfak",
+              "url": "./080d/assets/360-04.jpg",
+              "thumbnailUrl": "./080d/assets/360-04.jpg"
+            },
+            {
+              "id": "080d-360-05",
+              "sourceName": "360-05.jpg",
+              "title": "Banyo 2",
+              "url": "./080d/assets/360-05.jpg",
+              "thumbnailUrl": "./080d/assets/360-05.jpg"
+            }
+          ],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "1.kat.glb"
+      ],
+      "coverImage": "./080d/assets/kapak.jpg",
+      "roundImage": "./080d/assets/kapak.jpg",
+      "musicUrl": "",
+      "sharePath": "./080d/"
     }
   }
 }
