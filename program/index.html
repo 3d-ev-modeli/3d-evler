@@ -1924,8 +1924,7 @@ function setupModelFeatures(folder, name, size) {
   });
   panoramaButtons.hidden = panoramaButtons.childElementCount === 0;
 
-  const isGround = folder && floorRank(name) === 1;
-  if (isGround && cfg.entranceArrow) addArrow(cfg.entranceArrow, 0xff4a24, size.length());
+  if (cfg.entranceArrow) addArrow(cfg.entranceArrow, 0xff4a24, size.length());
   if (Array.isArray(cfg.stairArrows)) {
     cfg.stairArrows.forEach(spec => addArrow(spec, 0x19a45b, size.length()));
   }
