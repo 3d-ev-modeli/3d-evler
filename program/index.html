@@ -1279,8 +1279,9 @@ portraitPlayer.addEventListener("ended", () => {
 portraitPlayer.addEventListener("error", () => { if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); } });
 
 const stopPortraitObserver = new MutationObserver(() => {
-    // Dialog sayfalarına girilince önizleme durabilir; 360 fotoğraf açılırken video arka planda sürer.
-    if (document.querySelector("dialog[open]") && !portraitFullscreenOpen) {
+    // 360 fotoğraf ve Bilgiler açıkken dikey video arka planda sürer.
+    const openDialog = document.querySelector("dialog[open]");
+    if (openDialog && openDialog.id !== "detailDialog" && !portraitFullscreenOpen) {
         if (portraitPlaying) {
             pausePortraitVideo();
             resumeMusicAfterVideo();
