@@ -1279,7 +1279,8 @@ portraitPlayer.addEventListener("ended", () => {
 portraitPlayer.addEventListener("error", () => { if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); } });
 
 const stopPortraitObserver = new MutationObserver(() => {
-    if ((document.querySelector("dialog[open]") && !portraitFullscreenOpen) || !document.getElementById("panoOverlay")?.hidden) {
+    // Dialog sayfalarına girilince önizleme durabilir; 360 fotoğraf açılırken video arka planda sürer.
+    if (document.querySelector("dialog[open]") && !portraitFullscreenOpen) {
         if (portraitPlaying) {
             pausePortraitVideo();
             resumeMusicAfterVideo();
@@ -1287,8 +1288,6 @@ const stopPortraitObserver = new MutationObserver(() => {
     }
 });
 document.querySelectorAll("dialog").forEach(dialog => stopPortraitObserver.observe(dialog, {attributes:true, attributeFilter:["open"]}));
-const portraitPano = document.getElementById("panoOverlay");
-if (portraitPano) stopPortraitObserver.observe(portraitPano, {attributes:true, attributeFilter:["hidden"]});
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
