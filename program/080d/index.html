@@ -139,8 +139,8 @@
       const target=new THREE.Vector3(0,dimensions.y*.5,0);
       controls.target.copy(target);
       camera.near=Math.max(radius/1000,.005); camera.far=radius*100; camera.updateProjectionMatrix();
-      camera.position.copy(target).add(new THREE.Vector3(radius*1.05,radius*.78,radius*1.2));
-      controls.minDistance=radius*.4; controls.maxDistance=radius*9;
+      camera.position.copy(target).add(new THREE.Vector3(radius*1.55,radius*1.2,radius*1.75));
+      controls.minDistance=radius*.7; controls.maxDistance=radius*9;
       controls.update();
     }, undefined, error => { console.error(error); document.querySelector(".hint").textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin."; });
     function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera); }
