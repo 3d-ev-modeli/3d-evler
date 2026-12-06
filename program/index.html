@@ -620,6 +620,14 @@ button, .open {
     #roundTestPlay { animation:none !important; }
 }
 </style>
+<style id="portrait-video-preview-style">
+#portraitVideoStage{position:absolute;z-index:8;left:14px;top:145px;width:clamp(78px,22vw,96px);aspect-ratio:9/16;overflow:hidden;border:2px solid #374151;border-radius:11px;background:#111;box-shadow:0 4px 12px #0005}
+#portraitVideoStage[hidden],#portraitVideoStage button[hidden]{display:none!important}
+#portraitVideoPlayer{display:block;width:100%;height:100%;object-fit:cover;background:#111}
+#portraitVideoPlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;min-height:38px;margin:0;padding:0;border:2px solid #fff;border-radius:50%;background:#d9252a;color:#fff;box-shadow:0 2px 8px #0008;font-size:17px;line-height:1}
+#portraitVideoStage.is-playing #portraitVideoPlay{opacity:.72}
+@media(max-width:600px){#portraitVideoStage{left:12px;top:145px;width:clamp(74px,22vw,92px)}}
+</style>
 </head>
 
 <body>
@@ -643,6 +651,7 @@ button, .open {
   <div id="status" hidden></div>
 
   <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
+    <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
     <div id="portfolioPrice" hidden></div>
 
     <div id="panoOverlay" hidden>
@@ -1137,6 +1146,45 @@ photosDialog.addEventListener("close", () => {
     musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url;
 });
 
+const portraitStage=document.getElementById("portraitVideoStage");
+const portraitPlayer=document.getElementById("portraitVideoPlayer");
+const portraitPlayButton=document.getElementById("portraitVideoPlay");
+let portraitFiles=[];
+let portraitPlaying=false;
+function stopPortraitVideo(){
+  portraitPlaying=false;
+  portraitStage.classList.remove("is-playing");
+  portraitPlayer.pause();
+  try{portraitPlayer.currentTime=0;}catch{}
+  portraitPlayButton.textContent="▶";
+  portraitPlayButton.setAttribute("aria-label","Videoyu oynat");
+}
+function setPortraitClip(index=0){
+  const file=portraitFiles[index];
+  if(!file?.url)return;
+  portraitPlayer.src=new URL(file.url,location.href).href;
+  portraitPlayer.load();
+}
+async function togglePortraitVideo(){
+  if(!portraitFiles.length||tourClosed)return;
+  if(portraitPlaying){stopPortraitVideo();return;}
+  portraitPlaying=true;
+  portraitStage.classList.add("is-playing");
+  portraitPlayButton.textContent="Ⅱ";
+  portraitPlayButton.setAttribute("aria-label","Videoyu duraklat");
+  try{await portraitPlayer.play();}catch{stopPortraitVideo();}
+}
+portraitPlayButton.addEventListener("click",togglePortraitVideo);
+portraitPlayer.addEventListener("click",togglePortraitVideo);
+portraitPlayer.addEventListener("ended",()=>{if(portraitPlaying){portraitPlayer.currentTime=0;portraitPlayer.play().catch(stopPortraitVideo);}});
+portraitPlayer.addEventListener("error",()=>{if(portraitPlaying)stopPortraitVideo();});
+const portraitObserver=new MutationObserver(()=>{
+  if(document.querySelector("dialog[open]")||!document.getElementById("panoOverlay")?.hidden)stopPortraitVideo();
+});
+document.querySelectorAll("dialog").forEach(d=>portraitObserver.observe(d,{attributes:true,attributeFilter:["open"]}));
+const portraitPano=document.getElementById("panoOverlay");
+if(portraitPano)portraitObserver.observe(portraitPano,{attributes:true,attributeFilter:["hidden"]});
+
 function applyVideo(folder, name) {
   closeVideo(false);
   const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
@@ -1152,6 +1200,11 @@ function applyVideo(folder, name) {
   price.hidden = !price.textContent;
   sharedVideoUrl = sharedMediaUrl(ref, "video");
   videoButton.hidden = !sharedVideoUrl && !videoTarget(activeVideoUrl);
+  stopPortraitVideo();
+  portraitFiles=sharedMediaFiles(ref,"video").filter(file=>typeof file?.url==="string"&&file.url.trim());
+  if(!portraitFiles.length&&videoTarget(activeVideoUrl)?.kind==="video")portraitFiles=[{url:activeVideoUrl}];
+  portraitStage.hidden=portraitFiles.length===0;
+  if(portraitFiles.length)setPortraitClip(0);
   closeDetail({restoreCatalogHistory: false});
   activeDetail = detailTarget(detailLinks[ref]);
   detailButton.hidden = !activeDetail;
@@ -1203,6 +1256,7 @@ function closeVideo(allowMusicGesture = true) {
 }
 
 function openVideo() {
+  stopPortraitVideo();
   const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
   if (!target || tourClosed) return;
   portfolioReport("video");
