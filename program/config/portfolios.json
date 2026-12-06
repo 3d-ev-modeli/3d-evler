@@ -862,7 +862,77 @@
               "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-ef439b3d6cbdf7882d765359-c552d76403e3.jpg"
             }
           ],
-          "panoramas": []
+          "panoramas": [
+            {
+              "driveFileId": "local-056b230dfe7372411a5994d5",
+              "title": "IMG_20261204_161855_00_001",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-056b230dfe7372411a5994d5-cc36b5731cc5.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-056b230dfe7372411a5994d5-cc36b5731cc5.jpg",
+              "position": [
+                -0.007,
+                0.015,
+                -0.199
+              ]
+            },
+            {
+              "driveFileId": "local-6ccc03a39bdb77bfabcff4b7",
+              "title": "IMG_20261204_161912_00_002",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-6ccc03a39bdb77bfabcff4b7-983211fea61f.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-6ccc03a39bdb77bfabcff4b7-983211fea61f.jpg",
+              "position": [
+                -0.053,
+                0.015,
+                -0.059
+              ]
+            },
+            {
+              "driveFileId": "local-3d24cb5398e7b07432a57f05",
+              "title": "IMG_20261204_161935_00_003",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-3d24cb5398e7b07432a57f05-415fe0ed4172.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-3d24cb5398e7b07432a57f05-415fe0ed4172.jpg",
+              "position": [
+                -0.043,
+                0.015,
+                0.077
+              ]
+            },
+            {
+              "driveFileId": "local-73efa4e4a34a703b333486b6",
+              "title": "IMG_20261204_161951_00_004",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-73efa4e4a34a703b333486b6-0f04e758fdb2.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-73efa4e4a34a703b333486b6-0f04e758fdb2.jpg",
+              "position": [
+                0.219,
+                0.015,
+                0.058
+              ]
+            },
+            {
+              "driveFileId": "local-ef439b3d6cbdf7882d765359",
+              "title": "IMG_20261204_162028_00_005",
+              "url": "./360/078d/2-kat-iyilestirilmis/local-ef439b3d6cbdf7882d765359-c552d76403e3.jpg",
+              "thumbnailUrl": "./360/078d/2-kat-iyilestirilmis/local-ef439b3d6cbdf7882d765359-c552d76403e3.jpg",
+              "position": [
+                0.235,
+                0.015,
+                0.25
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.326,
+              0.01,
+              -0.052
+            ],
+            "direction": [
+              -1,
+              0,
+              -1.8369701987210297e-16
+            ],
+            "length": 0.36580913055854686,
+            "moveAmount": 0.04389709566702562
+          }
         }
       },
       "activeFloors": [
