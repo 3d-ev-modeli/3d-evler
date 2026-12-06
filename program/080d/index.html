@@ -79,11 +79,11 @@
     controls.minDistance = 2;
     controls.maxDistance = 90;
     controls.target.set(0,0,0);
-    scene.add(new THREE.HemisphereLight(0xffffff,0xaaaaaa,1.8));
-    const key = new THREE.DirectionalLight(0xffffff,2);
+    scene.add(new THREE.HemisphereLight(0xffffff,0xaaaaaa,1.55));
+    const key = new THREE.DirectionalLight(0xffffff,2.1);
     key.position.set(5,10,5); key.castShadow=true;
     key.shadow.mapSize.set(2048,2048); key.shadow.normalBias=.02; key.shadow.intensity=.55; scene.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff,.5); fill.position.set(-5,6,-5); scene.add(fill);
+    const fill = new THREE.DirectionalLight(0xffffff,.4); fill.position.set(-5,6,-5); scene.add(fill);
     const ground = new Reflector(new THREE.PlaneGeometry(200,200),{
       color:0xffffff, textureWidth:2048, textureHeight:2048
     });
@@ -92,6 +92,15 @@
       "blendOverlay( base.rgb, color )", "mix(color, base.rgb, 0.13)"
     );
     ground.material.needsUpdate=true;
+    const shadowCatcher = new THREE.Mesh(
+      new THREE.PlaneGeometry(200,200),
+      new THREE.ShadowMaterial({color:0x30343a,opacity:.18})
+    );
+    shadowCatcher.rotation.x=-Math.PI/2;
+    shadowCatcher.position.y=.001;
+    shadowCatcher.receiveShadow=true;
+    shadowCatcher.material.depthWrite=false;
+    scene.add(shadowCatcher);
     controls.maxPolarAngle=Math.PI/2-.02;
     const resize = () => { const r=canvas.getBoundingClientRect(); if (!r.width||!r.height) return; renderer.setSize(r.width,r.height,false); camera.aspect=r.width/r.height; camera.updateProjectionMatrix(); };
     new ResizeObserver(resize).observe(canvas); resize();
@@ -102,6 +111,16 @@
       const center=bounds.getCenter(new THREE.Vector3());
       const dimensions=bounds.getSize(new THREE.Vector3());
       model.position.set(-center.x,-bounds.min.y+.01,-center.z);
+      const modelRadius=Math.max(bounds.getBoundingSphere(new THREE.Sphere()).radius,.5);
+      const shadowExtent=modelRadius*1.35;
+      key.shadow.camera.left=-shadowExtent;
+      key.shadow.camera.right=shadowExtent;
+      key.shadow.camera.top=shadowExtent;
+      key.shadow.camera.bottom=-shadowExtent;
+      key.shadow.camera.near=.1;
+      key.shadow.camera.far=modelRadius*5;
+      key.shadow.camera.updateProjectionMatrix();
+      key.shadow.camera.updateMatrixWorld();
       const anisotropy=renderer.capabilities.getMaxAnisotropy();
       model.traverse(object=>{
         if(!object.isMesh) return;
@@ -116,13 +135,12 @@
         }
       });
       scene.add(model);
-      const sphere=bounds.getBoundingSphere(new THREE.Sphere());
-      const radius=Math.max(sphere.radius,.5);
+      const radius=modelRadius;
       const target=new THREE.Vector3(0,dimensions.y*.5,0);
       controls.target.copy(target);
       camera.near=Math.max(radius/1000,.005); camera.far=radius*100; camera.updateProjectionMatrix();
-      camera.position.copy(target).add(new THREE.Vector3(radius*1.55,radius*1.2,radius*1.75));
-      controls.minDistance=radius*.7; controls.maxDistance=radius*9;
+      camera.position.copy(target).add(new THREE.Vector3(radius*1.05,radius*.78,radius*1.2));
+      controls.minDistance=radius*.4; controls.maxDistance=radius*9;
       controls.update();
     }, undefined, error => { console.error(error); document.querySelector(".hint").textContent="Maket yüklenemedi. Sayfayı yenileyip tekrar deneyin."; });
     function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene,camera); }
