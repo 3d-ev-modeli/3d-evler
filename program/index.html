@@ -3032,7 +3032,7 @@ if (params.get("villa") === "ref-066v") {
       "#portfolioRound",
       "#tourClose"
     ].forEach(selector => document.querySelector(selector)?.remove());
-    document.querySelectorAll("#tour button:not(.floor-button)").forEach(button => button.remove());
+    document.querySelectorAll("#tour button:not(.floor-button):not(#panoClose)").forEach(button => button.remove());
   }, 0);
 }
 </script>
