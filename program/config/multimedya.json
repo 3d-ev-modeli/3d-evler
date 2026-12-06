@@ -3153,14 +3153,7 @@
         }
       ]
     },
-    "music": [
-      {
-        "id": "066v-muzik-web.mp3",
-        "name": "066v-muzik-web.mp3",
-        "mimeType": "audio/mpeg",
-        "url": "./media/066v-muzik-web.mp3"
-      }
-    ],
+    "music": [],
     "video": {
       "mode": "original",
       "files": [
