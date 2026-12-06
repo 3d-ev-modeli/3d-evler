@@ -3028,7 +3028,7 @@ if (!tourClosed && file && isGLB(file)) {
 
 
 // Ref 066v: keep the floor selector, remove the old media and action UI from this page.
-if (params.get("villa") === "ref-066v") {
+if (["ref-066v", "ref-078d"].includes(params.get("villa"))) {
   setTimeout(() => {
     [
       "#portfolioActions",
@@ -3045,7 +3045,7 @@ if (params.get("villa") === "ref-066v") {
 <script>
 (async()=>{
  const folder=new URLSearchParams(location.search).get('villa');
- if(!folder || !/^ref-\d+[vd]$/.test(folder))return;
+ if(!folder || !/^ref-\d+[vd]$/.test(folder) || folder==='ref-078d')return;
  const round=document.getElementById('portfolioRound'), faces=document.getElementById('portfolioRoundFaces'), photo=document.getElementById('portfolioTestPhoto'), video=document.getElementById('roundTestVideo'), btn=document.getElementById('roundTestPlay');
  const read=async(path)=>{const res=await fetch(path,{cache:'no-store'});return res.ok?res.json():{};};
  try{
