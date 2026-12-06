@@ -353,7 +353,8 @@ button, .open {
 }
 
 #portfolioActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:4px 12px; background:#fff; }
-#portfolioActions > [hidden] { display:flex !important; visibility:hidden; pointer-events:none; }
+#portfolioActions > [hidden] { display:none !important; }
+#portfolioActions #droneOpenButton,#portfolioActions #videoOpenButton,#portfolioActions #catalogOpenButton { display:none !important; }
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
