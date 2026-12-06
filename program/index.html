@@ -1326,9 +1326,6 @@ detailButton.addEventListener("click", () => {
   if (!activeDetail || tourClosed) return;
   portfolioReport("bilgiler");
   closePanorama();
-  ++musicRequest;
-  backgroundMusic.pause();
-  musicNeedsGesture = false;
   document.getElementById("detailHeading").textContent = "Portföy bilgileri";
   detailFrame.src = activeDetail;
   detailDialog.showModal();
