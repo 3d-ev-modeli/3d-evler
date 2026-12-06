@@ -1086,6 +1086,7 @@ const photosFrame = document.getElementById("photosFrame");
 
 
 const sharedMediaAvailability = {};
+const sharedMediaFilesByRef = {};
 try {
     const mediaResponse = await fetch(
         new URL("config/multimedya.json", location.href),
@@ -1101,10 +1102,13 @@ try {
 
             const key = "ref-" + Number(m[1]) + m[2];
             sharedMediaAvailability[key] = {};
+            sharedMediaFilesByRef[key] = {};
 
             for (const kind of ["video", "photos", "drone"]) {
-                sharedMediaAvailability[key][kind] =
-                    (record[kind]?.files || []).some(f => !!f.url);
+                const files = (record[kind]?.files || [])
+                    .filter(f => typeof f?.url === "string" && f.url.trim());
+                sharedMediaFilesByRef[key][kind] = files;
+                sharedMediaAvailability[key][kind] = files.length > 0;
             }
         }
     }
@@ -1112,6 +1116,13 @@ try {
     console.warn("Medya listesi okunamadi", e);
 }
 
+
+function sharedMediaFiles(ref, kind) {
+    const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
+    if (!match) return [];
+    const key = "ref-" + Number(match[1]) + match[2].toLowerCase();
+    return sharedMediaFilesByRef[key]?.[kind] || [];
+}
 
 function sharedMediaUrl(ref, kind) {
     const match = String(ref).match(/^(?:ref-)?0*(\d+)([vd])$/i);
