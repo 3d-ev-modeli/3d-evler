@@ -44,7 +44,7 @@ input[type=range]{width:100%;accent-color:#176b43;cursor:pointer}
 .section-title{font-size:16px;font-weight:700;margin:22px 0 5px}
 .small{font-size:12px;color:#707780;line-height:1.45}
 .footer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}#viewer{height:58vh;min-height:360px}#panel{order:-1}header{padding:12px 14px}}
+@media(max-width:900px){main{grid-template-columns:minmax(190px,1fr) minmax(260px,300px);padding:8px;gap:8px}#viewer{height:min(76vh,850px);min-height:360px}#panel{max-height:76vh;overflow:auto;padding:12px}header{padding:12px 14px}}\n@media(max-width:480px){main{grid-template-columns:1fr;padding:10px}#viewer{height:58vh;min-height:360px}#panel{order:-1;max-height:none}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
