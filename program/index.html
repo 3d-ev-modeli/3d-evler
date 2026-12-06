@@ -563,7 +563,7 @@ button, .open {
 .footer-subtitle { margin:0; }
 #footer .footer-title { display:none !important; }
 @media (max-width:600px) { #footer { padding-bottom:6px; } }
-#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; }
+#tourClose { right:61px; transform:translateX(50%); box-sizing:border-box; display:none !important; }
 </style>
 
 
@@ -933,9 +933,6 @@ locationButton.addEventListener("click", () => {
   if (!mapTarget) return;
   portfolioReport("konum");
   closePanorama();
-  ++musicRequest;
-  backgroundMusic.pause();
-  musicNeedsGesture = !!backgroundMusic.dataset.url;
   locationFrame.src = mapTarget;
   locationDialog.showModal();
 });
@@ -1009,14 +1006,29 @@ document.getElementById("detailClose").addEventListener("click", () => closeDeta
 // Keep mobile zoom/back gestures inside the catalog preview. The visible
 // Kapat button remains the deliberate way to return to the model.
 detailDialog.addEventListener("cancel", event => event.preventDefault());
-detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url; });
+detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); });
 const videoButton = document.getElementById("videoOpenButton");
 const videoDialog = document.getElementById("videoDialog");
 const videoContent = document.getElementById("videoContent");
 const videoSourceLink = document.getElementById("videoSourceLink");
 let videoIsOpen = false;
 let portraitFullscreenOpen = false;
+let musicWasPlayingBeforeVideo = false;
 let activeVideoUrl = "";
+function pauseMusicForVideo() {
+  if (!musicWasPlayingBeforeVideo && !backgroundMusic.paused && backgroundMusic.dataset.url) {
+    musicWasPlayingBeforeVideo = true;
+  }
+  if (!backgroundMusic.paused) {
+    ++musicRequest;
+    backgroundMusic.pause();
+  }
+}
+function resumeMusicAfterVideo() {
+  if (!musicWasPlayingBeforeVideo || tourClosed || portraitPlaying || videoIsOpen || portraitFullscreenOpen) return;
+  musicWasPlayingBeforeVideo = false;
+  if (backgroundMusic.dataset.url) startMusic();
+}
 
 
 const countedPortfolioViews = new Set();
@@ -1213,9 +1225,9 @@ function setPortraitClip(index, play = false) {
 }
 portraitPlayButton.addEventListener("click", () => {
     if (!portraitFiles.length || tourClosed) return;
-    if (portraitPlaying) { pausePortraitVideo(); return; }
+    if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); return; }
     window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:portraitPlayer}}));
-    backgroundMusic?.pause();
+    pauseMusicForVideo();
     portraitPlaying = true;
     portraitPlayButton.textContent = "■";
     portraitPlayButton.setAttribute("aria-label", "Videoyu durdur");
@@ -1233,13 +1245,16 @@ window.addEventListener("portraitvideo:playrequest", pausePortraitVideo);
 portraitPlayer.addEventListener("ended", () => {
     if (!portraitPlaying) return;
     if (portraitIndex + 1 < portraitFiles.length) setPortraitClip(portraitIndex + 1, true);
-    else pausePortraitVideo();
+    else { pausePortraitVideo(); resumeMusicAfterVideo(); }
 });
-portraitPlayer.addEventListener("error", () => { if (portraitPlaying) pausePortraitVideo(); });
+portraitPlayer.addEventListener("error", () => { if (portraitPlaying) { pausePortraitVideo(); resumeMusicAfterVideo(); } });
 
 const stopPortraitObserver = new MutationObserver(() => {
     if ((document.querySelector("dialog[open]") && !portraitFullscreenOpen) || !document.getElementById("panoOverlay")?.hidden) {
-        pausePortraitVideo();
+        if (portraitPlaying) {
+            pausePortraitVideo();
+            resumeMusicAfterVideo();
+        }
     }
 });
 document.querySelectorAll("dialog").forEach(dialog => stopPortraitObserver.observe(dialog, {attributes:true, attributeFilter:["open"]}));
@@ -1250,9 +1265,6 @@ photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
   portfolioReport("fotograflar");
     closePanorama();
-    ++musicRequest;
-    backgroundMusic.pause();
-    musicNeedsGesture = false;
     photosFrame.src = embeddedMediaTarget(activePhotos);
     photosDialog.showModal();
 });
@@ -1261,7 +1273,6 @@ document.getElementById("photosClose").addEventListener("click", () => photosDia
 
 photosDialog.addEventListener("close", () => {
     photosFrame.removeAttribute("src");
-    musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url;
 });
 
 function applyVideo(folder, name) {
@@ -1346,9 +1357,7 @@ function openVideo() {
   window.dispatchEvent(new CustomEvent("portfolio-video-playrequest", {detail:{player:null}}));
   portfolioReport("video");
   closePanorama();
-  ++musicRequest;
-  musicNeedsGesture = false;
-  backgroundMusic.pause();
+  pauseMusicForVideo();
   videoIsOpen = true;
   videoContent.replaceChildren();
   videoSourceLink.href = target.source;
@@ -1389,9 +1398,7 @@ function openPortraitFullscreen() {
   if (!portraitPlayer.src) setPortraitClip(portraitIndex, false);
   if (!portraitPlayer.src) return;
   closePanorama();
-  ++musicRequest;
-  backgroundMusic.pause();
-  musicNeedsGesture = false;
+  pauseMusicForVideo();
   portraitFullscreenOpen = true;
   videoIsOpen = false;
   videoContent.replaceChildren(portraitPlayer);
@@ -1419,7 +1426,7 @@ document.getElementById("videoClose").addEventListener("click", () => {
 videoDialog.addEventListener("cancel", event => {
   if (portraitFullscreenOpen) { event.preventDefault(); closePortraitFullscreen(); }
 });
-videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); });
+videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); resumeMusicAfterVideo(); });
 
 const compareLighting = params.get("compareLight") === "1";
 const lightingControl = document.getElementById("lightingComparison");
@@ -1661,6 +1668,7 @@ async function startMusic() {
   }
 }
 function applyMusic(folder, name) {
+  musicWasPlayingBeforeVideo = false;
   ++musicRequest;
   musicNeedsGesture = false;
   backgroundMusic.pause();
