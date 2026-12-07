@@ -340,7 +340,7 @@
     "ref-065v": {
       "ref": "065v",
       "location": "Beylikdüzü - Gürpınar",
-      "details": "5+2",
+      "details": "Satılık 5+2 Müstakil Villa",
       "driveFolderId": "1hv-YXDCu0IQ2lzgHJih5u3PJgOWLbVaY",
       "floors": {
         "1-kat-iyilestirilmis.glb": {
@@ -517,8 +517,7 @@
       ],
       "musicUrl": "./audio/065v-38586ceeb5c9.mp3",
       "coverImage": "./covers/065v-4c96e895f5dc.jpg",
-      "roundImage": "./covers/065v-yuvarlak-4c96e895f5dc.jpg",
-      "sharePath": "./share/ref-065v-4c96e895f5dc.html"
+      "sharePath": "./share/test-065v-tam-ekran-video.html"
     },
     "ref-066v": {
       "ref": "066v",
