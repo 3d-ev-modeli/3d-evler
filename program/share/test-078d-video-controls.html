@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ref: 078d | Video oynatıcı denemesi</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#fff;font-family:"Segoe UI",Arial,sans-serif}
+#main3d{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+#infoOpen{position:fixed;z-index:4;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);display:flex;align-items:center;gap:9px;min-height:48px;padding:8px 16px 8px 10px;border:1px solid #cdd5db;border-radius:999px;background:#fff;color:#334454;font:600 15px "Segoe UI",Arial,sans-serif;box-shadow:0 5px 18px #271f1629;cursor:pointer}
+#infoMark{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e8f4f7;color:#147d95;font:700 19px Georgia,serif}
+dialog{padding:0;border:0;color:#343434;background:#fff;box-shadow:0 22px 75px #0c162052}
+dialog::backdrop{background:#10181f75;backdrop-filter:blur(3px)}
+#infoDialog{width:min(520px,calc(100vw - 28px));max-height:78dvh;border-radius:22px}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 18px;background:#fff;border-bottom:1px solid #edf0f2}
+h1{margin:0;font:700 18px/1.2 "Segoe UI",Arial,sans-serif}
+.close{border:0;border-radius:999px;background:#f1f3f5;color:#344;padding:10px 14px;font:700 14px "Segoe UI",Arial,sans-serif;cursor:pointer;white-space:nowrap}
+#infoContent{padding:20px 22px}
+.infoAction{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:15px 18px;min-height:56px;border:0;border-radius:14px;color:#fff;font:700 16px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 4px 12px #232d372e;cursor:pointer;touch-action:manipulation}
+.videoAction{background:#b8202a}.detailAction{background:#147d95}
+#contentDialog{position:relative;width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-height:88dvh;border-radius:18px;overflow:hidden;background:#0d1115}
+#stage{position:relative;display:grid;place-items:center;width:100%;height:calc(100% - 58px);background:#090b0d;overflow:hidden;touch-action:manipulation}
+#video{display:block;width:100%;height:100%;object-fit:contain;background:#090b0d}
+#controls{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:#111a;color:#fff;backdrop-filter:blur(12px);transition:opacity .18s ease,transform .18s ease}
+#controls.hidden{opacity:0;transform:translateY(8px);pointer-events:none}
+.control{border:0;color:#fff;background:transparent;font:600 15px "Segoe UI",Arial,sans-serif;cursor:pointer;min-width:42px;min-height:38px;touch-action:manipulation}
+#seek{flex:1;min-width:40px;accent-color:#fff}
+#time{font:13px/1.2 "Segoe UI",Arial,sans-serif;white-space:nowrap}
+#videoClose{position:absolute;z-index:5;top:12px;right:12px;min-height:40px;padding:8px 15px;border:0;border-radius:999px;background:#ffffffef;color:#145e6e;font:700 13px "Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px #0004}
+#videoMessage{position:absolute;left:10%;right:10%;top:50%;transform:translateY(-50%);display:none;text-align:center;padding:18px;border-radius:14px;background:#111b;color:#fff;font:600 15px/1.5 "Segoe UI",Arial,sans-serif}
+#videoMessage.show{display:block}
+#detailFrame{display:none;width:100%;height:calc(100% - 58px);border:0;background:#fff}
+@media(max-width:520px){#infoOpen{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:7px 12px 7px 8px;font-size:13px}#infoDialog{align-self:end;margin:0 auto 12px;border-radius:22px}header{height:54px;padding:7px 10px 7px 14px}h1{font-size:15px}.close{padding:8px 10px;font-size:12px}#infoContent{padding:16px 18px 20px}#contentDialog{width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}#stage,#detailFrame{height:calc(100% - 54px)}#controls{left:8px;right:8px;bottom:8px;gap:4px;padding:8px;border-radius:14px}.control{min-width:34px;font-size:13px}#time{font-size:11px}#videoClose{top:8px;right:8px;min-height:36px;padding:7px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<iframe id="main3d" title="Beylikdüzü Adnan Kahveci · Ahenk İstanbul Satılık 2+1 Daire · 3D sunum" src="../?villa=ref-078d&amp;ui=c710b1b&amp;v=cf9f3698c73484" allow="autoplay;fullscreen" allowfullscreen></iframe>
+<button id="infoOpen" type="button" aria-haspopup="dialog"><span id="infoMark">i</span><span>Detaylı Bilgi</span></button>
+<dialog id="infoDialog"><header><h1>Daire Bilgileri</h1><button class="close" id="infoClose">✕ Kapat</button></header><div id="infoContent">
+<button class="infoAction videoAction" id="openVideo">▶ Tanıtım Videosu</button><button class="infoAction detailAction" id="openDetail">▤ Detaylı Bilgiler</button>
+</div></dialog>
+<dialog id="contentDialog"><header><h1 id="contentTitle">Tanıtım Videosu</h1></header>
+<div id="stage"><video id="video" playsinline webkit-playsinline preload="metadata"></video><button id="videoClose" type="button">✕ Kapat</button><div id="videoMessage"></div>
+<div id="controls" aria-label="Video kontrolleri"><button class="control" id="play" aria-label="Oynat">▶</button><button class="control" id="back" aria-label="10 saniye geri">↶10</button><button class="control" id="forward" aria-label="10 saniye ileri">10↷</button><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Video konumu"><span id="time">0:00 / 0:00</span><button class="control" id="mute" aria-label="Sesi kapat">🔊</button></div></div>
+<iframe id="detailFrame" title="078d detaylı bilgiler" src="about:blank"></iframe></dialog>
+<script>
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),video=document.getElementById('video'),stage=document.getElementById('stage'),controls=document.getElementById('controls'),message=document.getElementById('videoMessage'),detail=document.getElementById('detailFrame'),play=document.getElementById('play'),seek=document.getElementById('seek'),time=document.getElementById('time');
+const videoSrc='https://drive.google.com/uc?export=download&id=1S91EZsIT7x_Cd4K7zP9EzgL2cwiFR2UH';
+const format=s=>{if(!Number.isFinite(s))return'0:00';const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0')};
+const showMessage=text=>{message.textContent=text;message.classList.add('show')};
+document.getElementById('infoOpen').onclick=()=>info.showModal();
+document.getElementById('infoClose').onclick=()=>info.close();
+const open=kind=>{info.close();viewer.showModal();if(kind==='video'){document.getElementById('contentTitle').textContent='Tanıtım Videosu';detail.style.display='none';stage.style.display='grid';message.classList.remove('show');if(!video.src)video.src=videoSrc;video.load()}else{document.getElementById('contentTitle').textContent='Detaylı Bilgiler';stage.style.display='none';detail.style.display='block';detail.src='https://docs.google.com/document/d/1zUVFCUjqrhQP-h11LvSiMXbiS2ct4mqi0984ba52Bk4/edit?embedded=true'}};
+document.getElementById('openVideo').onclick=()=>open('video');document.getElementById('openDetail').onclick=()=>open('detail');
+const returnToInfo=()=>{video.pause();detail.src='about:blank';viewer.close();info.showModal()};
+document.getElementById('videoClose').onclick=returnToInfo;
+viewer.addEventListener('cancel',e=>{e.preventDefault();returnToInfo()});
+document.getElementById('play').onclick=e=>{e.stopPropagation();if(video.paused)video.play().catch(()=>showMessage('Video oynatılamadı.'));else video.pause()};
+document.getElementById('back').onclick=e=>{e.stopPropagation();video.currentTime=Math.max(0,video.currentTime-10)};
+document.getElementById('forward').onclick=e=>{e.stopPropagation();video.currentTime=Math.min(video.duration||0,video.currentTime+10)};
+document.getElementById('mute').onclick=e=>{e.stopPropagation();video.muted=!video.muted;document.getElementById('mute').textContent=video.muted?'🔇':'🔊'};
+seek.oninput=()=>{if(Number.isFinite(video.duration))video.currentTime=video.duration*Number(seek.value)/1000};
+video.addEventListener('timeupdate',()=>{if(Number.isFinite(video.duration)){seek.value=String(Math.round(1000*video.currentTime/video.duration));time.textContent=format(video.currentTime)+' / '+format(video.duration)}});
+video.addEventListener('play',()=>{play.textContent='❚❚';play.setAttribute('aria-label','Duraklat');message.classList.remove('show')});
+video.addEventListener('pause',()=>{play.textContent='▶';play.setAttribute('aria-label','Oynat')});
+video.addEventListener('error',()=>showMessage('Drive dosyası doğrudan oynatılamadı. Bu denemede özgün 078d sayfası değişmedi.'));
+stage.addEventListener('click',e=>{if(e.target.closest('#controls')||e.target.closest('#videoClose'))return;controls.classList.toggle('hidden')});
+document.getElementById('video').addEventListener('dblclick',e=>{e.preventDefault();if(document.fullscreenElement)document.exitFullscreen?.();else stage.requestFullscreen?.()});
+})();
+</script></body></html>
