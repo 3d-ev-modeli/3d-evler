@@ -380,9 +380,35 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     record["activeFloors"] = list(model_names.values())
     # Preserve the previous floor metadata for marker recovery and legacy
     # exports; activeFloors, not the archived metadata, controls selection.
-    cover_item = None if modern else choose(children, lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover") and Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
+    cover_item = None
+    cover_folder = choose(
+        legacy_children,
+        lambda f: f["mimeType"] == FOLDER and normalize(f["name"]) in (
+            "whatsapp-kapak", "whatsapp-kapak-foto", "kapak-whatsapp",
+            "whatsapp-cover", "cover-whatsapp"
+        ),
+        "WhatsApp kapak klasörü"
+    )
+    if cover_folder:
+        cover_files = drive.children(cover_folder["id"])
+        cover_item = choose(
+            cover_files,
+            lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover")
+                and Path(f["name"]).suffix.lower() in IMAGE_EXT,
+            "WhatsApp kapak fotoğrafı"
+        )
+        if not cover_item:
+            cover_item = choose(
+                cover_files,
+                lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT,
+                "WhatsApp kapak fotoğrafı"
+            )
     if not cover_item and not modern:
-        cover_item = choose(children, lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
+        cover_item = choose(children, lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover") and Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
+        if not cover_item:
+            cover_item = choose(children, lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
+    if modern and not cover_item:
+        raise ImportError_("WhatsApp kapağı için whatsapp kapak/ klasörüne bir fotoğraf koyun.")
     if cover_item:
         cover_data, dimensions = cover(image_bytes(drive.download(cover_item, 30 * 1024 * 1024)), ref, display, font_path)
         digest = hashlib.sha256(cover_data).hexdigest()[:12]
