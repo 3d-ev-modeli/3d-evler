@@ -214,9 +214,9 @@ def share_page(base_url, ref, title, image_url, dimensions, revision, video_url=
     description = "3D ve 360° interaktif gayrimenkul sunumu"
     actions = []
     if video_url:
-        actions.append(f'<a class="infoAction videoAction" href="{esc(video_url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Tanıtım Videosu</a>')
+        actions.append(f'<button class="infoAction videoAction" type="button" data-content-kind="video" data-source="{esc(video_url)}"><span aria-hidden="true">▶</span> Tanıtım Videosu</button>')
     if detail_url:
-        actions.append(f'<a class="infoAction detailAction" href="{esc(detail_url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> Detaylı Bilgiler</a>')
+        actions.append(f'<button class="infoAction detailAction" type="button" data-content-kind="detail" data-source="{esc(detail_url)}"><span aria-hidden="true">▤</span> Detaylı Bilgiler</button>')
     actions_markup = "".join(actions)
     info_hidden = " hidden" if not actions else ""
     return f'''<!doctype html>
@@ -242,23 +242,50 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 #infoHeader h1{{margin:0;font:700 20px/1.2 'Segoe UI',Arial,sans-serif}}
 #infoClose{{flex:0 0 auto;border:0;border-radius:999px;background:#f1f3f5;color:#344;padding:10px 14px;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}}
 #infoContent{{padding:19px 22px 10px}}
-.infoAction{{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:15px 18px;min-height:56px;border-radius:14px;color:#fff;text-decoration:none;font:700 16px/1.2 'Segoe UI',Arial,sans-serif;box-shadow:0 4px 12px rgba(35,45,55,.18);touch-action:manipulation}}
+.infoAction{{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:0 0 14px;padding:15px 18px;min-height:56px;border:0;border-radius:14px;color:#fff;text-decoration:none;font:700 16px/1.2 'Segoe UI',Arial,sans-serif;box-shadow:0 4px 12px rgba(35,45,55,.18);touch-action:manipulation;cursor:pointer}}
 .videoAction{{background:#b8202a}}.videoAction:hover{{background:#971923}}
 .detailAction{{background:#147d95}}.detailAction:hover{{background:#106579}}
 .infoAction:focus-visible,#infoOpen:focus-visible,#infoClose:focus-visible{{outline:3px solid #31a9c4;outline-offset:3px}}
-@media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}}}
+#contentDialog{{width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4)}}
+#contentDialog::backdrop{{background:rgba(16,24,31,.62);backdrop-filter:blur(3px)}}
+#contentHeader{{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}}
+#contentTitle{{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}}
+#contentHeaderActions{{display:flex;align-items:center;gap:8px;flex:0 0 auto}}
+#contentExternal,#contentClose{{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#f1f3f5;color:#344;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}}
+#contentClose{{background:#e7f1f3;color:#145e6e}}
+#contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
+@media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}#contentDialog{{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}}#contentHeader{{height:54px;padding:6px 8px;gap:6px}}#contentTitle{{font-size:14px}}#contentHeaderActions{{gap:5px}}#contentExternal,#contentClose{{min-height:36px;padding:7px 9px;font-size:11px}}#contentFrame{{height:calc(100% - 54px)}}}}
 </style></head><body>
-<iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b&amp;v={esc(revision)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"{info_hidden}>Detaylı Bilgi</button>
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Portföy Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
 <div id="infoContent">{actions_markup}</div>
 </dialog>
+<dialog id="contentDialog" aria-labelledby="contentTitle">
+<header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><div id="contentHeaderActions"><a id="contentExternal" href="#" target="_blank" rel="noopener noreferrer">Drive’da Aç</a><button id="contentClose" type="button">✕ Kapat</button></div></header>
+<iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</dialog>
 <script>
-(()=>{{const d=document.getElementById('infoDialog'),o=document.getElementById('infoOpen');if(!o.hidden)o.addEventListener('click',()=>d.showModal());document.getElementById('infoClose').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{{if(e.target===d)d.close()}});document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&d.open)d.close()}})}})();
+(()=>{{
+const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');
+const embed=(raw,kind)=>{{let u;try{{u=new URL(raw,location.href)}}catch{{return raw}}
+if(kind==='video'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
+if(kind==='detail'&&u.hostname==='docs.google.com'){{const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}}
+if(kind==='detail'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
+return u.href}};
+const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';external.href=raw;frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()}};
+const returnToInfo=()=>{{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()}};
+document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
+document.getElementById('infoClose').addEventListener('click',()=>info.close());
+document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));
+document.getElementById('contentClose').addEventListener('click',returnToInfo);
+viewer.addEventListener('cancel',event=>{{event.preventDefault();returnToInfo()}});
+viewer.addEventListener('click',event=>{{if(event.target===viewer)returnToInfo()}});
+info.addEventListener('click',event=>{{if(event.target===info)info.close()}});
+}})();
 </script></body></html>
 '''
-
 
 def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", prices=None, catalog_links=None):
     """Return an in-memory plan; callers write nothing until every file validates."""
