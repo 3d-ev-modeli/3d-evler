@@ -2662,33 +2662,35 @@ async function openVilla(folder) {
   if (tourClosed) return;
 
   tour.hidden = false;
-
   showTitle(folder, folder);
   if (showInactivePortfolio(folder, null)) return;
   floors.replaceChildren();
   floors.hidden = true;
-
   showStatus("Katlar yükleniyor...");
 
   try {
+    // Read floor names from the portfolio config first. This avoids relying on
+    // GitHub's Contents API at runtime, which can be rate-limited on public pages.
+    const configuredFloors = Object.keys(appConfig.villas?.[folder]?.floors || {})
+      .filter(isGLB)
+      .map(name => ({ name }));
 
-    const files = await getJSON(
-
-      API + "/contents/program/" +
-
-      encodeURIComponent(folder) +
-
-      "?ref=main"
-
-    );
+    let models = configuredFloors;
+    if (!models.length) {
+      const files = await getJSON(
+        API + "/contents/program/" + encodeURIComponent(folder) + "?ref=main"
+      );
+      models = files
+        .filter(f => f.type === "file" && isGLB(f.name))
+        .map(f => ({ name: f.name }));
+    }
 
     if (tourClosed) return;
     const activeFloors = appConfig.villas?.[folder]?.activeFloors;
-    // 064v predates activeFloors and retains its old ground GLB as a backup.
     const selectedFloors = Array.isArray(activeFloors) ? new Set(activeFloors) :
       folder === "ref-064v" ? new Set(["bodrum-kat.glb","zemin-iyilestirilmis.glb","1-kat.glb"]) : null;
-    const models = files
-      .filter(f => f.type === "file" && isGLB(f.name) && (!selectedFloors || selectedFloors.has(f.name)))
+    models = models
+      .filter(model => !selectedFloors || selectedFloors.has(model.name))
       .sort((a, b) => {
         const ra = floorRank(a.name);
         const rb = floorRank(b.name);
@@ -2696,72 +2698,36 @@ async function openVilla(folder) {
       });
 
     if (!models.length) {
-
-      showStatus(
-        "Bu gayrimenkulde henüz model bulunmuyor."
-      );
-
+      showStatus("Bu gayrimenkulde henüz model bulunmuyor.");
       return;
-
     }
 
     if (models.length > 1) {
-
       floors.hidden = false;
-
       const initialIndex = Math.max(0, models.findIndex(m => floorRank(m.name) === 1));
 
       models.forEach((model, index) => {
-
-        const button =
-          document.createElement("button");
-
+        const button = document.createElement("button");
         button.className = "floor-button";
-
         button.textContent = floorLabel(model.name);
-
-        if (index === initialIndex) {
-
-          button.classList.add("active");
-
-        }
+        if (index === initialIndex) button.classList.add("active");
 
         button.onclick = () => {
-
-          if (
-            button.classList.contains("active")
-          ) return;
-
-          floors.querySelectorAll("button")
-            .forEach(b => {
-
-              b.classList.remove("active");
-
-            });
-
+          if (button.classList.contains("active")) return;
+          floors.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           button.classList.add("active");
-
           openModel(folder, model.name);
-
         };
 
         floors.appendChild(button);
-
       });
-
     }
 
     const initialModel = models.find(m => floorRank(m.name) === 1) || models[0];
     openModel(folder, initialModel.name);
-
   } catch {
-
-    showStatus(
-      "Katlar alınamadı. Lütfen sayfayı yenileyin."
-    );
-
+    showStatus("Katlar alınamadı. Lütfen sayfayı yenileyin.");
   }
-
 }
 
 function createItem(name, type, count) {
