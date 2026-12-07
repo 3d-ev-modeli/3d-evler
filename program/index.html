@@ -2475,7 +2475,7 @@ obj.renderOrder = 10;
           const materials = hasMaterialArray ? object.material : [object.material];
           const adjusted = materials.map(material => {
             const copy = material.clone();
-            if (copy.color) copy.color.multiplyScalar(0.70);
+            if (copy.color) copy.color.multiplyScalar(0.50);
             return copy;
           });
           object.material = hasMaterialArray ? adjusted : adjusted[0];
