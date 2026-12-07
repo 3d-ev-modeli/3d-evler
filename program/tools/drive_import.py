@@ -250,12 +250,9 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 #contentDialog::backdrop{{background:rgba(16,24,31,.62);backdrop-filter:blur(3px)}}
 #contentHeader{{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}}
 #contentTitle{{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}}
-#contentHeaderActions{{display:flex;align-items:center;gap:8px;flex:0 0 auto}}
-align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#f1f3f5;color:#344;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}}
 
 #contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
 #contentClose{{position:absolute;z-index:8;top:66px;right:14px;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.24)}}
-@media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}#contentDialog{{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}}#contentHeader{{height:54px;padding:6px 8px;gap:6px}}#contentTitle{{font-size:14px}}#contentHeaderActions{{gap:5px}}#contentClose{{min-height:36px;padding:7px 9px;font-size:11px}}#contentFrame{{height:calc(100% - 54px)}}}}
 # 078d standard: show the Drive player at full viewport size and keep an opaque close control above it.
 # The close control returns from video/document preview to the two-choice info dialog.
 # Existing viewers keep their native playback controls.
@@ -362,6 +359,12 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
             if len(improved) != 1:
                 raise ImportError_("Aynı kat için birden fazla işlenmiş GLB: " + key)
             models.append(improved[0])
+    if ref.endswith("v"):
+        villa_floors = [floor_key(item["name"]) for item in models]
+        if len(villa_floors) < 2:
+            raise ImportError_("Villa portföyü en az iki kat modeli içermeli.")
+        if "zemin" not in villa_floors:
+            raise ImportError_("Villa portföyünde bahçe düzenini içeren zemin.glb bulunmalı.")
     if len(models) > 50:
         raise ImportError_("Tek portföy için en fazla 50 model destekleniyor.")
     model_names, keys = {}, {}
