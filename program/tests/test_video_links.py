@@ -38,17 +38,13 @@ class VideoLinksTests(unittest.TestCase):
         p=self.workbook(row(2,'villa064',detail='https://example.com/v-details'),row(2,'64',detail='https://example.com/d-details'))
         self.assertEqual(extract_video_links(p)['details'],{'64v':'https://example.com/v-details','64d':'https://example.com/d-details'})
 
-    def test_prices_and_locations_separate_villa_and_apartment(self):
+    def test_locations_are_separate_and_prices_are_ignored(self):
         p=self.workbook(row(2,'villa064',location='https://drive.google.com/file/d/testvilla/view',price='13750000'),row(2,'64',price='4000000'))
         result=extract_video_links(p)
         self.assertEqual(result['locations'],{'64v':'https://drive.google.com/file/d/testvilla/view','64d':''})
-        self.assertEqual(result['prices'],{'64v':'13750000','64d':'4000000'})
-        self.assertEqual(module.format_price('13750000'),'₺13.750.000')
-        self.assertEqual(module.format_price('13.750.000 TL'),'₺13.750.000')
-        self.assertEqual(module.format_price(''),'')
-        self.assertEqual(module.format_price('NaN'),'')
+        self.assertNotIn('prices', result)
         published=published_links(result,{'villas':{'ref-064v':{'ref':'064v'}}})
-        self.assertEqual(published['prices'],{'64v':'13750000'})
+        self.assertNotIn('prices', published)
         self.assertNotIn('64d',published['locations'])
 
     def test_real_hyperlink_and_formula_target(self):
