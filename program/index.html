@@ -2470,7 +2470,7 @@ obj.renderOrder = 10;
       if (document.documentElement.classList.contains("test-066v") &&
           /^(bodrum_isik_islenmis_v3|2_kat_isik_islenmis_v3)\\.glb$/i.test(name)) {
         model.traverse(object => {
-          if (!object.isMesh || object.name !== "Mesh_1.001") return;
+          if (!object.isMesh || object.name !== "Floor") return;
           const hasMaterialArray = Array.isArray(object.material);
           const materials = hasMaterialArray ? object.material : [object.material];
           const adjusted = materials.map(material => {
