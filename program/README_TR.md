@@ -1,36 +1,24 @@
 # 3D Ev Turu
 
-Tüm uygulama dosyaları bu program/ klasöründedir. Depo kökündeki index.html yalnızca burayı açar. Yeni model ve portföy klasörlerini program/ içinde oluşturun. Ana site: https://3d-ev-modeli.github.io/3d-evler/ .
+Yeni portföyler için görsel ve etkileşim standardı [REFERANS_078D.md](REFERANS_078D.md) dosyasında tanımlıdır. 078d’nin yayımlanmış müşteri sayfası ve model ayarları referans olarak korunur.
 
-Program, yeni portföylerin eklenmesi için temiz durumdadır. Deneme portföyleri ve onlara ait model, kapak, müzik ve paylaşım sayfaları kaldırılmıştır.
+## Portföy maket sayfası
 
-## Program dosyaları
+- Ana sayfa GLB modeli, katları, kullanıcı yerleştirdiği 360 fotoğrafları ve okları gösterir.
+- Sayfaya fiyat, PDF/katalog, harita, drone, normal fotoğraf galerisi veya video düğmesi eklenmez.
+- Bilgi işareti iki seçenek açar: Tanıtım Videosu ve Detaylı Bilgiler.
+- Video, Drive önizlemesinde tam ekran açılır. Üstteki opak Kapat düğmesi iki seçenekli bilgi kutusuna döndürür.
+- Detaylı Bilgiler kaynak Drive/Docs belgesini açar. Fiyat ve değişebilir ilan bilgileri o belgede tutulur; Excel fiyatı gösterilmez.
+- WhatsApp kapağında Ref, 3D ve 360° işaretleri bulunur.
 
-- index.html: 3D görüntüleyici, kat seçimi, 360 fotoğraf işaretleri ve ilk ekran etkileşiminde müzik başlatma.
-- arrow-editor.html: model üzerindeki işaret ve ok konumlarını düzenleme aracı.
-- config/portfolios.json: portföy ayarları; şu anda boş.
-- share/template.html: yeni portföy paylaşım sayfaları için şablon.
-- preview.png: genel program önizlemesi.
-- index-orijinal-yedek-referans.html: programın önceki referans yedeği.
+## Temel dosyalar
 
-## Yeni portföy
+- `index.html`: 3D görüntüleyici ve 360° işaretleri.
+- `arrow-editor.html`: Kullanıcıyla birlikte 360 fotoğraf ve ok yerleşimi.
+- `config/portfolios.json`: Portföy, kat, model ve işaret konumları.
+- `config/video-links.json`: Portföy video ve detay belgesi bağlantıları.
+- `tools/drive_import.py`: Yeni paylaşım sayfasını ve kapağı hazırlayan aktarım kodu.
+- `tools/prepare_site.py`: Yalnızca güncel site dosyalarını yayın paketine alır.
+- `share/test-078d-tam-ekran-video.html`: 078d tam ekran video akışının deneme sayfası; müşteri bağlantısından ayrıdır.
 
-1. Model dosyalarını (.glb) ekleyin. Çok katlı portföylerde her katı portföy klasörüne koyun.
-2. Gerçek model/klasör adını config/portfolios.json içindeki models veya villas alanına ekleyin.
-3. Kapak görselini covers, müziği audio, 360 fotoğrafları 360 altında ilgili portföye ayırın.
-4. Portföye özel musicUrl, coverImage ve sharePath değerlerini tanımlayın.
-5. 360 fotoğrafları ilgili katın panoramas listesine ekleyin. Model üzerindeki işaretler için gerçek position koordinatları gerekir.
-6. Yeni paylaşım sayfasını hazırlayıp WhatsApp önizlemesini test edin.
-
-Müzik ilk kullanıcı etkileşiminde başlamayı dener ve döngüde çalar.
-Program internet üzerinden kullanılan Three.js ve GitHub dosya listesine ihtiyaç duyar; dosyaya çift tıklamak yerine yayımlanan siteyi kullanın.
-
-## Drive'dan komutla aktarım
-
-GitHub Actions içinde “Portföyü Drive'dan aktar” işlemi eklenmiştir. Drive klasör bağlantısı girilerek kapak, müzik, kat modelleri ve 360 fotoğraflar alınabilir.
-
-Bir defalık GOOGLE_DRIVE_API_KEY ayarı tamamlanmalıdır. Kullanım ve 360 işaret eşleştirmesi için [DRIVE_KULLANIM.md](DRIVE_KULLANIM.md) dosyasını okuyun. İşlem kendiliğinden klasör izlemez; her güncellemede GitHub'dan komut verilmelidir.
-
-Yeni 360 fotoğrafların model üzerindeki yeri ilk seferde düzenleyicide belirlenip isaretler.json ile aktarılır. Dosya kimliği veya aynı kat içindeki dosya adı korunduğunda mevcut konum korunur.
-
-Temizlik Drive dosyalarını veya Git geçmişini silmez.
+Eski 080d kaydı, PDF katalogları, yönetim/medya sayfası ve 064v deneme çıktıları kaldırılmıştır. Tarihî müşteri paylaşım sayfaları değiştirilmemiştir.
