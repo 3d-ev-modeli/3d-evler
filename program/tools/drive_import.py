@@ -151,7 +151,7 @@ def vector(value, label):
     return value
 
 
-def cover(image, ref, title, font_path, price="", has_3d=True, has_360=True):
+def cover(image, ref, title, font_path, has_3d=True, has_360=True):
     # Fit without cropping: preserve the villa, garden and foreground.
     image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
     width, height = image.size
@@ -256,6 +256,14 @@ align-items:center;justify-content:center;min-height:38px;padding:8px 12px;borde
 #contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
 #contentClose{{position:absolute;z-index:8;top:66px;right:14px;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.24)}}
 @media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}#contentDialog{{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}}#contentHeader{{height:54px;padding:6px 8px;gap:6px}}#contentTitle{{font-size:14px}}#contentHeaderActions{{gap:5px}}#contentClose{{min-height:36px;padding:7px 9px;font-size:11px}}#contentFrame{{height:calc(100% - 54px)}}}}
+# 078d standard: show the Drive player at full viewport size and keep an opaque close control above it.
+# The close control returns from video/document preview to the two-choice info dialog.
+# Existing viewers keep their native playback controls.
+#contentDialog{{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:100vw!important;max-height:100vh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}}
+#contentHeader{{position:absolute!important;z-index:9!important;inset:0 0 auto!important;height:0!important;padding:0!important;border:0!important;background:transparent!important;pointer-events:none!important}}
+#contentTitle{{display:none!important}}
+#contentFrame{{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;border:0!important}}
+#contentClose{{pointer-events:auto!important;position:fixed!important;z-index:20!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;min-height:44px!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;color:#145e6e!important;box-shadow:0 3px 12px rgba(0,0,0,.24)!important}}
 </style></head><body>
 <iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b&amp;v={esc(revision)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"{info_hidden}>Detaylı Bilgi</button>
@@ -288,7 +296,7 @@ info.addEventListener('click',event=>{{if(event.target===info)info.close()}});
 </script></body></html>
 '''
 
-def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", prices=None, catalog_links=None):
+def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", catalog_links=None):
     """Return an in-memory plan; callers write nothing until every file validates."""
     fid, key = folder_id(folder)
     if hasattr(drive, "resource_keys"):
@@ -514,50 +522,6 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     if sum(map(len, pending.values())) > 400 * 1024 * 1024:
         raise ImportError_("Tek aktarım için 400 MB sınırı aşıldı.")
     return pending, summary
-
-
-def refresh_other_covers(drive, root, pending, catalog, imported_ref, base_url, font_path):
-    """Refresh changed prices on existing Drive-backed portfolios without reimporting models."""
-    from video_links import typed_ref, format_price
-    root = Path(root)
-    config = json.loads(pending["program/config/portfolios.json"])
-    previous_path = root / "program/config/video-links.json"
-    previous = json.loads(previous_path.read_text(encoding="utf-8")).get("prices", {}) if previous_path.exists() else {}
-    prices = catalog.get("prices", {})
-    for record in config.get("villas", {}).values():
-        ref = str(record.get("ref", ""))
-        if ref == imported_ref or not re.fullmatch(r"\d+[vd]", ref) or not record.get("driveFolderId"):
-            continue
-        key = typed_ref(ref, ref[-1])
-        price = format_price(prices.get(key, ""))
-        if price == format_price(previous.get(key, "")):
-            continue
-        children = drive.children(record["driveFolderId"])
-        item = choose(children, lambda f: normalize(Path(f["name"]).stem) in ("kapak", "cover") and Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
-        if not item:
-            item = choose(children, lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
-        if not item:
-            if record.get("coverImage"):
-                raise ImportError_("Fiyatı değişen portföyün kaynak kapağı bulunamadı: " + ref)
-            continue
-        title = record.get("location", "") + (" · " + record["details"] if record.get("details") else "")
-        data, dimensions = cover(image_bytes(drive.download(item, 30 * 1024 * 1024)), ref, title, font_path, price)
-        digest = hashlib.sha256(data).hexdigest()[:12]
-        path = f"covers/{ref}-{digest}.jpg"
-        pending["program/" + path] = data
-        record["coverImage"] = "./" + path
-        record["sharePath"] = f"./share/ref-{ref}-{digest}.html"
-        from video_links import typed_ref
-        catalog_key = typed_ref(ref, ref[-1])
-        video_url = catalog.get("videos", {}).get(catalog_key, "") if catalog_key else ""
-        detail_url = catalog.get("details", {}).get(catalog_key, "") if catalog_key else ""
-        page = share_page(base_url, ref, title, base_url + "/program/" + path, dimensions, digest, video_url, detail_url).encode()
-        pending[f"program/share/ref-{ref}.html"] = page
-        pending[f"program/share/ref-{ref}-{digest}.html"] = page
-        for alias in record.get("legacyFolders", []):
-            if re.fullmatch(r"ref-\d{1,10}[vd]?", alias):
-                pending[f"program/share/{alias}.html"] = page
-    pending["program/config/portfolios.json"] = (json.dumps(config, ensure_ascii=False, indent=2) + "\n").encode()
 
 
 def apply_plan(root, pending):
