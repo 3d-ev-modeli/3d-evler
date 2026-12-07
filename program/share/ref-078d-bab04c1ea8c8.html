@@ -29,7 +29,7 @@
 #infoList{margin:0;display:grid;grid-template-columns:minmax(118px,.8fr) 1.5fr;border-top:1px solid #edf0f2}
 #infoList dt,#infoList dd{margin:0;padding:13px 0;border-bottom:1px solid #edf0f2;font-size:15px;line-height:1.35}
 #infoList dt{color:#697681}
-#infoList dd{color:#29333a;font-weight:600}\n#detailVideoLink{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:14px 18px;border-radius:13px;background:#b8202a;color:#fff;text-decoration:none;font:700 15px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 4px 12px rgba(113,17,23,.2)}\n#detailVideoLink:hover{background:#971923}\n#detailVideoLink:focus-visible{outline:3px solid #31a9c4;outline-offset:3px}
+#infoList dd{color:#29333a;font-weight:600}\n#detailVideoLink{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 18px;padding:14px 18px;border-radius:13px;background:#b8202a;color:#fff;text-decoration:none;font:700 15px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 4px 12px rgba(113,17,23,.2)}\n#detailVideoLink:hover{background:#971923}\n#detailVideoLink:focus-visible{outline:3px solid #31a9c4;outline-offset:3px}
 @media(max-width:520px){
 #salePrice{top:clamp(130px,19vh,195px);left:12px;padding:9px 12px;font-size:19px}
 #infoOpen{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:7px 12px 7px 8px;gap:7px;font-size:13px}
@@ -46,14 +46,14 @@
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"><span id="infoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button>
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Daire Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
-<div id="infoContent"><p id="infoEyebrow">078d · Satılık daire</p><dl id="infoList">
+<div id="infoContent"><a id="detailVideoLink" href="https://drive.google.com/file/d/1S91EZsIT7x_Cd4K7zP9EzgL2cwiFR2UH/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 078d Tanıtım Videosunu İzle</a><p id="infoEyebrow">078d · Satılık daire</p><dl id="infoList">
 <dt>Konum</dt><dd>Beylikdüzü · Adnan Kahveci</dd>
 <dt>Site</dt><dd>Ahenk İstanbul</dd>
 <dt>Daire</dt><dd>2+1 satılık daire</dd>
 <dt>Kat</dt><dd>2. Kat</dd>
 <dt>Mutfak</dt><dd>Kapalı mutfak</dd>
 <dt>Manzara</dt><dd>Deniz manzarası</dd>
-</dl><a id="detailVideoLink" href="https://drive.google.com/file/d/1S91EZsIT7x_Cd4K7zP9EzgL2cwiFR2UH/view?usp=sharing" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> 078d Tanıtım Videosunu İzle</a></div></dialog>
+</dl></div></dialog>
 <script>
 (()=>{const d=document.getElementById('infoDialog');document.getElementById('infoOpen').addEventListener('click',()=>d.showModal());document.getElementById('infoClose').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open)d.close()})})();
 </script>
