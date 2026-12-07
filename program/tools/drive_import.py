@@ -424,6 +424,10 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
         link_data = catalog_links or {}
         video_url = link_data.get("videos", {}).get(catalog_key, "") if catalog_key else ""
         detail_url = link_data.get("details", {}).get(catalog_key, "") if catalog_key else ""
+        if modern and not video_url:
+            raise ImportError_("Yeni portföy için Video bağlantısı eksik; paylaşım sayfası oluşturulmadı.")
+        if modern and not detail_url:
+            raise ImportError_("Yeni portföy için Detay belgesi bağlantısı eksik; paylaşım sayfası oluşturulmadı.")
         pending[f"program/share/ref-{ref}.html"] = share_page(base_url, ref, display, base_url + "/program/" + image_path, dimensions, digest, video_url, detail_url).encode()
         pending[f"program/share/ref-{ref}-{digest}.html"] = pending[f"program/share/ref-{ref}.html"]
         for alias in record.get("legacyFolders", []):
