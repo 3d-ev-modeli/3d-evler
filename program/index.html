@@ -359,6 +359,11 @@ button, .open {
 #portfolioInfoButton { position:absolute; right:14px; bottom:14px; z-index:24; display:none; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 18px; border:0; border-radius:24px; background:#087f95; color:#fff; font:700 15px "Segoe UI",Arial,sans-serif; box-shadow:0 4px 14px #0004; cursor:pointer; }
 html.test-066v #portfolioInfoButton { display:flex; }
 html.test-066v #portfolioInfoButton[hidden] { display:none !important; }
+html.test-066v #portfolioInfoButton { position:fixed; z-index:4; top:clamp(138px,22vh,250px); right:clamp(16px,4vw,56px); bottom:auto; left:auto; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:8px 17px 8px 10px; border:1px solid rgba(49,66,81,.22); border-radius:999px; background:rgba(255,255,255,.97); color:#334454; font:600 15px/1 'Segoe UI',Arial,sans-serif; box-shadow:0 5px 18px rgba(39,31,22,.16); cursor:pointer; touch-action:manipulation; }
+html.test-066v #portfolioInfoButton:hover { border-color:#9ab3c5; box-shadow:0 7px 22px rgba(39,31,22,.2); transform:translateY(-1px); }
+html.test-066v #portfolioInfoButton:focus-visible { outline:3px solid #31a9c4; outline-offset:3px; }
+html.test-066v #portfolioInfoMark { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#e8f4f7; color:#147d95; font:700 19px/1 Georgia,serif; }
+@media(max-width:520px){html.test-066v #portfolioInfoButton{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:7px 12px 7px 8px;gap:7px;font-size:13px}html.test-066v #portfolioInfoMark{width:27px;height:27px}}
 #portfolioInfoDialog { width:min(90vw,430px); max-width:430px; border:0; border-radius:18px; padding:0; background:#fff; color:#1f2937; box-shadow:0 16px 50px #0005; }
 #portfolioInfoDialog::backdrop { background:#0009; }
 #portfolioInfoHeader { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid #e5e7eb; font:700 18px "Segoe UI",Arial,sans-serif; }
@@ -625,7 +630,7 @@ html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose):not(#
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"><button id="portfolioInfoButton" type="button" aria-haspopup="dialog" aria-label="Portföy bilgileri">ⓘ Bilgiler</button><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
+  <div id="viewer"><button id="portfolioInfoButton" type="button" aria-haspopup="dialog" aria-label="Detaylı Bilgi"><span id="portfolioInfoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
 
     <div id="panoOverlay" hidden>
