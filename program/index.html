@@ -2480,7 +2480,7 @@ obj.renderOrder = 10;
           if (object.groundColor) object.groundColor.set(0xffffff);
         }
       });
-      setLighting(compareLighting ? lightingMode : "neutral");
+      setLighting(compareLighting ? lightingMode : (document.documentElement.classList.contains("test-066v") ? "current" : "neutral"));
 
       status.hidden = true;
 
