@@ -246,15 +246,24 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 .videoAction{{background:#b8202a}}.videoAction:hover{{background:#971923}}
 .detailAction{{background:#147d95}}.detailAction:hover{{background:#106579}}
 .infoAction:focus-visible,#infoOpen:focus-visible,#infoClose:focus-visible{{outline:3px solid #31a9c4;outline-offset:3px}}
-#contentDialog{{width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4)}}
+#contentDialog{{width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4);flex-direction:column}}
+#contentDialog[open]{{display:flex}}
 #contentDialog::backdrop{{background:rgba(16,24,31,.62);backdrop-filter:blur(3px)}}
-#contentHeader{{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}}
+#contentHeader{{height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}}
 #contentTitle{{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}}
 #contentHeaderActions{{display:flex;align-items:center;gap:8px;flex:0 0 auto}}
 #contentExternal,#contentClose{{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#f1f3f5;color:#344;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}}
 #contentClose{{background:#e7f1f3;color:#145e6e}}
-#contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
-@media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}#contentDialog{{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}}#contentHeader{{height:54px;padding:6px 8px;gap:6px}}#contentTitle{{font-size:14px}}#contentHeaderActions{{gap:5px}}#contentExternal,#contentClose{{min-height:36px;padding:7px 9px;font-size:11px}}#contentFrame{{height:calc(100% - 54px)}}}}
+#contentFrame{{flex:1 1 auto;min-height:0;width:100%;border:0;background:#0d1115}}
+#contentVideoStage{{position:relative;display:flex;flex:1 1 auto;min-height:0;width:100%;align-items:center;justify-content:center;background:#080a0c;overflow:hidden}}
+#contentVideo{{display:block;width:100%;height:100%;object-fit:contain;background:#080a0c}}
+#contentVideo[hidden],#contentFrame[hidden],#contentVideoControls[hidden],#contentExternal[hidden]{{display:none!important}}
+#contentVideoControls{{position:absolute;left:50%;bottom:18px;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 28px));padding:10px 15px;transform:translate(-50%,0);border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(20,24,28,.78);color:white;opacity:0;transition:opacity .2s ease;pointer-events:none;backdrop-filter:blur(10px)}}
+#contentVideoStage.controls-visible #contentVideoControls{{opacity:1;pointer-events:auto}}
+#contentVideoPlay{{flex:0 0 auto;width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:17px;cursor:pointer}}
+#contentVideoSeek{{flex:1 1 auto;min-width:40px;accent-color:#fff;cursor:pointer}}
+#contentVideoTime{{flex:0 0 auto;min-width:78px;text-align:right;font:500 12px/1 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}}
+@media(max-width:520px){{#contentDialog{{inset:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}}#contentHeader{{height:52px;flex-basis:52px;padding:6px 10px;gap:8px}}#contentTitle{{font-size:14px}}#contentHeaderActions{{gap:5px}}#contentExternal,#contentClose{{min-height:36px;padding:7px 10px;font-size:11px}}#contentVideoControls{{bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 24px);gap:9px;padding:8px 11px}}#contentVideoPlay{{width:34px;height:34px}}#contentVideoTime{{min-width:70px;font-size:11px}}}}
 </style></head><body>
 <iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b&amp;v={esc(revision)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"{info_hidden}>Detaylı Bilgi</button>
@@ -264,26 +273,21 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 </dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><div id="contentHeaderActions"><a id="contentExternal" href="#" target="_blank" rel="noopener noreferrer">Drive’da Aç</a><button id="contentClose" type="button">✕ Kapat</button></div></header>
-<iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
-</dialog>
-<script>
-(()=>{{
-const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');
-const embed=(raw,kind)=>{{let u;try{{u=new URL(raw,location.href)}}catch{{return raw}}
-if(kind==='video'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
-if(kind==='detail'&&u.hostname==='docs.google.com'){{const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}}
-if(kind==='detail'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
-return u.href}};
-const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';external.href=raw;frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()}};
-const returnToInfo=()=>{{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()}};
-document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
-document.getElementById('infoClose').addEventListener('click',()=>info.close());
-document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));
-document.getElementById('contentClose').addEventListener('click',returnToInfo);
-viewer.addEventListener('cancel',event=>{{event.preventDefault();returnToInfo()}});
-viewer.addEventListener('click',event=>{{if(event.target===viewer)returnToInfo()}});
-info.addEventListener('click',event=>{{if(event.target===info)info.close()}});
-}})();
+<div id="contentVideoStage" hidden><video id="contentVideo" playsinline webkit-playsinline preload="metadata"></video><div id="contentVideoControls" hidden><button id="contentVideoPlay" type="button" aria-label="Oynat">▶</button><input id="contentVideoSeek" type="range" min="0" max="1000" value="0" aria-label="Videoda ilerle"><span id="contentVideoTime">0:00 / 0:00</span></div></div><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+</dialog><script>
+
+(()=>{{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),stage=document.getElementById('contentVideoStage'),video=document.getElementById('contentVideo'),controls=document.getElementById('contentVideoControls'),playButton=document.getElementById('contentVideoPlay'),seek=document.getElementById('contentVideoSeek'),time=document.getElementById('contentVideoTime'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');let hideTimer=0;
+const fileId=raw=>{{try{{const u=new URL(raw,location.href);return u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id')||''}}catch{{return ''}}}};
+const videoSource=raw=>{{const id=fileId(raw);return id?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id):raw}};
+const docEmbed=raw=>{{try{{const u=new URL(raw,location.href);if(u.hostname==='docs.google.com'){{const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}}if(u.hostname==='drive.google.com'){{const id=fileId(raw);if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}return u.href}}catch{{return raw}}}};
+const fmt=value=>{{if(!Number.isFinite(value))return '0:00';const m=Math.floor(value/60),s=Math.floor(value%60);return m+':'+String(s).padStart(2,'0')}};
+const updateTime=()=>{{const duration=Number.isFinite(video.duration)?video.duration:0;time.textContent=fmt(video.currentTime)+' / '+fmt(duration);seek.value=duration?String(Math.round(video.currentTime/duration*1000)):'0'}};
+const showControls=()=>{{stage.classList.add('controls-visible');controls.hidden=false;clearTimeout(hideTimer);if(!video.paused)hideTimer=setTimeout(()=>stage.classList.remove('controls-visible'),2600)}};
+const togglePlay=()=>{{if(video.paused){{const p=video.play();if(p&&p.catch)p.catch(()=>showControls())}}else video.pause();showControls()}};
+const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();viewer.showModal();if(kind==='video'){{frame.hidden=true;frame.src='about:blank';external.hidden=true;stage.hidden=false;controls.hidden=false;stage.classList.add('controls-visible');video.src=videoSource(raw);video.load();updateTime();const p=video.play();if(p&&p.catch)p.catch(()=>showControls());showControls()}}else{{clearTimeout(hideTimer);video.pause();video.removeAttribute('src');video.load();stage.hidden=true;stage.classList.remove('controls-visible');frame.hidden=false;external.href=raw;external.hidden=false;frame.title=title.textContent;frame.src=docEmbed(raw)}}}};
+const returnToInfo=()=>{{clearTimeout(hideTimer);if(viewer.open)viewer.close();video.pause();video.removeAttribute('src');video.load();stage.hidden=true;stage.classList.remove('controls-visible');frame.hidden=false;frame.src='about:blank';external.hidden=false;if(!info.open)info.showModal()}};
+document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);playButton.addEventListener('click',togglePlay);stage.addEventListener('click',event=>{{if(event.target===stage||event.target===video)togglePlay()}});seek.addEventListener('input',()=>{{const d=Number.isFinite(video.duration)?video.duration:0;if(d)video.currentTime=d*Number(seek.value)/1000;updateTime();showControls()}});video.addEventListener('timeupdate',updateTime);video.addEventListener('loadedmetadata',updateTime);video.addEventListener('play',()=>{{playButton.textContent='Ⅱ';playButton.setAttribute('aria-label','Duraklat');showControls()}});video.addEventListener('pause',()=>{{playButton.textContent='▶';playButton.setAttribute('aria-label','Oynat');stage.classList.add('controls-visible');clearTimeout(hideTimer)}});video.addEventListener('ended',()=>stage.classList.add('controls-visible'));viewer.addEventListener('cancel',event=>{{event.preventDefault();returnToInfo()}});viewer.addEventListener('click',event=>{{if(event.target===viewer)returnToInfo()}});info.addEventListener('click',event=>{{if(event.target===info)info.close()}})}})();
+
 </script></body></html>
 '''
 
