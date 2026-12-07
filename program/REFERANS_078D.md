@@ -38,3 +38,17 @@
 - 360 fotoğraf/ok konumları kullanıcıyla birlikte yerleştirilir.
 - Video ve detay belgesi bağlantıları portföyün kaynağından alınır.
 - Yeni paylaşım sayfası bu standardı üretir; yayımlanıp kullanıcı onayı aldıktan sonra bağlantı sabit tutulur.
+
+
+## 8 Aralık 2026 — tekrar eden hataları önleme ve Blender profili
+
+- GLB işleme için render_profile.py içindeki V9-078D-REFERENCE-LOCKED-1 profili kullanılır. Sabit Blender sürümü 5.3.0’dır. Kuyruk başında sürüm uyuşmazsa işlem başlamaz.
+- Profil kimliği, Blender sürümü, önizleme/bake ayarları, ham GLB SHA-256 ve çıktı GLB SHA-256 işlem manifestinde tutulur; profil dosyası işlem imzasına dahildir. Aynı ham GLB ve aynı profil için tekrar işleme yapılmaz.
+- Profil dışı örnekleme/çözünürlük değerleri reddedilir. Ayar değişikliği yeni profil kimliği ve 078d ile kat kat görsel karşılaştırma gerektirir.
+- Bu kilit mevcut V9 kodundaki değerleri sabitler; görüntü kalitesinin 078d ile birebir aynı olduğunu tek başına garanti etmez. Bodrum, zemin ve her üst kat web görüntüleyicide ayrı incelenir.
+- Yayın öncesi kontrol sayfası kat başına ham ve işlenmiş GLB seçtirir. Ham ve işlenmiş dosyaların SHA-256 değerleri, işlenmiş GLB’nin GitHub blob kimliği ve yayımlanmış dosyayla eşleşmesi JSON kontrol kaydına yazılır. İşlenmiş GLB birebir eşleşmezse onay verilmez.
+- Kontrol sayfası paylaşım sayfası ve kapak yolu benzersizliğini denetler. Mesajlaşma uygulamalarının kendi önbelleği temizlenemez; yeni paylaşım ve kapak için yeni yollar kullanılır.
+- İndirilen kontrol kaydı profil kimliğini, sürümü, dosya hashlerini, otomatik kontrolleri ve kullanıcı tarafından işaretlenen görsel incelemelerini kapsar. Bu kayıt yayımlama yapmaz ve onaylı bağlantıyı değiştirmez.
+- Otomatik kontroller dosya, bağlantı ve hash tutarlılığını doğrular. Işık, doku, parlama, gölge, titreme, ölçüler, bahçe ve ok/360 konumları her katta insan gözüyle incelenir.
+- 5DPlan GLB’ye ölçü çizgilerini aktarmadıysa sonraki aşamalar bunları geri getiremez. Ölçü kontrolü yayın öncesi zorunludur.
+- 066v ve müşteriye gönderilmiş portföyler geriye dönük değiştirilmez. Yeni çalışma ayrı taslakta doğrulanır; onaylı bağlantı ancak açık onayla güncellenir.
