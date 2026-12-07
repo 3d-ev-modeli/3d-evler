@@ -160,11 +160,11 @@ def cover(image, ref, title, font_path, has_3d=True, has_360=True):
     result = Image.new("RGB", (width, height + band), "#ffe800")
     result.paste(image, (0, 0))
     draw = ImageDraw.Draw(result)
-    caption_font_path = font_path.replace("-Bold.ttf", ".ttf")
-    badge_font = ImageFont.truetype(caption_font_path, max(24, round(44 * scale)))
+    # 078d WhatsApp cover standard: bold Ref badge and centered 3D/360° marks.
+    badge_font = ImageFont.truetype(font_path, max(24, round(44 * scale)))
     # Keep the yellow-band caption comfortably readable in WhatsApp previews.
     title_size = max(24, round(40 * scale))
-    title_font = ImageFont.truetype(caption_font_path, title_size)
+    title_font = ImageFont.truetype(font_path, title_size)
     while draw.textlength(title, font=title_font) > width - 48 and title_size > 16:
         title_size -= 1
         title_font = ImageFont.truetype(caption_font_path, title_size)
@@ -180,7 +180,7 @@ def cover(image, ref, title, font_path, has_3d=True, has_360=True):
     tag_font = badge_font
     tag_width = draw.textlength("3D", font=tag_font) + 38 * scale
     tag_height = badge_height
-    logo_font = ImageFont.truetype(caption_font_path, max(20, round(31 * scale)))
+    logo_font = ImageFont.truetype(font_path, max(20, round(31 * scale)))
     logo_width = max(round(tag_width * 1.10), draw.textlength("360°", font=logo_font) + 26.4 * scale)
     badge_center = width - x - max(tag_width, logo_width) / 2
     tag_x = badge_center - tag_width / 2
