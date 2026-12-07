@@ -41,7 +41,7 @@ h1{margin:0;font:700 18px/1.2 "Segoe UI",Arial,sans-serif}
 <iframe id="detailFrame" title="078d detaylı bilgiler" src="about:blank"></iframe></dialog>
 <script>
 (()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),video=document.getElementById('video'),stage=document.getElementById('stage'),controls=document.getElementById('controls'),message=document.getElementById('videoMessage'),detail=document.getElementById('detailFrame'),play=document.getElementById('play'),seek=document.getElementById('seek'),time=document.getElementById('time');
-const videoSrc='https://drive.google.com/uc?export=download&id=1S91EZsIT7x_Cd4K7zP9EzgL2cwiFR2UH';
+const videoSrc='https://drive.usercontent.google.com/download?id=1S91EZsIT7x_Cd4K7zP9EzgL2cwiFR2UH&export=download&authuser=0&confirm=t';
 const format=s=>{if(!Number.isFinite(s))return'0:00';const m=Math.floor(s/60),r=Math.floor(s%60);return m+':'+String(r).padStart(2,'0')};
 const showMessage=text=>{message.textContent=text;message.classList.add('show')};
 document.getElementById('infoOpen').onclick=()=>info.showModal();
