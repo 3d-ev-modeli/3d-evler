@@ -50,9 +50,9 @@
 #contentHeaderActions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 #contentExternal,#contentClose{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#f1f3f5;color:#344;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}
 #contentClose{background:#e7f1f3;color:#145e6e}
-#contentFrame{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}
+#contentFrame{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}#contentVideo{display:block;width:100%;height:calc(100% - 58px);background:#0d1115;object-fit:contain}#contentFrame[hidden],#contentVideo[hidden],#contentExternal[hidden]{display:none!important}
 #contentDialog:has(#contentFrame[src="about:blank"]){display:none}
-@media(max-width:520px){#contentDialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}#contentHeader{height:54px;padding:6px 8px;gap:6px}#contentTitle{font-size:14px}#contentHeaderActions{gap:5px}#contentExternal,#contentClose{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame{height:calc(100% - 54px)}}
+@media(max-width:520px){#contentDialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}#contentHeader{height:54px;padding:6px 8px;gap:6px}#contentTitle{font-size:14px}#contentHeaderActions{gap:5px}#contentExternal,#contentClose{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100% - 54px)}}
 </style>
 <iframe id="main3d" title="Beylikdüzü Adnan Kahveci · Ahenk İstanbul Satılık 2+1 Daire · 3D sunum" src="../?villa=ref-078d&amp;ui=c710b1b&amp;v=cf9f3698c73484" allow="autoplay;fullscreen" allowfullscreen></iframe>
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"><span id="infoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button>
@@ -64,25 +64,22 @@
 </div></dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><div id="contentHeaderActions"><a id="contentExternal" href="#" target="_blank" rel="noopener noreferrer">Drive’da Aç</a><button id="contentClose" type="button">✕ Kapat</button></div></header>
-<iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+<video id="contentVideo" controls playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
 </dialog>
 <script>
-(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');
-const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
-if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
-if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
-if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
-return u.href};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';external.href=raw;frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
-const returnToInfo=()=>{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()};
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');
+const fileId=raw=>{try{const u=new URL(raw,location.href);return u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id')||''}catch{return ''}};
+const videoSource=raw=>{const id=fileId(raw);return id?'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id):raw};
+const docEmbed=raw=>{try{const u=new URL(raw,location.href);if(u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}if(u.hostname==='drive.google.com'){const id=fileId(raw);if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}return u.href}catch{return raw}};
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();viewer.showModal();if(kind==='video'){frame.hidden=true;external.hidden=true;video.hidden=false;video.src=videoSource(raw);video.load();const playing=video.play();if(playing&&playing.catch)playing.catch(()=>{})}else{video.pause();video.removeAttribute('src');video.load();video.hidden=true;frame.hidden=false;external.href=raw;external.hidden=false;frame.title=title.textContent;frame.src=docEmbed(raw)}};
+const returnToInfo=()=>{if(viewer.open)viewer.close();video.pause();video.removeAttribute('src');video.load();video.hidden=true;frame.hidden=false;frame.src='about:blank';if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
 document.getElementById('infoClose').addEventListener('click',()=>info.close());
-document.getElementById('detailVideoLink').addEventListener('click',e=>openContent(e.currentTarget));
-document.getElementById('detailDocLink').addEventListener('click',e=>openContent(e.currentTarget));
+document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));
 document.getElementById('contentClose').addEventListener('click',returnToInfo);
-viewer.addEventListener('cancel',e=>{e.preventDefault();returnToInfo()});
-viewer.addEventListener('click',e=>{if(e.target===viewer)returnToInfo()});
-info.addEventListener('click',e=>{if(e.target===info)info.close()});
+viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});
+viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});
+info.addEventListener('click',event=>{if(event.target===info)info.close()});
 })();
 </script>
 </body></html>
