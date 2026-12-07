@@ -888,7 +888,7 @@
           ],
           "entranceArrow": {
             "position": [
-              0.23666662196738354,
+              0.23666662196738353,
               0.013807725886140971,
               -0.07370540014725538
             ],
@@ -980,7 +980,7 @@
         "2_kat_isik_islenmis_v3.glb"
       ],
       "coverImage": "./covers/066v-test-cover.jpg",
-      "sharePath": "./share/ref-066v-test-v1.html"
+      "sharePath": "./share/ref-066v-test-v2.html"
     }
   }
 }
