@@ -208,10 +208,17 @@ def cover(image, ref, title, font_path, price="", has_3d=True, has_360=True):
     return output.getvalue(), result.size
 
 
-def share_page(base_url, ref, title, image_url, dimensions, revision, title_separator="|"):
+def share_page(base_url, ref, title, image_url, dimensions, revision, video_url="", detail_url="", title_separator="|"):
     esc = lambda value: html.escape(str(value), quote=True)
     share_url = f"{base_url}/program/share/ref-{ref}-{revision}.html"
     description = "3D ve 360° interaktif gayrimenkul sunumu"
+    actions = []
+    if video_url:
+        actions.append(f'<a class="infoAction videoAction" href="{esc(video_url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Tanıtım Videosu</a>')
+    if detail_url:
+        actions.append(f'<a class="infoAction detailAction" href="{esc(detail_url)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> Detaylı Bilgiler</a>')
+    actions_markup = "".join(actions)
+    info_hidden = " hidden" if not actions else ""
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ref: {esc(ref)} {esc(title_separator)} {esc(title)}</title>
@@ -224,11 +231,36 @@ def share_page(base_url, ref, title, image_url, dimensions, revision, title_sepa
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">
 <meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: {esc(ref)} {esc(title_separator)} {esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
-</head><body style="margin:0;overflow:hidden"><iframe title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b" allow="autoplay; fullscreen" allowfullscreen style="display:block;width:100%;height:100vh;height:100dvh;border:0"></iframe></body></html>
+<style>
+*{{box-sizing:border-box}}
+body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-serif}}
+#main3d{{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}}
+#infoOpen{{position:fixed;z-index:4;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);min-height:48px;padding:10px 18px;border:1px solid rgba(49,66,81,.22);border-radius:999px;background:rgba(255,255,255,.97);color:#334454;font:600 15px/1 'Segoe UI',Arial,sans-serif;box-shadow:0 5px 18px rgba(39,31,22,.16);cursor:pointer;touch-action:manipulation}}
+#infoDialog{{width:min(440px,calc(100vw - 28px));max-height:min(76dvh,600px);padding:0;border:0;border-radius:22px;color:#343434;background:#fff;box-shadow:0 22px 75px rgba(12,22,32,.32)}}
+#infoDialog::backdrop{{background:rgba(16,24,31,.46);backdrop-filter:blur(3px)}}
+#infoHeader{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 22px 16px;border-bottom:1px solid #edf0f2}}
+#infoHeader h1{{margin:0;font:700 20px/1.2 'Segoe UI',Arial,sans-serif}}
+#infoClose{{flex:0 0 auto;border:0;border-radius:999px;background:#f1f3f5;color:#344;padding:10px 14px;font:600 14px 'Segoe UI',Arial,sans-serif;cursor:pointer}}
+#infoContent{{padding:19px 22px 10px}}
+.infoAction{{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 14px;padding:15px 18px;min-height:56px;border-radius:14px;color:#fff;text-decoration:none;font:700 16px/1.2 'Segoe UI',Arial,sans-serif;box-shadow:0 4px 12px rgba(35,45,55,.18);touch-action:manipulation}}
+.videoAction{{background:#b8202a}}.videoAction:hover{{background:#971923}}
+.detailAction{{background:#147d95}}.detailAction:hover{{background:#106579}}
+.infoAction:focus-visible,#infoOpen:focus-visible,#infoClose:focus-visible{{outline:3px solid #31a9c4;outline-offset:3px}}
+@media(max-width:520px){{#infoOpen{{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:8px 13px;font-size:13px}}#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}#infoHeader{{padding:17px 18px 14px}}#infoContent{{padding:16px 18px 8px}}}}
+</style></head><body>
+<iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"{info_hidden}>Detaylı Bilgi</button>
+<dialog id="infoDialog" aria-labelledby="infoTitle">
+<header id="infoHeader"><h1 id="infoTitle">Portföy Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
+<div id="infoContent">{actions_markup}</div>
+</dialog>
+<script>
+(()=>{{const d=document.getElementById('infoDialog'),o=document.getElementById('infoOpen');if(!o.hidden)o.addEventListener('click',()=>d.showModal());document.getElementById('infoClose').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{{if(e.target===d)d.close()}});document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&d.open)d.close()}})}})();
+</script></body></html>
 '''
 
 
-def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", prices=None):
+def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", prices=None, catalog_links=None):
     """Return an in-memory plan; callers write nothing until every file validates."""
     fid, key = folder_id(folder)
     if hasattr(drive, "resource_keys"):
@@ -316,15 +348,18 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     if not cover_item and not modern:
         cover_item = choose(children, lambda f: Path(f["name"]).suffix.lower() in IMAGE_EXT, "kapak fotoğrafı")
     if cover_item:
-        from video_links import typed_ref, format_price
-        price = format_price((prices or {}).get(typed_ref(ref, ref[-1]), ""))
-        cover_data, dimensions = cover(image_bytes(drive.download(cover_item, 30 * 1024 * 1024)), ref, display, font_path, price)
+        cover_data, dimensions = cover(image_bytes(drive.download(cover_item, 30 * 1024 * 1024)), ref, display, font_path)
         digest = hashlib.sha256(cover_data).hexdigest()[:12]
         image_path = f"covers/{ref}-{digest}.jpg"
         pending["program/" + image_path] = cover_data
         record["coverImage"] = "./" + image_path
         record["sharePath"] = f"./share/ref-{ref}-{digest}.html"
-        pending[f"program/share/ref-{ref}.html"] = share_page(base_url, ref, display, base_url + "/program/" + image_path, dimensions, digest).encode()
+        from video_links import typed_ref
+        catalog_key = typed_ref(ref, ref[-1])
+        link_data = catalog_links or {}
+        video_url = link_data.get("videos", {}).get(catalog_key, "") if catalog_key else ""
+        detail_url = link_data.get("details", {}).get(catalog_key, "") if catalog_key else ""
+        pending[f"program/share/ref-{ref}.html"] = share_page(base_url, ref, display, base_url + "/program/" + image_path, dimensions, digest, video_url, detail_url).encode()
         pending[f"program/share/ref-{ref}-{digest}.html"] = pending[f"program/share/ref-{ref}.html"]
         for alias in record.get("legacyFolders", []):
             if re.fullmatch(r"ref-\d{1,10}[vd]?", alias):
@@ -484,7 +519,11 @@ def refresh_other_covers(drive, root, pending, catalog, imported_ref, base_url, 
         pending["program/" + path] = data
         record["coverImage"] = "./" + path
         record["sharePath"] = f"./share/ref-{ref}-{digest}.html"
-        page = share_page(base_url, ref, title, base_url + "/program/" + path, dimensions, digest).encode()
+        from video_links import typed_ref
+        catalog_key = typed_ref(ref, ref[-1])
+        video_url = catalog.get("videos", {}).get(catalog_key, "") if catalog_key else ""
+        detail_url = catalog.get("details", {}).get(catalog_key, "") if catalog_key else ""
+        page = share_page(base_url, ref, title, base_url + "/program/" + path, dimensions, digest, video_url, detail_url).encode()
         pending[f"program/share/ref-{ref}.html"] = page
         pending[f"program/share/ref-{ref}-{digest}.html"] = page
         for alias in record.get("legacyFolders", []):
@@ -526,7 +565,7 @@ def main():
         drive = Drive(os.environ.get("GOOGLE_DRIVE_API_KEY", ""))
         catalog = read_drive_catalog(drive, args.root)
         pending, result = prepare(drive, args.folder, config,
-                                  args.ref, args.location, args.details, args.base_url.rstrip("/"), args.font, prices=(catalog or {}).get("prices", {}))
+                                  args.ref, args.location, args.details, args.base_url.rstrip("/"), args.font, catalog_links=catalog or {})
 
         result["catalogSynced"] = sync_drive_catalog(drive, args.root, pending, catalog=catalog)
         if result["catalogSynced"]:
