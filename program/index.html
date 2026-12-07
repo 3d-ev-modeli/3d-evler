@@ -1095,22 +1095,24 @@ if(portraitPano)portraitObserver.observe(portraitPano,{attributes:true,attribute
 
 function applyVideo(folder, name) {
   closeVideo(false);
-  const ref = canonicalVideoRef(getPortfolioConfig(folder, name).ref || folder);
-  activePhotos = sharedMediaUrl(ref, "photos") || detailTarget(photoLinks[ref]); photosButton.hidden = !activePhotos; const cached = webVideos[ref];
-  activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[ref] || "");
-  activeDrone = sharedMediaUrl(ref, "drone") || detailTarget(droneLinks[ref]);
+  const cfg = getPortfolioConfig(folder, name);
+  const ref = canonicalVideoRef(cfg.ref || folder);
+  const mediaRef = cfg.mediaKey || ref;
+  activePhotos = sharedMediaUrl(mediaRef, "photos") || detailTarget(photoLinks[mediaRef]); photosButton.hidden = !activePhotos; const cached = webVideos[mediaRef];
+  activeVideoUrl = typeof cached === "string" && /^\.\/media\/[\w-]+\.mp4$/.test(cached) ? new URL(cached, location.href).href : (videoLinks[mediaRef] || "");
+  activeDrone = sharedMediaUrl(mediaRef, "drone") || detailTarget(droneLinks[mediaRef]);
   droneButton.hidden = !activeDrone;
-  activeLocation = locationTarget(locationLinks[ref]);
+  activeLocation = locationTarget(locationLinks[mediaRef]);
   locationButton.hidden = !activeLocation;
-  sharedVideoUrl = sharedMediaUrl(ref, "video");
+  sharedVideoUrl = sharedMediaUrl(mediaRef, "video");
   videoButton.hidden = !sharedVideoUrl && !videoTarget(activeVideoUrl);
   stopPortraitVideo();
-  portraitFiles=sharedMediaFiles(ref,"video").filter(file=>typeof file?.url==="string"&&file.url.trim());
+  portraitFiles=sharedMediaFiles(mediaRef,"video").filter(file=>typeof file?.url==="string"&&file.url.trim());
   if(!portraitFiles.length&&videoTarget(activeVideoUrl)?.kind==="video")portraitFiles=[{url:activeVideoUrl}];
   portraitStage.hidden=portraitFiles.length===0;
   if(portraitFiles.length)setPortraitClip(0);
   closeDetail();
-  activeDetail = detailTarget(detailLinks[ref]);
+  activeDetail = detailTarget(detailLinks[mediaRef]);
   detailButton.hidden = !activeDetail;
   [photosButton,droneButton,locationButton,videoButton,detailButton].forEach(b=>{b.disabled=!!b.hidden;});
 

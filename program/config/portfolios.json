@@ -812,6 +812,132 @@
       ],
       "coverImage": "./covers/078d-bab04c1ea8c8.jpg",
       "sharePath": "./share/ref-078d-bab04c1ea8c8.html"
+    },
+    "ref-066v-test": {
+      "ref": "066v",
+      "mediaKey": "066v-test",
+      "location": "Silivri Selimpaşa",
+      "details": "3+2 Satılık Villa",
+      "floors": {
+        "bodrum-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "bodrum_IMG_20261201_152050_00_017.jpg",
+              "sourceName": "IMG_20261201_152050_00_017.jpg",
+              "title": "IMG_20261201_152050_00_017",
+              "url": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg",
+              "thumbnailUrl": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "bodrum_IMG_20261201_152050_00_017.jpg",
+              "title": "IMG_20261201_152050_00_017",
+              "url": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg",
+              "thumbnailUrl": "./360/066v/bodrum_IMG_20261201_152050_00_017.jpg"
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "zemin-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "zemin_dış mekan .jpg",
+              "sourceName": "dış mekan .jpg",
+              "title": "dış mekan ",
+              "url": "./360/066v/zemin_dış mekan .jpg",
+              "thumbnailUrl": "./360/066v/zemin_dış mekan .jpg"
+            },
+            {
+              "id": "zemin_IMG_20261201_152018_00_016.jpg",
+              "sourceName": "IMG_20261201_152018_00_016.jpg",
+              "title": "IMG_20261201_152018_00_016",
+              "url": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg",
+              "thumbnailUrl": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "zemin_dış mekan .jpg",
+              "title": "dış mekan ",
+              "url": "./360/066v/zemin_dış mekan .jpg",
+              "thumbnailUrl": "./360/066v/zemin_dış mekan .jpg"
+            },
+            {
+              "driveFileId": "zemin_IMG_20261201_152018_00_016.jpg",
+              "title": "IMG_20261201_152018_00_016",
+              "url": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg",
+              "thumbnailUrl": "./360/066v/zemin_IMG_20261201_152018_00_016.jpg"
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "1-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "1._kat_IMG_20261201_152134_00_018.jpg",
+              "sourceName": "IMG_20261201_152134_00_018.jpg",
+              "title": "IMG_20261201_152134_00_018",
+              "url": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg",
+              "thumbnailUrl": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "1._kat_IMG_20261201_152134_00_018.jpg",
+              "title": "IMG_20261201_152134_00_018",
+              "url": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg",
+              "thumbnailUrl": "./360/066v/1._kat_IMG_20261201_152134_00_018.jpg"
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "2-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "2._kat_2. kat.jpg",
+              "sourceName": "2. kat.jpg",
+              "title": "2. kat",
+              "url": "./360/066v/2._kat_2. kat.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_2. kat.jpg"
+            },
+            {
+              "id": "2._kat_IMG_20261201_152216_00_019.jpg",
+              "sourceName": "IMG_20261201_152216_00_019.jpg",
+              "title": "IMG_20261201_152216_00_019",
+              "url": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "2._kat_IMG_20261201_152216_00_019.jpg",
+              "title": "IMG_20261201_152216_00_019",
+              "url": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_IMG_20261201_152216_00_019.jpg"
+            },
+            {
+              "driveFileId": "2._kat_2. kat.jpg",
+              "title": "2. kat",
+              "url": "./360/066v/2._kat_2. kat.jpg",
+              "thumbnailUrl": "./360/066v/2._kat_2. kat.jpg"
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "bodrum-kat.glb",
+        "zemin-kat.glb",
+        "1-kat.glb",
+        "2-kat.glb"
+      ],
+      "coverImage": "./covers/066v-test-cover.jpg",
+      "sharePath": "./share/ref-066v-test-v1.html"
     }
   }
 }
