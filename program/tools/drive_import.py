@@ -359,7 +359,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
             if len(improved) != 1:
                 raise ImportError_("Aynı kat için birden fazla işlenmiş GLB: " + key)
             models.append(improved[0])
-    if ref.endswith("v"):
+    if ref.endswith("v") and modern:
         villa_floors = [floor_key(item["name"]) for item in models]
         if len(villa_floors) < 2:
             raise ImportError_("Villa portföyü en az iki kat modeli içermeli.")
