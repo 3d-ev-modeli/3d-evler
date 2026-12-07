@@ -7,9 +7,10 @@
 - 3D model ekranı sayfanın ana içeriğidir; mobilde standart görünümde açılır, kullanıcı yakınlaştırmayı kendisi yapar.
 - Başlık: **BEYLİKDÜZÜ · ADNAN KAHVECİ**. Alt başlık: portföy adı ve oda tipi; ör. **Ahenk İstanbul · Satılık 2+1 Daire**.
 - Referans numarası kırmızı rozet içinde görünür.
-- Fiyat, kat bilgisi veya ek açıklama maketin üzerine basılmaz.
+- Fiyat veya ek açıklama maketin üzerine basılmaz. Kat seçicileri, modelde bulunan katları göstermeye devam eder.
 - Modelde mobilya bulunabilir. Oda adları gösterilmez.
 - Işık, gölge ve doku kalitesi 078d’de onaylanan GLB/render sonucunu izler.
+- Villa portföyleri birden fazla kat içerir. Zemin kat modeli bahçe, çiçekler ve çevre düzeniyle birlikte hazırlanır; zemin kat 078d’deki bahçe ve zemin kurallarını izler.
 - Model çevresindeki gereksiz yönlendirme yazıları, kapak fotoğrafı, konum, video, galeri ve eski işlem düğmeleri eklenmez.
 - 360 fotoğrafları ve giriş/kat okları kullanıcı tarafından yerleştirilir; bu işaretlerin konumları korunur.
 
@@ -31,7 +32,8 @@
 ## Yeni portföy girdileri
 
 - Portföy türü ve referansı klasör adıyla eşleştirilir.
-- GLB’ler, katlara göre düzenlenmiş 360 fotoğraflar ve WhatsApp kapak görseli kullanılır.
+- Villa portföylerinde birden fazla kat GLB’si bulunur ve zemin kat GLB’si bahçe/peyzaj düzenini içerir. Dairelerde modelde bulunan katlar kullanılır.
+- Katlara göre düzenlenmiş 360 fotoğraflar ve WhatsApp kapak görseli kullanılır.
 - 360 fotoğraf/ok konumları kullanıcıyla birlikte yerleştirilir.
 - Video ve detay belgesi bağlantıları portföyün kaynağından alınır.
 - Yeni paylaşım sayfası bu standardı üretir; yayımlanıp kullanıcı onayı aldıktan sonra bağlantı sabit tutulur.
