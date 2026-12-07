@@ -500,8 +500,6 @@ button, .open {
 #portfolioActions > button { display:inline-flex !important; visibility:visible !important; justify-content:center; align-items:center; min-height:36px; min-width:0; margin:0; }
 #portfolioActions > button svg { width:15px; height:15px; flex:0 0 15px; }
 #portfolioActions > button[hidden], #portfolioActions > button:disabled { display:inline-flex !important; visibility:visible !important; background:#e5e7eb !important; color:#27272a !important; opacity:1; pointer-events:none; cursor:default; }
-#catalogOpenButton { background:#db2777; color:white; border-radius:7px; }
-#catalogOpenButton svg { fill:currentColor; }
 #portfolioRound { position:absolute; top:68px; right:14px; width:94px; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:5; }
 #portfolioRound[hidden], #portfolioRound button[hidden] { display:none !important; }
 #portfolioRoundFaces { position:relative; width:94px; height:94px; perspective:500px; }
@@ -624,8 +622,7 @@ button, .open {
 <button id="photosOpenButton" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm2 14h14l-5-6-4 4-2-2z"/></svg>Foto&#287;raflar</button>
     <button id="droneOpenButton" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.5"/></svg>Drone</button>
     <button id="videoOpenButton" type="button" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Video</button>
-    <button id="catalogOpenButton" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8h-3v10h-5v-6h-4v6H5V11z"/></svg>Katalog</button>
-  </div>
+      </div>
   <div id="footer">
     <div class="footer-line"></div>
 
@@ -732,31 +729,13 @@ const panoMessage = document.getElementById("panoMessage");
 const panoClose = document.getElementById("panoClose");
 
 let tourClosed = false;
-const catalogPaths = new Set([
-  "/3d-evler/program/catalogs/villa_katalog_2.pdf", "/3d-evler/program/catalogs/villa_katalog_3.pdf",
-  "/3d-evler/program/catalogs/daire_katalog_2.pdf", "/3d-evler/program/catalogs/daire_katalog_3.pdf"
-]);
-const legacyGreenCatalogIds = new Set(["1jz-weTwbFhYbQ_GDYB9XatHTLlct9ipe", "1qsyYe0LR6nrYM6Q-gkJFkrR4DyAL4Bxw"]);
-function catalogUrlForPortfolio(ref) {
-  const fallback = ref.endsWith("d") ? "https://3d-ev-modeli.github.io/3d-evler/program/catalogs/daire_katalog_2.pdf" : "https://3d-ev-modeli.github.io/3d-evler/program/catalogs/villa_katalog_2.pdf";
-  try {
-    const returnTo = new URLSearchParams(location.search).get("returnTo");
-    if (returnTo) {
-      const target = new URL(returnTo);
-      if (target.protocol === "https:" && target.hostname === "3d-ev-modeli.github.io" && catalogPaths.has(target.pathname) && !target.search && !target.hash) return target.href;
-      const legacyMatch = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
-      if (target.protocol === "https:" && target.hostname === "drive.google.com" && legacyMatch && legacyGreenCatalogIds.has(legacyMatch[1])) return target.href;
-    }
-  } catch { /* Unknown return targets use the standard blue catalog. */ }
-  return fallback;
-}
 document.getElementById("reopenTour").addEventListener("click", () => location.reload());
 document.getElementById("tourClose").addEventListener("click", closeTour);
 
 function closeTour() {
   if (tourClosed) return;
   tourClosed = true;
-  closeDetail({restoreCatalogHistory: false});
+  closeDetail();
   if (locationDialog.open) locationDialog.close();
   closeVideo(false);
   ++loadID;
@@ -779,21 +758,6 @@ function closeTour() {
   try {
     if (window.top.location.origin === location.origin) host = window.top;
   } catch { /* Cross-origin embeds retain the local closed screen. */ }
-  const returnTo = new URLSearchParams(location.search).get("returnTo");
-  if (returnTo) {
-    try {
-      const target = new URL(returnTo);
-      const legacyMatch = target.pathname.match(/^\/file\/d\/([^/]+)\/preview$/);
-      const isPagesCatalog = target.protocol === "https:" && target.hostname === "3d-ev-modeli.github.io" &&
-          catalogPaths.has(target.pathname) && !target.search && !target.hash;
-      const isLegacyGreenCatalog = target.protocol === "https:" && target.hostname === "drive.google.com" && legacyMatch &&
-          legacyGreenCatalogIds.has(legacyMatch[1]);
-      if (isPagesCatalog || isLegacyGreenCatalog) {
-        host.location.replace(target.href);
-        return;
-      }
-    } catch { /* Invalid return destinations keep the normal browser-history behavior. */ }
-  }
   if (host.history.length > 1) host.history.back();
 }
 
@@ -907,23 +871,6 @@ const detailButton = document.getElementById("detailOpenButton");
 const detailDialog = document.getElementById("detailDialog");
 const detailFrame = document.getElementById("detailFrame");
 let activeDetail = null;
-let catalogHistoryActive = false;
-function openCatalogDetail(url) {
-  if (!catalogHistoryActive) {
-    history.pushState({...history.state, __catalogPreview: true}, "", location.href);
-    catalogHistoryActive = true;
-  }
-  detailFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
-  detailFrame.setAttribute("allow", "fullscreen");
-  detailFrame.src = url;
-  detailDialog.showModal();
-}
-window.addEventListener("popstate", () => {
-  // Drive's embedded PDF viewer can use browser-history entries for zoom and
-  // mobile back gestures. Keep one guard entry while the catalog is open.
-  if (!catalogHistoryActive || !detailDialog.open) return;
-  history.pushState({...history.state, __catalogPreview: true}, "", location.href);
-});
 function detailTarget(value) {
   try {
     const url = new URL(value);
@@ -933,19 +880,13 @@ function detailTarget(value) {
     return drivePreviewTarget(value) || url.href;
   } catch { return null; }
 }
-function closeDetail({restoreCatalogHistory = true} = {}) {
-  const restore = catalogHistoryActive && restoreCatalogHistory;
-  catalogHistoryActive = false;
+function closeDetail() {
   if (detailDialog.open) detailDialog.close();
   detailFrame.removeAttribute("src");
   detailFrame.removeAttribute("sandbox");
   detailFrame.removeAttribute("allow");
-  if (restore) history.back();
 }
 document.getElementById("detailClose").addEventListener("click", () => closeDetail());
-// Keep mobile zoom/back gestures inside the catalog preview. The visible
-// Kapat button remains the deliberate way to return to the model.
-detailDialog.addEventListener("cancel", event => event.preventDefault());
 detailDialog.addEventListener("close", () => { detailFrame.removeAttribute("src"); musicNeedsGesture = !tourClosed && !!backgroundMusic.dataset.url; });
 const videoButton = document.getElementById("videoOpenButton");
 const videoDialog = document.getElementById("videoDialog");
@@ -1160,25 +1101,11 @@ function applyVideo(folder, name) {
   if(!portraitFiles.length&&videoTarget(activeVideoUrl)?.kind==="video")portraitFiles=[{url:activeVideoUrl}];
   portraitStage.hidden=portraitFiles.length===0;
   if(portraitFiles.length)setPortraitClip(0);
-  closeDetail({restoreCatalogHistory: false});
+  closeDetail();
   activeDetail = detailTarget(detailLinks[ref]);
   detailButton.hidden = !activeDetail;
   [photosButton,droneButton,locationButton,videoButton,detailButton].forEach(b=>{b.disabled=!!b.hidden;});
-  const catalogButton = document.getElementById("catalogOpenButton");
-  if(catalogButton){
-    const catalogUrl = ref.endsWith("v") || ref.endsWith("d") ? catalogUrlForPortfolio(ref) : "";
-    catalogButton.disabled = !catalogUrl;
-    catalogButton.onclick = () => {
-      if(!catalogUrl || tourClosed || catalogButton.disabled) return;
-      portfolioReport("katalog");
-      closePanorama();
-      ++musicRequest;
-      backgroundMusic.pause();
-      musicNeedsGesture = false;
-      document.getElementById("detailHeading").textContent = "Katalog";
-      openCatalogDetail(catalogUrl);
-    };
-  }
+
 }
 
 detailButton.addEventListener("click", () => {
@@ -2294,13 +2221,7 @@ function showInactivePortfolio(folder, name) {
 
     const actions = document.getElementById("portfolioActions");
 
-    if (!document.getElementById("catalogOpenButton")) {
-        const catalog = document.createElement("button");
-        catalog.id = "catalogOpenButton";
-        catalog.type = "button";
-        catalog.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8h-3v10h-5v-6h-4v6H5V11z"/></svg>Katalog';
-        actions.appendChild(catalog);
-    }
+
 
     actions.querySelectorAll("button").forEach(button => {
         button.hidden = false;
