@@ -357,7 +357,6 @@ button, .open {
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
 #locationOpenButton svg { width:16px; height:16px; fill:currentColor; }
-#portfolioPrice { position:absolute; left:18px; top:19px; z-index:1000; display:none; width:max-content; color:transparent; background:linear-gradient(180deg,#ffe4e4 0%,#e64a4a 20%,#a00000 43%,#f02b2b 55%,#760000 78%,#cb1515 100%); -webkit-background-clip:text; background-clip:text; font:700 clamp(18px,4vw,24px) Georgia,"Times New Roman",serif; font-variant-numeric:tabular-nums; letter-spacing:.01em; pointer-events:none; max-width:calc(100% - 110px); white-space:nowrap; filter:drop-shadow(0 1px 1px rgba(0,0,0,.22)); }
 #locationDialog { border:0; padding:0; width:100%; max-width:100%; height:100dvh; max-height:100dvh; background:#fff; }
 #locationDialog::backdrop { background:#000b; }
 #locationClose { position:absolute; top:8px; right:12px; z-index:1; }
@@ -514,48 +513,7 @@ button, .open {
 #roundTestPlay { width:28px; height:28px; padding:0; margin:0; border:0; border-radius:0; background:transparent; color:#d51011; font-size:20px; font-weight:700; box-shadow:none; display:grid; place-items:center; }
 #tour.inactive-portfolio #portfolioRound { display:none !important; }
 </style>
-<style id="price-shine-effect">
 
-#portfolioPrice {
-    isolation: isolate;
-}
-
-#portfolioPrice::after {
-    content: attr(data-shine);
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    color: transparent;
-    text-shadow: none;
-    background: linear-gradient(
-        105deg,
-        transparent 39%,
-        rgba(255,255,255,.30) 46%,
-        rgba(255,248,218,1) 50%,
-        rgba(255,255,255,.48) 54%,
-        transparent 61%
-    );
-    background-size: 250% 100%;
-    background-position: 120% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: priceShine 10s linear infinite;
-}
-
-@keyframes priceShine {
-    0%, 76% { background-position: 120% 0; }
-    100% { background-position: -20% 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    #portfolioPrice::after {
-        animation: none;
-        display: none;
-    }
-}
-
-</style>
 
 
 <style id="round-equalizer-style">
@@ -585,7 +543,6 @@ button, .open {
 
 <style id="v5-layout">
 #tour { position:relative; }
-#portfolioPrice { top:19px; line-height:1; }
 #portfolioRound { top:19px; }
 #tourClose { top:8px; right:14px; min-height:28px; padding:4px 10px; display:inline-flex; align-items:center; gap:5px; border:1px solid #d8dde3; border-radius:18px; background:#fff; color:#475569; font:600 11px "Segoe UI",Arial,sans-serif; box-shadow:0 2px 5px #00000012; }
 #tourClose span { font-size:17px; line-height:1; font-weight:400; }
@@ -652,7 +609,6 @@ button, .open {
 
   <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
-    <div id="portfolioPrice" hidden></div>
 
     <div id="panoOverlay" hidden>
       <div id="panoTitle"></div>
@@ -743,7 +699,6 @@ async function loadAppConfig() {
       detailLinks = links.details || {};
       locationLinks = links.locations || {};
       droneLinks = links.drones || {};
-      prices = {};
       portfolioStatuses = links.statuses || {};
     }
   } catch (error) {
@@ -877,7 +832,7 @@ let portfolioStatuses = {};
 let photoLinks = {}; let videoLinks = {};
 let webVideos = {};
 let detailLinks = {};
-let locationLinks = {}, prices = {}, droneLinks = {};
+let locationLinks = {}, droneLinks = {};
 const locationButton = document.getElementById("locationOpenButton");
 const locationDialog = document.getElementById("locationDialog");
 const locationFrame = document.getElementById("locationFrame");
@@ -1198,7 +1153,6 @@ function applyVideo(folder, name) {
   droneButton.hidden = !activeDrone;
   activeLocation = locationTarget(locationLinks[ref]);
   locationButton.hidden = !activeLocation;
-  document.getElementById("portfolioPrice").hidden = true;
   sharedVideoUrl = sharedMediaUrl(ref, "video");
   videoButton.hidden = !sharedVideoUrl && !videoTarget(activeVideoUrl);
   stopPortraitVideo();
@@ -2336,7 +2290,6 @@ function showInactivePortfolio(folder, name) {
 
     floors.hidden = true;
     status.hidden = true;
-    document.getElementById("portfolioPrice").hidden = true;
     document.getElementById("tourActions").hidden = true;
 
     const actions = document.getElementById("portfolioActions");
@@ -2980,12 +2933,11 @@ if (!tourClosed && file && isGLB(file)) {
 
 
 // Ref 066v: keep the floor selector, remove the old media and action UI from this page.
-if (["ref-066v", "ref-078d"].includes(params.get("villa"))) {
+if (params.get("ui") === "c710b1b" || ["ref-066v", "ref-078d"].includes(params.get("villa"))) {
   setTimeout(() => {
     [
       "#portfolioActions",
       "#portraitVideoStage",
-      "#portfolioPrice",
       "#portfolioRound",
       "#tourClose"
     ].forEach(selector => document.querySelector(selector)?.remove());
@@ -2997,7 +2949,7 @@ if (["ref-066v", "ref-078d"].includes(params.get("villa"))) {
 <script>
 (async()=>{
  const folder=new URLSearchParams(location.search).get('villa');
- if(!folder || !/^ref-\d+[vd]$/.test(folder) || folder==='ref-078d')return;
+ if(!folder || !/^ref-\d+[vd]$/.test(folder) || folder==='ref-078d' || new URLSearchParams(location.search).get('ui')==='c710b1b')return;
  const round=document.getElementById('portfolioRound'), faces=document.getElementById('portfolioRoundFaces'), photo=document.getElementById('portfolioTestPhoto'), video=document.getElementById('roundTestVideo'), btn=document.getElementById('roundTestPlay');
  const read=async(path)=>{const res=await fetch(path,{cache:'no-store'});return res.ok?res.json():{};};
  try{
