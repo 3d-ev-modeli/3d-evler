@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D Ev Turu</title>
 <script>
-(()=>{const q=new URLSearchParams(location.search);if(q.get("ui")==="c710b1b"||["ref-066v","ref-078d"].includes(q.get("villa")))document.documentElement.dataset.cleanShare="1"})();
+(()=>{const q=new URLSearchParams(location.search);if(q.get("villa")==="ref-066v-test")document.documentElement.classList.add("test-066v");if(q.get("ui")==="c710b1b"||["ref-066v","ref-078d","ref-066v-test"].includes(q.get("villa")))document.documentElement.dataset.cleanShare="1"})();
 </script>
   <meta property="og:type" content="website">
 <meta property="og:title" content="3D MİMARİ SUNUM">
@@ -356,6 +356,18 @@ button, .open {
 }
 
 #portfolioActions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; padding:4px 12px; background:#fff; }
+#portfolioInfoButton { position:absolute; right:14px; bottom:14px; z-index:24; display:none; align-items:center; justify-content:center; gap:8px; min-height:46px; padding:0 18px; border:0; border-radius:24px; background:#087f95; color:#fff; font:700 15px "Segoe UI",Arial,sans-serif; box-shadow:0 4px 14px #0004; cursor:pointer; }
+html.test-066v #portfolioInfoButton { display:flex; }
+html.test-066v #portfolioInfoButton[hidden] { display:none !important; }
+#portfolioInfoDialog { width:min(90vw,430px); max-width:430px; border:0; border-radius:18px; padding:0; background:#fff; color:#1f2937; box-shadow:0 16px 50px #0005; }
+#portfolioInfoDialog::backdrop { background:#0009; }
+#portfolioInfoHeader { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; border-bottom:1px solid #e5e7eb; font:700 18px "Segoe UI",Arial,sans-serif; }
+#portfolioInfoHeader button { border:0; border-radius:18px; padding:8px 14px; background:#f1f5f9; color:#334155; font:600 14px "Segoe UI",Arial,sans-serif; cursor:pointer; }
+#portfolioInfoChoices { display:grid; gap:12px; padding:18px; }
+#portfolioInfoChoices button { min-height:54px; border:0; border-radius:12px; color:#fff; font:700 16px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 8px #0002; cursor:pointer; }
+#portfolioInfoVideo { background:#c62828; }
+#portfolioInfoDetails { background:#087f95; }
+#portfolioInfoChoices button:disabled { opacity:.45; cursor:default; }
 #portfolioActions > [hidden] { display:flex !important; visibility:hidden; pointer-events:none; }
 #portfolioActions > a, #portfolioActions > button { box-sizing:border-box; justify-content:center; min-height:36px; margin:0; padding:6px 4px; font:600 13px "Segoe UI",Arial,sans-serif; box-shadow:0 3px 6px rgba(0,0,0,.18); }
 #locationOpenButton { display:inline-flex; align-items:center; gap:6px; border:0; border-radius:7px; color:#fff; background:#0891b2; }
@@ -379,7 +391,7 @@ html[data-clean-share="1"] #portfolioActions,
 html[data-clean-share="1"] #portraitVideoStage,
 html[data-clean-share="1"] #portfolioRound,
 html[data-clean-share="1"] #tourClose { display:none !important; }
-html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose) { display:none !important; }
+html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose):not(#portfolioInfoButton) { display:none !important; }
 </style>
 
 <script type="importmap">
@@ -613,7 +625,7 @@ html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose) { dis
   </div>
   <div id="status" hidden></div>
 
-  <div id="viewer"><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
+  <div id="viewer"><button id="portfolioInfoButton" type="button" aria-haspopup="dialog" aria-label="Portföy bilgileri">ⓘ Bilgiler</button><div id="portfolioRound" hidden><div id="portfolioRoundFaces"><img id="portfolioTestPhoto" alt="Portföy fotoğrafı"><video id="roundTestVideo" playsinline preload="none" hidden></video></div><div id="roundControlRow" hidden><div class="eq-side eq-left" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div><button id="roundTestPlay" type="button" aria-label="Oynat" hidden>▶</button><div class="eq-side eq-right" aria-hidden="true" hidden><span></span><span></span><span></span><span></span><span></span></div></div></div>
     <div id="portraitVideoStage" hidden><video id="portraitVideoPlayer" playsinline muted preload="metadata" aria-label="Portföy videosu önizlemesi"></video><button id="portraitVideoPlay" type="button" aria-label="Videoyu oynat">▶</button></div>
 
     <div id="panoOverlay" hidden>
@@ -653,6 +665,7 @@ html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose) { dis
 </dialog>
 
 <dialog id="detailDialog" aria-labelledby="detailHeading"><div id="detailHeader"><span id="detailHeading">Portföy bilgileri</span><button id="detailClose" type="button">× Kapat</button></div><iframe id="detailFrame" title="Portföy bilgileri" referrerpolicy="no-referrer"></iframe></dialog>
+<dialog id="portfolioInfoDialog" aria-labelledby="portfolioInfoTitle"><div id="portfolioInfoHeader"><strong id="portfolioInfoTitle">Portföy bilgileri</strong><button id="portfolioInfoClose" type="button">× Kapat</button></div><div id="portfolioInfoChoices"><button id="portfolioInfoVideo" type="button">▶ Tanıtım Videosu</button><button id="portfolioInfoDetails" type="button">ℹ Detaylı Bilgiler</button></div></dialog>
 
 <dialog id="locationDialog" aria-label="Portföy konumu"><button id="locationClose" type="button">× Kapat</button><iframe id="locationFrame" title="Portföy konum fotoğrafı" referrerpolicy="no-referrer"></iframe></dialog>
 
@@ -1115,6 +1128,9 @@ function applyVideo(folder, name) {
   activeDetail = detailTarget(detailLinks[mediaRef]);
   detailButton.hidden = !activeDetail;
   [photosButton,droneButton,locationButton,videoButton,detailButton].forEach(b=>{b.disabled=!!b.hidden;});
+  portfolioInfoVideo.disabled=!!videoButton.hidden;
+  portfolioInfoDetails.disabled=!!detailButton.hidden;
+  portfolioInfoButton.hidden=videoButton.hidden&&detailButton.hidden;
 
 }
 
@@ -1191,7 +1207,16 @@ function openVideo() {
 }
 videoButton.addEventListener("click", openVideo);
 document.getElementById("videoClose").addEventListener("click", () => closeVideo());
-videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); });
+videoDialog.addEventListener("close", () => { if (videoIsOpen) releaseVideo(); if(returnToPortfolioInfo&&!tourClosed&&!portfolioInfoDialog.open) portfolioInfoDialog.showModal(); });
+const portfolioInfoButton=document.getElementById("portfolioInfoButton"), portfolioInfoDialog=document.getElementById("portfolioInfoDialog");
+const portfolioInfoVideo=document.getElementById("portfolioInfoVideo"), portfolioInfoDetails=document.getElementById("portfolioInfoDetails");
+let returnToPortfolioInfo=false;
+portfolioInfoButton.addEventListener("click",()=>{if(!tourClosed&&(!portfolioInfoVideo.disabled||!portfolioInfoDetails.disabled))portfolioInfoDialog.showModal();});
+document.getElementById("portfolioInfoClose").addEventListener("click",()=>{returnToPortfolioInfo=false;portfolioInfoDialog.close();});
+portfolioInfoDialog.addEventListener("cancel",()=>{returnToPortfolioInfo=false;});
+portfolioInfoVideo.addEventListener("click",()=>{if(videoButton.hidden)return;returnToPortfolioInfo=true;portfolioInfoDialog.close();videoButton.click();});
+portfolioInfoDetails.addEventListener("click",()=>{if(detailButton.hidden)return;returnToPortfolioInfo=true;portfolioInfoDialog.close();detailButton.click();});
+detailDialog.addEventListener("close",()=>{if(returnToPortfolioInfo&&!tourClosed&&!portfolioInfoDialog.open)portfolioInfoDialog.showModal();});
 
 const compareLighting = params.get("compareLight") === "1";
 const lightingControl = document.getElementById("lightingComparison");
@@ -1311,7 +1336,7 @@ function showTitle(name, folder = null) {
   location.textContent = locationLine.toLocaleUpperCase("tr-TR");
   propertyTitle.appendChild(location);
 
-  const kind = String(folder || name || "").match(/\d+([vd])(?:\.[^/]*)?$/i)?.[1]?.toLowerCase();
+  const kind = String(cfg.ref || folder || name || "").match(/\d+([vd])(?:\.[^/]*)?$/i)?.[1]?.toLowerCase();
   const detailText = String(detailsValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const room = detailText.match(/\b\d+\s*\+\s*\d+\b/);
   const rooms = String(cfg.rooms || cfg.roomCount || room?.[0] || "").replace(/\s*\+\s*/g, "+").trim();
@@ -2864,15 +2889,17 @@ if (!tourClosed && file && isGLB(file)) {
 
 
 // 078d share view: keep floor and panorama controls; hide legacy portfolio UI.
-if (params.get("ui") === "c710b1b" || ["ref-066v", "ref-078d"].includes(params.get("villa"))) {
+if (params.get("ui") === "c710b1b" || ["ref-066v", "ref-078d", "ref-066v-test"].includes(params.get("villa"))) {
+  const keepInfoChoices=params.get("villa")==="ref-066v-test";
   setTimeout(() => {
     [
-      "#portfolioActions",
+      ...(keepInfoChoices?[]:["#portfolioActions"]),
       "#portraitVideoStage",
       "#portfolioRound",
       "#tourClose"
     ].forEach(selector => document.querySelector(selector)?.remove());
-    document.querySelectorAll("#tour button:not(.floor-button):not(#panoClose)").forEach(button => button.remove());
+    const removable="#tour button:not(.floor-button):not(#panoClose):not(#portfolioInfoButton)"+(keepInfoChoices?":not(#detailOpenButton):not(#videoOpenButton)":"");
+    document.querySelectorAll(removable).forEach(button => button.remove());
   }, 0);
 }
 </script>
