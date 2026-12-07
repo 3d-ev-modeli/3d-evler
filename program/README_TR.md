@@ -4,7 +4,8 @@ Yeni portföyler için görsel ve etkileşim standardı [REFERANS_078D.md](REFER
 
 ## Portföy maket sayfası
 
-- Ana sayfa GLB modeli, katları, kullanıcı yerleştirdiği 360 fotoğrafları ve okları gösterir.
+- Ana sayfa GLB modeli, modelde bulunan katları, kullanıcı yerleştirdiği 360 fotoğrafları ve okları gösterir.
+- Villalarda birden fazla kat bulunur. Zemin kat GLB’si 078d referansındaki bahçe, çiçek ve zemin düzenini taşır; kat seçimi görünür kalır.
 - Sayfaya fiyat, PDF/katalog, harita, drone, normal fotoğraf galerisi veya video düğmesi eklenmez.
 - Bilgi işareti iki seçenek açar: Tanıtım Videosu ve Detaylı Bilgiler.
 - Video, Drive önizlemesinde tam ekran açılır. Üstteki opak Kapat düğmesi iki seçenekli bilgi kutusuna döndürür.
