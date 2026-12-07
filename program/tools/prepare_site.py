@@ -84,8 +84,10 @@ excluded_videos = inactive_videos - active_videos
 
 def ignore_files(directory, names):
     ignored = set(shutil.ignore_patterns(
-        "tools", "tests", "__pycache__",
-        "index-orijinal-yedek-referans.html", "*.pyc"
+        "tools", "tests", "__pycache__", "*.pyc",
+        "index-orijinal-yedek-referans.html",
+        "080d", "catalogs", "pdf-covers", "katalog-*",
+        "test-064v-*", "test-viewer-*", "test-media", "test-links-064v.json"
     )(directory, names))
 
     relative = Path(directory).relative_to(root / "program")
@@ -117,16 +119,3 @@ def ignore_files(directory, names):
 shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
                 ignore=ignore_files)
 (site / ".nojekyll").touch()
-
-# Generate a fresh isolated share URL with its own cover image.
-share = site / "program" / "share"
-template = share / "test-064v-tl.html"
-cover = share / "test-064v-3kat.jpg"
-if template.is_file() and cover.is_file():
-    name = "test-064v-kapak-4"
-    shutil.copy2(cover, share / (name + ".jpg"))
-    html = template.read_text(encoding="utf-8")
-    html = html.replace("test-064v-tl.html", name + ".html")
-    html = html.replace("test-064v-3kat.jpg", name + ".jpg")
-    html = html.replace("player=3", "player=4")
-    (share / (name + ".html")).write_text(html, encoding="utf-8")
