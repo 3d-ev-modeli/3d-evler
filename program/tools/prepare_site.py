@@ -84,10 +84,7 @@ excluded_videos = inactive_videos - active_videos
 
 def ignore_files(directory, names):
     ignored = set(shutil.ignore_patterns(
-        "tools", "tests", "__pycache__", "*.pyc",
-        "index-orijinal-yedek-referans.html",
-        "080d", "catalogs", "pdf-covers", "katalog-*",
-        "test-064v-*", "test-viewer-*", "test-media", "test-links-064v.json"
+        "tools", "tests", "__pycache__", "*.pyc"
     )(directory, names))
 
     relative = Path(directory).relative_to(root / "program")
