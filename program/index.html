@@ -2464,6 +2464,23 @@ obj.renderOrder = 10;
       model.position.y += 0.01;
 
       scene.add(model);
+      // 066v test: only the baked floor slabs on the basement and 2nd floor
+      // are overexposed. Tint a cloned floor material so walls and furniture
+      // keep the established 1st-floor look.
+      if (document.documentElement.classList.contains("test-066v") &&
+          /^(bodrum_isik_islenmis_v3|2_kat_isik_islenmis_v3)\\.glb$/i.test(name)) {
+        model.traverse(object => {
+          if (!object.isMesh || object.name !== "Mesh_1.001") return;
+          const hasMaterialArray = Array.isArray(object.material);
+          const materials = hasMaterialArray ? object.material : [object.material];
+          const adjusted = materials.map(material => {
+            const copy = material.clone();
+            if (copy.color) copy.color.multiplyScalar(0.70);
+            return copy;
+          });
+          object.material = hasMaterialArray ? adjusted : adjusted[0];
+        });
+      }
       applyPlatformStyle(folder, name);
       setupModelFeatures(folder, name, size);
       currentModel = model;
