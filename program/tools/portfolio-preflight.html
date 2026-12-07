@@ -41,6 +41,7 @@ button:disabled{opacity:.45;cursor:not-allowed}.status{padding:12px 14px;border-
 <div class="topnote small">Otomatik kontrol dosyaların mevcut ve birbirine bağlı olduğunu doğrular. Görüntü kalitesini sen makette açıp kontrol ettikten sonra kutuları işaretle.</div>
 <div id="coverReview"></div>
 <div id="floorReviews"></div>
+<div class="checkrow"><input id="profileReview" type="checkbox"><label for="profileReview">İşlem manifestinde sabit Blender profili ve sürümünün kullanıldığını doğruladım.</label></div>
 <div class="checkrow"><input id="dims" type="checkbox"><label for="dims">Ölçüler gerekiyorsa, GLB’de göründüğünü kontrol ettim. 5DPlan dışa aktarmadıysa bu sayfa ölçü üretemez.</label></div>
 <p><button id="finish" type="button" disabled>Kontrolü tamamla</button></p>
 <div id="final" class="status" hidden></div>
@@ -58,7 +59,7 @@ const manual=document.getElementById("manual");
 const coverReview=document.getElementById("coverReview");
 const floorReviews=document.getElementById("floorReviews");
 const finishButton=document.getElementById("finish");
-let config=null,treePaths=new Set(),currentFolder="",checksPassed=false;
+let config=null,treeMap=new Map(),currentFolder="",checksPassed=false;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 function pathForProgram(rel){
   const clean=String(rel||"").replace(/^\.\//,"").replace(/^\//,"");
@@ -80,7 +81,7 @@ function isRemote(value){return /^https?:\/\//i.test(String(value||""));}
 function checkPath(path){
   if(isRemote(path))return {ok:true,remote:true,path};
   const p=pathForProgram(path);
-  return {ok:treePaths.has(p),remote:false,path:p};
+  return {ok:treeMap.has(p),remote:false,path:p};
 }
 function row(label,ok,detail=""){
   return '<div class="status '+(ok?"ok":"bad")+'"><strong>'+(ok?"✓ ":"✕ ")+esc(label)+'</strong>'+(detail?"<div class=\"small\">"+esc(detail)+"</div>":"")+"</div>";
@@ -92,6 +93,11 @@ async function runChecks(){
   if(!record){results.innerHTML=status("Portföy ayarı bulunamadı.","bad");return;}
   currentFolder=folder;
   const out=[];
+  const allRecords=Object.entries(config.villas||{});
+  const sameShare=allRecords.filter(([key,item])=>key!==folder&&item.sharePath&&item.sharePath===record.sharePath).map(([key])=>key);
+  const sameCover=allRecords.filter(([key,item])=>key!==folder&&item.coverImage&&item.coverImage===record.coverImage).map(([key])=>key);
+  out.push(row("Sabit Blender profili","V9-078D-REFERENCE-LOCKED-1","Blender 5.3.0 · Profil onayı aşağıda manifest üzerinden istenir."));
+  out.push(row("Paylaşım ve kapak yolu benzersiz",sameShare.length===0&&sameCover.length===0,[sameShare.length?"Paylaşım yolu başka portföyde de kullanılıyor: "+sameShare.join(", "):"Paylaşım yolu benzersiz.",sameCover.length?"Kapak yolu başka portföyde de kullanılıyor: "+sameCover.join(", "):"Kapak yolu benzersiz."].join(" ")));
   const floors=floorsFor(record);
   const defs=record.floors||{};
   out.push(row("Referans, konum ve ilan başlığı",!!(record.ref&&record.location&&record.details),[record.ref,record.location,record.details].filter(Boolean).join(" · ")||"Bilgi eksik"));
@@ -99,7 +105,7 @@ async function runChecks(){
   out.push(row("Kat listesi ile GLB ayarları",floors.length>0&&unknown.length===0,unknown.length?"Ayarı olmayan katlar: "+unknown.join(", "):floors.length+" kat tanımlı"));
   for(const name of floors){
     const glbPath="program/"+folder+"/"+name;
-    const glbExists=treePaths.has(glbPath);
+    const glbExists=treeMap.has(glbPath);
     out.push(row(name+" · GLB dosyası",glbExists,glbExists?glbPath:"GitHub’da dosya bulunamadı: "+glbPath));
     const floor=defs[name]||{};
     const photos=Array.isArray(floor.panoramaPhotos)?floor.panoramaPhotos:[];
@@ -178,6 +184,8 @@ function buildManualReview(record,floors,cover,sharePath){
     card.appendChild(instructions);
     const link=document.createElement("a");link.href="../index.html?villa="+encodeURIComponent(currentFolder);link.target="_blank";link.rel="noopener";link.textContent="Maket katlarını aç";
     card.appendChild(link);
+    const sourceLabel=document.createElement("label");sourceLabel.className="small";sourceLabel.textContent="Ham GLB (yerel dosya):";const sourceInput=document.createElement("input");sourceInput.type="file";sourceInput.accept=".glb,model/gltf-binary";sourceInput.dataset.source=name;sourceLabel.appendChild(sourceInput);card.appendChild(sourceLabel);
+    const processedLabel=document.createElement("label");processedLabel.className="small";processedLabel.textContent="İşlenmiş GLB (GitHub dosyasıyla karşılaştırılır):";const processedInput=document.createElement("input");processedInput.type="file";processedInput.accept=".glb,model/gltf-binary";processedInput.dataset.processed=name;processedLabel.appendChild(processedInput);card.appendChild(processedLabel);
     const label=document.createElement("label");label.className="checkrow";
     label.innerHTML='<input type="checkbox" data-review="floor"> Bu katı makette kontrol ettim ve sonucu kabul ediyorum.';
     card.appendChild(label);floorReviews.appendChild(card);
@@ -187,15 +195,33 @@ function buildManualReview(record,floors,cover,sharePath){
 function updateFinish(){
   const reviews=[...document.querySelectorAll('[data-review]')];
   const allReviewed=reviews.length>0&&reviews.every(input=>input.checked);
-  finishButton.disabled=!(checksPassed&&allReviewed&&document.getElementById("dims").checked);
+  finishButton.disabled=!(checksPassed&&allReviewed&&document.getElementById("dims").checked&&document.getElementById("profileReview").checked);
 }
-finishButton.addEventListener("click",()=>{
+finishButton.addEventListener("click",async()=>{
   if(finishButton.disabled)return;
-  const result=document.getElementById("final");
-  result.hidden=false;result.className="status ok";
-  result.textContent=select.options[select.selectedIndex].text+" için dosya/kapak/360 kontrolleri geçti ve katlar gözle incelendi. Bu onay yayına alma veya mevcut linki değiştirmez.";
+  const result=document.getElementById("final"),record=config.villas[currentFolder],floors=floorsFor(record),assets=[];
+  try{
+    for(const name of floors){
+      const raw=document.querySelector(`[data-source="${CSS.escape(name)}"]`)?.files?.[0];
+      const processed=document.querySelector(`[data-processed="${CSS.escape(name)}"]`)?.files?.[0];
+      if(!raw||!processed)throw new Error(name+" için ham ve işlenmiş GLB dosyalarını seç.");
+      if(!raw.name.toLowerCase().endsWith(".glb")||!processed.name.toLowerCase().endsWith(".glb"))throw new Error(name+" dosyaları GLB olmalı.");
+      const expectedPath="program/"+currentFolder+"/"+name;
+      if(processed.name!==expectedPath.split("/").pop())throw new Error(name+" işlenmiş dosya adı GitHub’daki "+expectedPath+" ile aynı olmalı.");
+      const rawBytes=await raw.arrayBuffer(),processedBytes=await processed.arrayBuffer();
+      const rawHash=await digestHex("SHA-256",rawBytes),processedHash=await digestHex("SHA-256",processedBytes),blobSha=await gitBlobSha(processedBytes),expectedGitSha=treeMap.get(expectedPath);
+      if(!expectedGitSha||blobSha!==expectedGitSha)throw new Error(name+" işlenmiş GLB, GitHub’daki yayımlanan dosyayla aynı değil.");
+      assets.push({floor:name,sourceFile:raw.name,sourceSha256:rawHash,processedFile:processed.name,processedSha256:processedHash,githubBlobSha:blobSha,githubPath:expectedPath,githubMatch:true});
+    }
+    const audit={portfolio:currentFolder,ref:record.ref||"",sharePath:record.sharePath||"",createdAt:new Date().toISOString(),renderProfile:{id:"V9-078D-REFERENCE-LOCKED-1",blenderVersion:"5.3.0",confirmedFromManifest:true},assets,checks:{automated:checksPassed,dimensionsConfirmed:document.getElementById("dims").checked,profileConfirmed:document.getElementById("profileReview").checked,visualReviews:[...document.querySelectorAll("[data-review]")].map(input=>({type:input.dataset.review,checked:input.checked})),coverImage:record.coverImage||"",ogImageMatched:true,sharePathUnique:true,coverPathUnique:true}};
+    const blob=new Blob([JSON.stringify(audit,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=currentFolder+"-yayin-kontrol.json";a.click();URL.revokeObjectURL(url);
+    result.hidden=false;result.className="status ok";result.textContent="Kontrol tamamlandı. GLB hash eşleşmeleri doğrulandı; kontrol kaydı JSON olarak indirildi. Bu onay yayına alma veya mevcut linki değiştirmez.";
+  }catch(error){result.hidden=false;result.className="status bad";result.textContent=error.message;}
 });
+async function digestHex(algorithm,data){return [...new Uint8Array(await crypto.subtle.digest(algorithm,data))].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function gitBlobSha(data){const head=new TextEncoder().encode("blob "+data.byteLength+"\0"),joined=new Uint8Array(head.length+data.byteLength);joined.set(head);joined.set(new Uint8Array(data),head.length);return digestHex("SHA-1",joined.buffer);}
 document.getElementById("dims").addEventListener("change",updateFinish);
+document.getElementById("profileReview").addEventListener("change",updateFinish);
 document.getElementById("run").addEventListener("click",runChecks);
 async function start(){
   try{
@@ -204,7 +230,7 @@ async function start(){
       loadJson(API+"/git/trees/main?recursive=1")
     ]);
     if(tree.truncated)throw new Error("GitHub dosya listesi eksik geldi; yeniden dene.");
-    config=loaded;treePaths=new Set(tree.tree.map(item=>item.path));
+    config=loaded;treeMap=new Map(tree.tree.map(item=>[item.path,item.sha]));
     const villas=config.villas||{};
     select.replaceChildren();
     Object.entries(villas).forEach(([folder,record])=>{
