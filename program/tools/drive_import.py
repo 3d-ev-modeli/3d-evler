@@ -167,7 +167,7 @@ def cover(image, ref, title, font_path, has_3d=True, has_360=True):
     title_font = ImageFont.truetype(font_path, title_size)
     while draw.textlength(title, font=title_font) > width - 48 and title_size > 16:
         title_size -= 1
-        title_font = ImageFont.truetype(caption_font_path, title_size)
+        title_font = ImageFont.truetype(font_path, title_size)
     badge = f"Ref: {ref}"
     badge_width = draw.textlength(badge, font=badge_font) + 42 * scale
     x, y = max(14, round(28 * scale)), max(14, round(28 * scale))
