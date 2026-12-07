@@ -43,12 +43,13 @@
 #infoList dt,#infoList dd{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-#contentDialog{width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4)}
+#contentDialog{position:relative;width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4)}
 #contentDialog::backdrop{background:rgba(16,24,31,.62);backdrop-filter:blur(3px)}
 #contentHeader{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}
 #contentTitle{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}
-#contentClose{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#e7f1f3;color:#145e6e;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}
+align-items:center;justify-content:center;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:#e7f1f3;color:#145e6e;text-decoration:none;font:600 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap}
 #contentFrame{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}
+#contentClose{position:absolute;z-index:8;top:66px;right:14px;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.24)}
 @media(max-width:520px){#contentDialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}#contentHeader{height:54px;padding:6px 8px;gap:6px}#contentTitle{font-size:14px}#contentClose{min-height:36px;padding:7px 9px;font-size:11px}#contentClose{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame{height:calc(100% - 54px)}}
 </style>
 <iframe id="main3d" title="Beylikdüzü Adnan Kahveci · Ahenk İstanbul Satılık 2+1 Daire · 3D sunum" src="../?villa=ref-078d&amp;ui=c710b1b&amp;v=cf9f3698c73484" allow="autoplay;fullscreen" allowfullscreen></iframe>
@@ -61,7 +62,7 @@
 </div></dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><button id="contentClose" type="button">✕ Kapat</button></header>
-<iframe id="contentFrame" title="Portföy içeriği" src="about:blank" allow="autoplay; fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+<iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay"></iframe>
 </dialog>script>
 (()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),stage=document.getElementById('contentVideoStage'),video=document.getElementById('contentVideo'),controls=document.getElementById('contentVideoControls'),playButton=document.getElementById('contentVideoPlay'),seek=document.getElementById('contentVideoSeek'),time=document.getElementById('contentVideoTime'),title=document.getElementById('contentTitle');let hideTimer=0;
 const fileId=raw=>{try{const u=new URL(raw,location.href);return u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id')||''}catch{return ''}};
@@ -76,13 +77,13 @@ const returnToInfo=()=>{clearTimeout(hideTimer);if(viewer.open)viewer.close();vi
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);playButton.addEventListener('click',togglePlay);stage.addEventListener('click',event=>{if(event.target===stage||event.target===video)togglePlay()});seek.addEventListener('input',()=>{const d=Number.isFinite(video.duration)?video.duration:0;if(d)video.currentTime=d*Number(seek.value)/1000;updateTime();showControls()});video.addEventListener('timeupdate',updateTime);video.addEventListener('loadedmetadata',updateTime);video.addEventListener('play',()=>{playButton.textContent='Ⅱ';playButton.setAttribute('aria-label','Duraklat');showControls()});video.addEventListener('pause',()=>{playButton.textContent='▶';playButton.setAttribute('aria-label','Oynat');stage.classList.add('controls-visible');clearTimeout(hideTimer)});video.addEventListener('ended',()=>stage.classList.add('controls-visible'));viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
 </body></html<script>
-(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle'),external=document.getElementById('contentExternal');
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 return u.href};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';external.href=raw;frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
 const returnToInfo=()=>{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
