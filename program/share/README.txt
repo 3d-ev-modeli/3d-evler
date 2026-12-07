@@ -1,1 +1,1 @@
-Her portföy için template.html dosyasını kopyalayıp REF numarasıyla yeni bir HTML dosyası oluşturun. OG görsel URLsi, başlık, açıklama ve 3D görüntüleyici yönlendirmesini o portföye göre değiştirin.
+Bu klasördeki paylaşım HTML dosyaları portföy aktarımında program/tools/drive_import.py tarafından üretilir. Şablon kopyalama veya elle Ref değiştirme yapmayın. Üretici 078d standardını uygular; müşteri bağlantısı onaylandıktan sonra o dosya değiştirilmez.
