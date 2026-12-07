@@ -16,7 +16,7 @@
 ## Bilgi ve video akışı
 
 1. Maket üzerindeki **Detaylı Bilgi** işareti açılır.
-2. Bilgi kutusunda iki yatay, kolay fark edilen seçenek bulunur: **Tanıtım Videosu** ve **Detaylı Bilgiler**.
+2. Bilgi kutusunda kolay fark edilen iki geniş düğme üst üste yer alır: üstte **Tanıtım Videosu**, altta **Detaylı Bilgiler**.
 3. Video, sayfa içindeki tam ekran Drive önizlemesinde açılır. Drive oynatıcısının kendi kontrolleri kalır.
 4. Beyaz, opak **Kapat** düğmesi video üstünde görünür; dokununca iki seçenekli bilgi kutusuna döner.
 5. Bilgi kutusundaki **Kapat** makete döner.
