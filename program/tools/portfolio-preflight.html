@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portföy Yayın Öncesi Kontrol</title>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#24313d;background:#f3f5f7}
+*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:1000px;margin:auto}
+header,section{background:white;border:1px solid #e0e5e9;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 5px 18px #14202b0b}
+h1{font-size:25px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px}.muted{color:#617080;line-height:1.5}
+.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{display:block;font-weight:600;margin:0 0 6px}
+select,button{font:inherit;border-radius:10px;border:1px solid #cbd4dc;padding:11px 14px;background:white;color:inherit}
+select{min-width:min(420px,100%)}button{cursor:pointer;font-weight:650;background:#0b8299;color:white;border-color:#0b8299}
+button:disabled{opacity:.45;cursor:not-allowed}.status{padding:12px 14px;border-radius:10px;margin:8px 0;background:#f1f4f7}
+.ok{background:#e7f5eb;color:#205b33}.bad{background:#fff0ed;color:#8b2a18}.warn{background:#fff7e1;color:#76520b}
+.checkrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f3}
+.checkrow input{width:18px;height:18px;margin-top:2px}.checks{display:grid;gap:4px}
+.cover{display:block;max-width:min(100%,680px);max-height:420px;object-fit:contain;border-radius:12px;border:1px solid #d9e0e5;background:#f7f7f7;margin:12px 0}
+.floor{border:1px solid #e2e7eb;border-radius:12px;padding:14px;margin:12px 0}.floor h3{margin:0 0 8px}
+.floor a{color:#087f96;font-weight:600}.small{font-size:13px;color:#5e6b77;line-height:1.5}
+#results{margin-top:12px}#final{font-size:16px}.topnote{border-left:4px solid #e8a319;padding:10px 14px;background:#fff8e8;border-radius:4px}
+@media(max-width:600px){body{padding:12px}header,section{padding:16px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Portföy yayın öncesi kontrol</h1>
+<div class="muted">Kapak, maket dosyaları ve 360 yerleşimlerini otomatik denetler. Işık, doku, ölçüler ve kat görünümünü her katta açıp gözle kontrol etmen gerekir. Bu sayfa müşteri maketini değiştirmez.</div>
+</header>
+<section>
+<div class="row">
+<div><label for="portfolio">Portföy</label><select id="portfolio"><option>Portföyler yükleniyor…</option></select></div>
+<button id="run" type="button">Kontrol et</button>
+</div>
+<div id="results" aria-live="polite"></div>
+</section>
+<section id="manual" hidden>
+<h2>Gözle kontrol</h2>
+<div class="topnote small">Otomatik kontrol dosyaların mevcut ve birbirine bağlı olduğunu doğrular. Görüntü kalitesini sen makette açıp kontrol ettikten sonra kutuları işaretle.</div>
+<div id="coverReview"></div>
+<div id="floorReviews"></div>
+<div class="checkrow"><input id="dims" type="checkbox"><label for="dims">Ölçüler gerekiyorsa, GLB’de göründüğünü kontrol ettim. 5DPlan dışa aktarmadıysa bu sayfa ölçü üretemez.</label></div>
+<p><button id="finish" type="button" disabled>Kontrolü tamamla</button></p>
+<div id="final" class="status" hidden></div>
+</section>
+</div>
+<script>
+"use strict";
+const OWNER="3d-ev-modeli",REPO="3d-evler";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO;
+const RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/main/";
+const SITE_ROOT=new URL("../",location.href);
+const select=document.getElementById("portfolio");
+const results=document.getElementById("results");
+const manual=document.getElementById("manual");
+const coverReview=document.getElementById("coverReview");
+const floorReviews=document.getElementById("floorReviews");
+const finishButton=document.getElementById("finish");
+let config=null,treePaths=new Set(),currentFolder="",checksPassed=false;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function pathForProgram(rel){
+  const clean=String(rel||"").replace(/^\.\//,"").replace(/^\//,"");
+  return "program/"+clean;
+}
+function status(text,kind=""){return '<div class="status '+kind+'">'+esc(text)+'</div>';}
+async function loadJson(url){
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status+" · "+url);
+  return response.json();
+}
+function floorsFor(record){
+  const defs=record.floors&&typeof record.floors==="object"?record.floors:{};
+  return Array.isArray(record.activeFloors)?record.activeFloors:Object.keys(defs);
+}
+function photoKeys(item){return [item?.id,item?.driveFileId,item?.url].filter(Boolean).map(String);}
+function validPosition(item){return Array.isArray(item?.position)&&item.position.length===3&&item.position.every(n=>Number.isFinite(Number(n)));}
+function isRemote(value){return /^https?:\/\//i.test(String(value||""));}
+function checkPath(path){
+  if(isRemote(path))return {ok:true,remote:true,path};
+  const p=pathForProgram(path);
+  return {ok:treePaths.has(p),remote:false,path:p};
+}
+function row(label,ok,detail=""){
+  return '<div class="status '+(ok?"ok":"bad")+'"><strong>'+(ok?"✓ ":"✕ ")+esc(label)+'</strong>'+(detail?"<div class=\"small\">"+esc(detail)+"</div>":"")+"</div>";
+}
+async function runChecks(){
+  results.replaceChildren();
+  manual.hidden=true;checksPassed=false;finishButton.disabled=true;
+  const folder=select.value,record=config?.villas?.[folder];
+  if(!record){results.innerHTML=status("Portföy ayarı bulunamadı.","bad");return;}
+  currentFolder=folder;
+  const out=[];
+  const floors=floorsFor(record);
+  const defs=record.floors||{};
+  out.push(row("Referans, konum ve ilan başlığı",!!(record.ref&&record.location&&record.details),[record.ref,record.location,record.details].filter(Boolean).join(" · ")||"Bilgi eksik"));
+  const unknown=floors.filter(name=>!Object.prototype.hasOwnProperty.call(defs,name));
+  out.push(row("Kat listesi ile GLB ayarları",floors.length>0&&unknown.length===0,unknown.length?"Ayarı olmayan katlar: "+unknown.join(", "):floors.length+" kat tanımlı"));
+  for(const name of floors){
+    const glbPath="program/"+folder+"/"+name;
+    const glbExists=treePaths.has(glbPath);
+    out.push(row(name+" · GLB dosyası",glbExists,glbExists?glbPath:"GitHub’da dosya bulunamadı: "+glbPath));
+    const floor=defs[name]||{};
+    const photos=Array.isArray(floor.panoramaPhotos)?floor.panoramaPhotos:[];
+    const panoramas=Array.isArray(floor.panoramas)?floor.panoramas:[];
+    const positioned=panoramas.filter(validPosition);
+    const placementKeys=new Set(positioned.flatMap(photoKeys));
+    const missing=photos.filter(photo=>!photoKeys(photo).some(key=>placementKeys.has(key)));
+    const broken=panoramas.filter(p=>!validPosition(p));
+    const photoFiles=photos.map(photo=>photo.url).filter(url=>url&&!isRemote(url));
+    const absentPhotos=photoFiles.map(url=>({url,check:checkPath(url)})).filter(item=>!item.check.ok);
+    const panoramaOk=missing.length===0&&broken.length===0&&absentPhotos.length===0;
+    const reason=[];
+    if(missing.length)reason.push("yerleşmemiş: "+missing.map(x=>x.title||x.sourceName||x.id||"fotoğraf").join(", "));
+    if(broken.length)reason.push(broken.length+" konum eksik/geçersiz");
+    if(absentPhotos.length)reason.push("fotoğraf dosyası bulunamadı: "+absentPhotos.map(x=>x.url).join(", "));
+    out.push(row(name+" · 360 fotoğraf ve konumları",panoramaOk,photos.length+" fotoğraf · "+positioned.length+" geçerli yerleşim"+(reason.length?" · "+reason.join(" · "):"")));
+  }
+  const cover=record.coverImage;
+  const coverCheck=checkPath(cover);
+  out.push(row("WhatsApp kapak dosyası",!!cover&&coverCheck.ok,cover?coverCheck.path:"coverImage ayarı yok"));
+  let shareHtml="",sharePath=record.sharePath;
+  let shareOk=false,shareDetail="sharePath ayarı yok";
+  if(sharePath){
+    const shareCheck=checkPath(sharePath);
+    if(shareCheck.ok){
+      try{
+        const url=new URL(sharePath.replace(/^\.\//,""),SITE_ROOT);
+        const response=await fetch(url,{cache:"no-store"});
+        shareHtml=response.ok?await response.text():"";
+        shareOk=response.ok;
+        shareDetail=response.ok?shareCheck.path:"Paylaşım sayfası açılamadı · HTTP "+response.status;
+      }catch(error){shareDetail="Paylaşım sayfası okunamadı: "+error.message;}
+    }else shareDetail="GitHub’da bulunamadı: "+shareCheck.path;
+  }
+  out.push(row("Paylaşım sayfası",shareOk,shareDetail));
+  let ogCover="",shareMetadataOk=false;
+  if(shareHtml){
+    const og=shareHtml.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i)||shareHtml.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i);
+    ogCover=og?.[1]||"";
+    const expected=cover?new URL(cover.replace(/^\.\//,""),SITE_ROOT).href:"";
+    const actual=ogCover?new URL(ogCover,location.href).href:"";
+    shareMetadataOk=!!ogCover&&actual===expected&&shareHtml.includes(String(record.ref||""))&&shareHtml.includes(String(record.details||""));
+    out.push(row("WhatsApp önizlemesi ile kapak eşleşmesi",shareMetadataOk,ogCover?(actual===expected?"OG görseli portföy kapağıyla aynı.":"OG görseli farklı: "+ogCover):"Paylaşım sayfasında og:image bulunamadı"));
+    out.push(row("Paylaşım başlığı ve referansı",shareHtml.includes(String(record.ref||""))&&shareHtml.includes(String(record.details||"")),record.ref+" · "+record.details));
+    const infoOk=shareHtml.includes("Tanıtım Videosu")&&shareHtml.includes("Detaylı Bilgiler");
+    out.push(row("Video ve detay bilgi düğmeleri",infoOk,infoOk?"İki seçenek paylaşım sayfasında bulundu.":"Düğmelerden biri veya ikisi bulunamadı."));
+  }else{
+    out.push(row("WhatsApp önizlemesi ile kapak eşleşmesi",false,"Önce paylaşım sayfası erişilebilir olmalı."));
+    out.push(row("Paylaşım başlığı ve referansı",false,"Önce paylaşım sayfası erişilebilir olmalı."));
+    out.push(row("Video ve detay bilgi düğmeleri",false,"Önce paylaşım sayfası erişilebilir olmalı."));
+  }
+  checksPassed=out.every(item=>!item.includes('class="status bad"'));
+  results.innerHTML=out.join("");
+  buildManualReview(record,floors,cover,sharePath);
+  manual.hidden=false;
+  updateFinish();
+}
+function buildManualReview(record,floors,cover,sharePath){
+  coverReview.innerHTML="";
+  floorReviews.innerHTML="";
+  const coverUrl=cover?new URL(cover.replace(/^\.\//,""),SITE_ROOT).href:"";
+  if(coverUrl){
+    const img=document.createElement("img");img.className="cover";img.alt=record.ref+" WhatsApp kapak önizlemesi";img.src=coverUrl;
+    coverReview.appendChild(img);
+    const label=document.createElement("label");label.className="checkrow";
+    label.innerHTML='<input type="checkbox" data-review="cover"> Kapak görselindeki Ref, 3D ve 360° işaretlerini ve doğru portföy fotoğrafını gözle onayladım.';
+    coverReview.appendChild(label);
+  }
+  const preview=document.createElement("p");
+  const link=document.createElement("a");link.href=sharePath?new URL(sharePath.replace(/^\.\//,""),SITE_ROOT).href:"#";link.target="_blank";link.rel="noopener";link.textContent="WhatsApp paylaşım sayfasını aç";
+  preview.appendChild(link);coverReview.appendChild(preview);
+  floors.forEach(name=>{
+    const card=document.createElement("div");card.className="floor";
+    const title=document.createElement("h3");title.textContent=name;card.appendChild(title);
+    const instructions=document.createElement("p");instructions.className="small";instructions.textContent="Maket bağlantısını aç, bu katı seç ve duvar/doku, zemin parlaması, gölgeler, titreme, ölçüler ve 360 işaretlerinin yerini kontrol et.";
+    card.appendChild(instructions);
+    const link=document.createElement("a");link.href="../index.html?villa="+encodeURIComponent(currentFolder);link.target="_blank";link.rel="noopener";link.textContent="Maket katlarını aç";
+    card.appendChild(link);
+    const label=document.createElement("label");label.className="checkrow";
+    label.innerHTML='<input type="checkbox" data-review="floor"> Bu katı makette kontrol ettim ve sonucu kabul ediyorum.';
+    card.appendChild(label);floorReviews.appendChild(card);
+  });
+  document.querySelectorAll('[data-review]').forEach(input=>input.addEventListener("change",updateFinish));
+}
+function updateFinish(){
+  const reviews=[...document.querySelectorAll('[data-review]')];
+  const allReviewed=reviews.length>0&&reviews.every(input=>input.checked);
+  finishButton.disabled=!(checksPassed&&allReviewed&&document.getElementById("dims").checked);
+}
+finishButton.addEventListener("click",()=>{
+  if(finishButton.disabled)return;
+  const result=document.getElementById("final");
+  result.hidden=false;result.className="status ok";
+  result.textContent=select.options[select.selectedIndex].text+" için dosya/kapak/360 kontrolleri geçti ve katlar gözle incelendi. Bu onay yayına alma veya mevcut linki değiştirmez.";
+});
+document.getElementById("dims").addEventListener("change",updateFinish);
+document.getElementById("run").addEventListener("click",runChecks);
+async function start(){
+  try{
+    const [loaded,tree]=await Promise.all([
+      loadJson("../config/portfolios.json?rev="+Date.now()),
+      loadJson(API+"/git/trees/main?recursive=1")
+    ]);
+    if(tree.truncated)throw new Error("GitHub dosya listesi eksik geldi; yeniden dene.");
+    config=loaded;treePaths=new Set(tree.tree.map(item=>item.path));
+    const villas=config.villas||{};
+    select.replaceChildren();
+    Object.entries(villas).forEach(([folder,record])=>{
+      const option=document.createElement("option");option.value=folder;option.textContent=(record.ref||folder)+" · "+(record.location||"");select.appendChild(option);
+    });
+    if(!select.options.length)throw new Error("Portföy ayarı bulunamadı.");
+    const params=new URLSearchParams(location.search),requested=params.get("villa");
+    if(requested&&villas[requested])select.value=requested;
+    await runChecks();
+  }catch(error){
+    results.innerHTML=status("Kontrol sayfası başlatılamadı: "+error.message,"bad");
+  }
+}
+select.addEventListener("change",runChecks);
+start();
+</script>
+</body>
+</html>
