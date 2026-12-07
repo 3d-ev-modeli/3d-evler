@@ -151,7 +151,7 @@ def vector(value, label):
     return value
 
 
-def cover(image, ref, title, font_path, has_3d=True, has_360=True):
+def cover(image, ref, title, font_path, price=None, has_3d=True, has_360=True):
     # Fit without cropping: preserve the villa, garden and foreground.
     image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
     width, height = image.size
