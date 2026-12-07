@@ -223,6 +223,20 @@ function panoramasForFloor(name){
   return panoramaPlacementsByFloor[name];
 }
 
+function panoramaKeys(item){
+  return [item?.id,item?.driveFileId,item?.url].filter(Boolean).map(String);
+}
+
+function hasValidPanoramaPosition(item){
+  return Array.isArray(item?.position) && item.position.length===3 && item.position.every(value=>Number.isFinite(Number(value)));
+}
+
+function unplacedPhotosForFloor(name){
+  const placed=panoramasForFloor(name).filter(hasValidPanoramaPosition);
+  const placedKeys=new Set(placed.flatMap(panoramaKeys));
+  return photosForFloor(name).filter(photo=>!panoramaKeys(photo).some(key=>placedKeys.has(key)));
+}
+
 function currentPanoramas(){return panoramasForFloor(floorSelect.value);}
 
 function restorePanoramaDraft(){
@@ -314,10 +328,14 @@ function renderPanoramaSelect(){
 }
 
 function renderPanoramaSummary(){
-  const items=currentPanoramas();
-  panoramaSummary.textContent=items.length
-    ?items.map((p,index)=>(index+1)+". "+(p.title||"360° Fotoğraf")+" · Konum: ["+p.position.map(v=>Number(v).toFixed(3)).join(", ")+"]").join("\n")
+  const name=floorSelect.value;
+  const items=panoramasForFloor(name).filter(hasValidPanoramaPosition);
+  const missing=unplacedPhotosForFloor(name);
+  const placedText=items.length
+    ?items.map((p,index)=>(index+1)+". "+(p.title||"360° Fotoğraf")+" · Konum: ["+p.position.map(v=>Number(v).toFixed(3)).join(", ")+"]").join("\\n")
     :"Henüz 360° noktası eklenmedi.";
+  panoramaSummary.textContent=placedText+"\\n\\nBu katta yerleşmemiş fotoğraf: "+missing.length+
+    (missing.length?"\\n"+missing.map(photo=>photo.title||photo.name||"360° Fotoğraf").join(", "):"");
 }
 
 function makeEditorPanoramaMarker(pano,index){
@@ -877,6 +895,16 @@ document.getElementById("clearButton").addEventListener("click",()=>{
 });
 
 document.getElementById("downloadButton").addEventListener("click",()=>{
+  const missing=floorNames.flatMap(name=>unplacedPhotosForFloor(name).map(photo=>({
+    floor:name,title:photo.title||photo.name||"360° Fotoğraf"
+  })));
+  if(missing.length){
+    const details=missing.map(item=>item.floor+": "+item.title).join("\\n");
+    if(!confirm("Bazı 360° fotoğraflar makete yerleştirilmemiş veya konumları eksik.\\n\\n"+details+"\\n\\nYine de JSON'u indirmek istiyor musun?")){
+      setStatus("Kaydetme durduruldu. Eksik fotoğrafları yerleştirip tekrar kaydedebilirsin.");
+      return;
+    }
+  }
   const output={villa:folder,floors:{}};
   floorNames.forEach(name=>{
     const items=placementsForFloor(name);
@@ -894,7 +922,7 @@ document.getElementById("downloadButton").addEventListener("click",()=>{
   a.download=(appConfig.villas?.[folder]?.ref || "portfoy")+"-ok-ve-360-konumlari.json";
   a.click();
   URL.revokeObjectURL(url);
-  setStatus("JSON indirildi. Bilgisayardaki takip sisteminden kayıt sonucunu kontrol edin.");
+  setStatus(missing.length?"JSON indirildi. Eksik 360° yerleşimleri uyarıdan sonra kaydedildi.":"JSON indirildi. Bilgisayardaki takip sisteminden kayıt sonucunu kontrol edin.");
 });
 
 async function start(){
