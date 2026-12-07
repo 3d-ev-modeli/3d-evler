@@ -33,6 +33,7 @@
 
 - Portföy türü ve referansı klasör adıyla eşleştirilir.
 - Villa portföylerinde birden fazla kat GLB’si bulunur ve zemin kat GLB’si bahçe/peyzaj düzenini içerir. Dairelerde modelde bulunan katlar kullanılır.
+- Dubleks daire iki model katıyla gösterilebilir. `daire1.glb` ve `daire2.glb`, 1. Kat ve 2. Kat olarak görünür; `zemin.glb` veya bahçe zorunluluğu yoktur.
 - Katlara göre düzenlenmiş 360 fotoğraflar ve WhatsApp kapak görseli kullanılır.
 - 360 fotoğraf/ok konumları kullanıcıyla birlikte yerleştirilir.
 - Video ve detay belgesi bağlantıları portföyün kaynağından alınır.
