@@ -50,7 +50,7 @@ def maps_url(value):
         return ""
 
 def extract_video_links(path):
-    result, detail_result, location_result, photo_result, price_result, found_kinds = {}, {}, {}, {}, {}, set()
+    result, detail_result, location_result, photo_result, found_kinds = {}, {}, {}, {}, set()
     drone_result = {}
     status_result = {}
     with zipfile.ZipFile(path) as archive:
@@ -99,12 +99,10 @@ def extract_video_links(path):
             status_columns = [col for col, c in header.items() if normalized(c[0]) == "durum"]
             drone_columns = [col for col, c in header.items() if normalized(c[0]) == "drone"]
             if len(coord_columns) > 1 or len(drone_columns) > 1:
-                raise ValueError("Duplicate coordinate or drone column.")
-            price_columns = [col for col, c in header.items() if normalized(c[0]) in ("fiyat", "satis fiyati", "fiyat tl")]
-            # The second Konum column is the explicit photo-link field.
+                raise ValueError("Duplicate coordinate or drone column.")            # The second Konum column is the explicit photo-link field.
             if len(location_columns) == 2:
                 location_columns = location_columns[1:]
-            if len(location_columns) > 1 or len(price_columns) > 1:
+            if len(location_columns) > 1:
                 raise ValueError("Konum veya Fiyat sütunu belirsiz.")
             ref_columns = [col for col, c in header.items() if normalized(c[0]) in ("ref", "no", "numara", "portfoy no", "portfoy", "foto")]
             if len(video_columns) != 1 or len(ref_columns) != 1:
@@ -114,12 +112,7 @@ def extract_video_links(path):
             for row in rows[header_index + 1:]:
                 key = typed_ref(row.get(ref_columns[0], ("",))[0], kind)
                 if not key:
-                    continue
-                price = str(row.get(price_columns[0], ("",))[0]).strip() if price_columns else ""
-                if key in price_result and price_result[key] != price:
-                    raise ValueError("Aynı portföy için farklı fiyat kayıtları var: " + key)
-                price_result[key] = price
-                if status_columns:
+                    continue                if status_columns:
                     status = str(row.get(status_columns[0], ("",))[0]).strip()
                     if key in status_result and status_result[key] != status:
                         raise ValueError("Conflicting status: " + key)
@@ -144,30 +137,14 @@ def extract_video_links(path):
                     output[key] = url
     if found_kinds != {"v", "d"}:
         raise ValueError("Villalar ve Daireler sayfalarının ikisi de gerekli.")
-    return {"version": 1, "videos": result, "details": detail_result, "locations": location_result, "photos": photo_result, "prices": price_result, "drones": drone_result, "statuses": status_result}
+    return {"version": 1, "videos": result, "details": detail_result, "locations": location_result, "photos": photo_result, "drones": drone_result, "statuses": status_result}
 
 def published_links(payload, config):
     keys = {typed_ref(record.get("ref", ""), kind)
             for collection in (config.get("villas", {}), config.get("models", {}))
             for record in collection.values() for kind in ("v", "d")}
     return {"version": 1, **{field: {key: payload.get(field, {}).get(key, "")
-            for key in sorted(keys - {None})} for field in ("videos", "details", "locations", "photos", "prices", "drones", "statuses")}}
-
-def format_price(value):
-    raw = re.sub(r'(?i)\bTL\b|₺', '', str(value or '')).strip()
-    if re.fullmatch(r'\d{1,3}(?:\.\d{3})+(?:,\d+)?', raw):
-        raw = raw.replace('.', '').replace(',', '.')
-    elif re.fullmatch(r'\d+,\d{1,2}', raw):
-        raw = raw.replace(',', '.')
-    try:
-        n = Decimal(raw)
-        if not n.is_finite() or n <= 0 or n > Decimal('999999999999999'):
-            return ''
-        formatted = format(n, ',.2f').rstrip('0').rstrip('.')
-        return '₺' + formatted.translate(str.maketrans(',.', '.,'))
-    except InvalidOperation:
-        return ''
-
+            for key in sorted(keys - {None})} for field in ("videos", "details", "locations", "photos", "drones", "statuses")}}
 
 def read_drive_catalog(drive, root):
     source_path = Path(root) / "program/config/catalog-source.json"
