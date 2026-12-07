@@ -193,13 +193,11 @@ class ImportTests(unittest.TestCase):
         im = Image.open(io.BytesIO(data))
         self.assertGreater(im.getpixel((600, 880))[1], 60)
 
-    def test_cover_is_independent_of_price(self):
+    def test_cover_generation_is_deterministic(self):
         photo = Image.new("RGB", (1200, 800), "green")
-        a = module.cover(photo.copy(), "057v", "Villa", FONT, "")
-        b = module.cover(photo.copy(), "057v", "Villa", FONT, "4990000")
-        c = module.cover(photo.copy(), "057v", "Villa", FONT, "5250000")
+        a = module.cover(photo.copy(), "057v", "Villa", FONT)
+        b = module.cover(photo.copy(), "057v", "Villa", FONT)
         self.assertEqual(a, b)
-        self.assertEqual(b, c)
 
     def test_path_guard_and_url_validation(self):
         with tempfile.TemporaryDirectory() as directory:
