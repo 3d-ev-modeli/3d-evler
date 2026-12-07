@@ -208,7 +208,7 @@
               "direction": [
                 -1,
                 0,
-                -1.8369701987210297e-16
+                -1.8369701987210297E-16
               ],
               "length": 0.04355442632489621,
               "moveAmount": 0.005226531158987545
@@ -800,7 +800,7 @@
             "direction": [
               -1,
               0,
-              -1.8369701987210297e-16
+              -1.8369701987210297E-16
             ],
             "length": 0.09370894137092879,
             "moveAmount": 0.011245072964511455
@@ -819,7 +819,7 @@
       "location": "Silivri Selimpaşa",
       "details": "3+2 Satılık Villa",
       "floors": {
-        "bodrum-kat.glb": {
+        "bodrum_isik_islenmis.glb": {
           "panoramaPhotos": [
             {
               "id": "bodrum_IMG_20261201_152050_00_017.jpg",
@@ -840,7 +840,7 @@
           "entranceArrow": null,
           "stairArrows": []
         },
-        "zemin-kat.glb": {
+        "zemin_kat_isik_islenmis.glb": {
           "panoramaPhotos": [
             {
               "id": "zemin_dış mekan .jpg",
@@ -874,7 +874,7 @@
           "entranceArrow": null,
           "stairArrows": []
         },
-        "1-kat.glb": {
+        "1_kat_isik_islenmis.glb": {
           "panoramaPhotos": [
             {
               "id": "1._kat_IMG_20261201_152134_00_018.jpg",
@@ -895,7 +895,7 @@
           "entranceArrow": null,
           "stairArrows": []
         },
-        "2-kat.glb": {
+        "2_kat_isik_islenmis.glb": {
           "panoramaPhotos": [
             {
               "id": "2._kat_2. kat.jpg",
@@ -931,10 +931,10 @@
         }
       },
       "activeFloors": [
-        "bodrum-kat.glb",
-        "zemin-kat.glb",
-        "1-kat.glb",
-        "2-kat.glb"
+        "bodrum_isik_islenmis.glb",
+        "zemin_kat_isik_islenmis.glb",
+        "1_kat_isik_islenmis.glb",
+        "2_kat_isik_islenmis.glb"
       ],
       "coverImage": "./covers/066v-test-cover.jpg",
       "sharePath": "./share/ref-066v-test-v1.html"
