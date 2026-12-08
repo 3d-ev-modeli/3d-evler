@@ -49,7 +49,7 @@
 #contentTitle{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}
 #contentClose,#contentFullscreen{position:relative;z-index:9;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:0;border-radius:999px;background:#f1f3f5;color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 #contentActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-#contentFrame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#0d1115}
+#contentFrame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#0d1115}\n#contentVideo{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#000;object-fit:contain}\n#contentVideo[hidden]{display:none}
 @media(max-width:520px){#contentDialog{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}#contentHeader{height:calc(54px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));gap:6px}#contentTitle{font-size:14px}#contentActions{gap:5px}#contentClose,#contentFullscreen{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100dvh - 54px - env(safe-area-inset-top))}}
 
 </style>
@@ -68,7 +68,7 @@
 </dialog>
 <script>
 (()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
-const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
+const video=document.getElementById('contentVideo');\nconst embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
