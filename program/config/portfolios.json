@@ -981,6 +981,46 @@
       ],
       "coverImage": "./covers/066v-test-cover.jpg",
       "sharePath": "./share/ref-066v-test-v2.html"
+    },
+    "ref-067v": {
+      "ref": "067v",
+      "location": "Silivri Selimpaşa",
+      "details": "5+2 Satılık Villa",
+      "localPortfolioId": "local-067v-20261208",
+      "floors": {
+        "bodrum-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "zemin-kat-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "1-kat-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "2-kat-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "bodrum-isik-islenmis.glb",
+        "zemin-kat-isik-islenmis.glb",
+        "1-kat-isik-islenmis.glb",
+        "2-kat-isik-islenmis.glb"
+      ],
+      "coverImage": "./covers/067v-a8bb277ed5d0.jpg",
+      "sharePath": "./share/ref-067v-a8bb277ed5d0.html"
     }
   }
 }
