@@ -208,7 +208,7 @@
               "direction": [
                 -1,
                 0,
-                -1.8369701987210297e-16
+                -1.8369701987210297E-16
               ],
               "length": 0.04355442632489621,
               "moveAmount": 0.005226531158987545
@@ -800,7 +800,7 @@
             "direction": [
               -1,
               0,
-              -1.8369701987210297e-16
+              -1.8369701987210297E-16
             ],
             "length": 0.09370894137092879,
             "moveAmount": 0.011245072964511455
@@ -1006,7 +1006,7 @@
             "direction": [
               1,
               0,
-              6.123233995736766e-17
+              6.123233995736766E-17
             ],
             "length": 0.08728050647150411,
             "moveAmount": 0.010473660776580492
@@ -1034,7 +1034,40 @@
       ],
       "coverImage": "./covers/067v-a8bb277ed5d0.jpg",
       "sharePath": "./share/ref-067v-a8bb277ed5d0.html"
+    },
+    "ref-030v": {
+      "ref": "030v",
+      "location": "Beylikdüzü Dereağzı",
+      "details": "5+2 Satılık Müstakil Villa",
+      "localPortfolioId": "local-030v-20261208",
+      "driveFolderId": "1Sp2G7Nv46n-kFzPc_NNJgTHnNr42X7mu",
+      "floors": {
+        "bodrum-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "entranceArrow": null,
+          "panoramas": [],
+          "stairArrows": []
+        },
+        "zemin-kat-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "entranceArrow": null,
+          "panoramas": [],
+          "stairArrows": []
+        },
+        "1-kat-isik-islenmis.glb": {
+          "panoramaPhotos": [],
+          "entranceArrow": null,
+          "panoramas": [],
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "bodrum-isik-islenmis.glb",
+        "zemin-kat-isik-islenmis.glb",
+        "1-kat-isik-islenmis.glb"
+      ],
+      "coverImage": "./covers/030v-1ad392c864a5.jpg",
+      "sharePath": "./share/ref-030v-1ad392c864a5.html"
     }
   }
 }
-
