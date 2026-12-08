@@ -50,6 +50,8 @@
 #contentClose,#contentFullscreen{position:relative;z-index:9;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:0;border-radius:999px;background:#f1f3f5;color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14)}
 #contentActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 #contentFrame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#0d1115}\n#contentVideo{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#000;object-fit:contain}\n#contentVideo[hidden]{display:none}
+#contentVideo{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#000;object-fit:contain}
+#contentVideo[hidden]{display:none}
 @media(max-width:520px){#contentDialog{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}#contentHeader{height:calc(54px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));gap:6px}#contentTitle{font-size:14px}#contentActions{gap:5px}#contentClose,#contentFullscreen{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100dvh - 54px - env(safe-area-inset-top))}}
 
 </style>
@@ -67,14 +69,14 @@
 <video id="contentVideo" controls playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 </dialog>
 <script>
-(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
 const video=document.getElementById('contentVideo');\nconst embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 return u.href};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
-const returnToInfo=()=>{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()};
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();const direct=kind==='video'&&(driveVideo(raw)||(/\.(mp4|webm|ogv)(?:$|\?)/i.test(raw)?raw:null));if(direct){frame.src='about:blank';frame.hidden=true;video.hidden=false;video.controls=true;video.src=direct;video.onplay=()=>{video.controls=false};video.onpause=()=>{video.controls=true};video.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};video.onerror=()=>{title.textContent='Video açılamadı — Drive paylaşımını kontrol edin'};viewer.showModal();video.play().catch(()=>{video.controls=true});return}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()};
+const returnToInfo=()=>{if(viewer.open)viewer.close();clearVideo();frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});else viewer.classList.toggle('fullscreen-fallback')});viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
 <script>
@@ -93,3 +95,5 @@ document.getElementById('infoOpen').addEventListener('click',()=>info.showModal(
 </body></html>
 
 
+const driveVideo=raw=>{try{const u=new URL(raw,location.href);if(u.hostname!=='drive.google.com')return null;const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(!id)return null;const direct=new URL('https://drive.usercontent.google.com/download');direct.searchParams.set('id',id);direct.searchParams.set('export','download');direct.searchParams.set('confirm','t');if(u.searchParams.has('resourcekey'))direct.searchParams.set('resourcekey',u.searchParams.get('resourcekey'));return direct.href}catch{return null}};
+const clearVideo=()=>{video.pause();video.removeAttribute('src');video.load();video.controls=true;video.hidden=true};
