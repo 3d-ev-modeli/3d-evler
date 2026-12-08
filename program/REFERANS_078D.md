@@ -17,9 +17,9 @@
 ## Bilgi ve video akışı
 
 1. Maket üzerindeki **Detaylı Bilgi** işareti açılır.
-2. Bilgi kutusunda kolay fark edilen iki geniş düğme üst üste yer alır: üstte **Tanıtım Videosu**, altta **Detaylı Bilgiler**.
-3. Video, sayfa içindeki tam ekran Drive önizlemesinde açılır. Drive oynatıcısının kendi kontrolleri kalır.
-4. Beyaz, opak **Kapat** düğmesi video üstünde görünür; dokununca iki seçenekli bilgi kutusuna döner.
+2. Bilgi kutusunda kolay fark edilen iki geniş düğme üst üste yer alır: üstte **Tanıtım Videosu**, altta **Detaylı Bilgiler**. Masaüstünde pencere ortalanır; telefonda altta görünür.
+3. Video, sayfa içinde tam ekran yerel MP4 olarak açılır. Oynatıcı kontrolleri videonun üstünde görünmez.
+4. **Kapat** düğmesi erişilebilir kalır; dokununca iki seçenekli bilgi kutusuna döner.
 5. Bilgi kutusundaki **Kapat** makete döner.
 6. Detaylı Bilgiler, Drive/Docs üzerindeki asıl belgeyi açar. Fiyat dahil değişken bilgiler belge içinde güncellenir; Excel’den fiyat alınmaz ve makete yazılmaz.
 
@@ -36,7 +36,8 @@
 - Dubleks daire iki model katıyla gösterilebilir. `daire1.glb` ve `daire2.glb`, 1. Kat ve 2. Kat olarak görünür; `zemin.glb` veya bahçe zorunluluğu yoktur.
 - Katlara göre düzenlenmiş 360 fotoğraflar ve WhatsApp kapak görseli kullanılır.
 - 360 fotoğraf/ok konumları kullanıcıyla birlikte yerleştirilir.
-- Video ve detay belgesi bağlantıları portföyün kaynağından alınır.
+- Video ve detay belgesi bağlantıları portföyün kaynağından alınır; video paylaşım sayfasında web uyumlu yerel MP4'e dönüştürülerek oynatılır.
+- Yerel MP4 hazırlanamazsa paylaşım sayfası Drive oynatıcısına sessizce düşmez; yayın öncesi işlem hata verir.
 - Yeni paylaşım sayfası bu standardı üretir; yayımlanıp kullanıcı onayı aldıktan sonra bağlantı sabit tutulur.
 
 
@@ -55,3 +56,11 @@
 - Blender ile başlatılan her Python adımı, render_profile.py içeri alınmadan önce kendi script klasörünü modül arama yoluna ekler. Profil import hatası olursa kaynak dosyalar ve eski onaylı çıktılar korunur; hata loglanır.
 - GLB bake doğrulaması tüm materyallerin unlit olmasını şart koşmaz; cam ve korunmuş PBR materyaller bu dışında kalabilir. Profil/örnek sayısı, geometri bütünlüğü, harici görsel bulunmaması ve çıktı hash’i denetlenir.
 - Başarısız veya kısmi çıktı müşteri klasörüne kopyalanmaz. Yeniden deneme ayrı sonuç klasörüne yazılır; kaynak GLB üzerine yazılmaz.
+
+
+## 9 Aralık 2026 — render ve paylaşım dersleri
+
+- Bir HTML sayfasında oynatıcıyı düzeltmek diğer URL yollarını düzeltmiş sayılmaz. Ana görüntüleyici, kanonik/alias paylaşım sayfası ve eski test adresleri yayın öncesi listelenip kontrol edilir.
+- Bilgi düğmesinin görünürlüğünde JavaScript `hidden` durumu ve CSS `display` kuralları birlikte değerlendirilir.
+- Duvar titremesi, 5DPlan'ın bildirdiği üzere duvar köşelerinde üst üste gelen yüzeylerden kaynaklanır. Kaynak model güncellendikten sonra GLB yeniden dışa aktarılır ve duvar birleşimleri kontrol edilir.
+- Kat zeminlerindeki parlama ayrı sorundur; duvar geometrisinin düzeldiği bilgisi zemin yansımalarının da düzeldiğini kanıtlamaz. Roughness, doku/UV ve ışık bodrum, zemin ve üst katlarda ayrı karşılaştırılır.
