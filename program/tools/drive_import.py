@@ -237,6 +237,7 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 #main3d{{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}}
 #infoOpen{{position:fixed;z-index:4;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);min-height:48px;padding:10px 18px;border:1px solid rgba(49,66,81,.22);border-radius:999px;background:rgba(255,255,255,.97);color:#334454;font:600 15px/1 'Segoe UI',Arial,sans-serif;box-shadow:0 5px 18px rgba(39,31,22,.16);cursor:pointer;touch-action:manipulation}}
 #infoDialog{{width:min(440px,calc(100vw - 28px));max-height:min(76dvh,600px);padding:0;border:0;border-radius:22px;color:#343434;background:#fff;box-shadow:0 22px 75px rgba(12,22,32,.32)}}
+@media(max-width:520px){{#infoDialog{{align-self:end;margin:0 auto 12px;max-height:78dvh}}}}
 #infoDialog::backdrop{{background:rgba(16,24,31,.46);backdrop-filter:blur(3px)}}
 #infoHeader{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 22px 16px;border-bottom:1px solid #edf0f2}}
 #infoHeader h1{{margin:0;font:700 20px/1.2 'Segoe UI',Arial,sans-serif}}
@@ -253,13 +254,14 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 
 #contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
 #contentClose{{position:absolute;z-index:8;top:66px;right:14px;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.24)}}
-# 078d standard: show the Drive player at full viewport size and keep an opaque close control above it.
+# 078d standard: show the hosted MP4 at full viewport size without native player controls.
 # The close control returns from video/document preview to the two-choice info dialog.
-# Existing viewers keep their native playback controls.
 #contentDialog{{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:100vw!important;max-height:100vh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}}
 #contentHeader{{position:absolute!important;z-index:9!important;inset:0 0 auto!important;height:0!important;padding:0!important;border:0!important;background:transparent!important;pointer-events:none!important}}
 #contentTitle{{display:none!important}}
 #contentFrame{{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;border:0!important}}
+#contentVideo{{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;object-fit:contain;background:#0d1115}}
+#contentVideo[hidden],#contentFrame[hidden]{{display:none!important}}
 #contentClose{{pointer-events:auto!important;position:fixed!important;z-index:20!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;min-height:44px!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;color:#145e6e!important;box-shadow:0 3px 12px rgba(0,0,0,.24)!important}}
 </style></head><body>
 <iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b&amp;v={esc(revision)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -270,22 +272,25 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 </dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><button id="contentClose" type="button">✕ Kapat</button></header>
+<video id="contentVideo" playsinline webkit-playsinline preload="metadata" hidden></video>
 <iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay"></iframe>
 </dialog>
 <script>
 (()=>{{
-const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
+const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
 const embed=(raw,kind)=>{{let u;try{{u=new URL(raw,location.href)}}catch{{return raw}}
 if(kind==='video'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
 if(kind==='detail'&&u.hostname==='docs.google.com'){{const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}}
 if(kind==='detail'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
 return u.href}};
-const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()}};
-const returnToInfo=()=>{{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()}};
+const clearVideo=()=>{{video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true}};
+const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'&&/\.mp4(?:$|[?#])/i.test(raw)){{frame.src='about:blank';frame.hidden=true;video.controls=false;video.removeAttribute('controls');video.src=raw;video.hidden=false;video.onclick=()=>{{if(video.paused)video.play().catch(()=>{{}});else video.pause()}};viewer.showModal();video.play().catch(()=>{{title.textContent='Videoyu başlatmak için videoya dokunun.'}});return}}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()}};
+const returnToInfo=()=>{{if(viewer.open)viewer.close();clearVideo();frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()}};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
 document.getElementById('infoClose').addEventListener('click',()=>info.close());
 document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));
 document.getElementById('contentClose').addEventListener('click',returnToInfo);
+viewer.addEventListener('close',clearVideo);
 viewer.addEventListener('cancel',event=>{{event.preventDefault();returnToInfo()}});
 viewer.addEventListener('click',event=>{{if(event.target===viewer)returnToInfo()}});
 info.addEventListener('click',event=>{{if(event.target===info)info.close()}});
@@ -594,8 +599,25 @@ def main():
 
         result["catalogSynced"] = sync_drive_catalog(drive, args.root, pending, catalog=catalog)
         if result["catalogSynced"]:
-            from video_links import prepare_web_videos
+            from video_links import prepare_web_videos, typed_ref
             prepare_web_videos(drive, args.root, pending)
+            media_config = json.loads(pending["program/config/video-links.json"])
+            media_key = typed_ref(result["ref"], result["ref"][-1])
+            hosted_video = media_config.get("webVideos", {}).get(media_key or "", "")
+            if not re.fullmatch(r"\./media/[\w-]+\.mp4", hosted_video):
+                raise ImportError_("Web paylaşımı için yerel MP4 hazırlanamamış; Drive oynatıcılı sayfa yayınlanmadı.")
+            share_video = "../" + hosted_video.removeprefix("./")
+            replacement_count = 0
+            video_source = re.compile(r'(<button class="infoAction videoAction" type="button" data-content-kind="video" data-source=")[^"]+(")')
+            for path, data in list(pending.items()):
+                if not (path.startswith("program/share/") and path.endswith(".html")):
+                    continue
+                page, count = video_source.subn(lambda match: match.group(1) + share_video + match.group(2), data.decode("utf-8"), count=1)
+                if count:
+                    pending[path] = page.encode("utf-8")
+                    replacement_count += count
+            if not replacement_count:
+                raise ImportError_("Paylaşım sayfasının videosu yerel MP4'e bağlanamadı.")
         result["changed"] = len(apply_plan(args.root, pending))
         Path("import-result.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"Ref {result['ref']}: {result['models']} model, {result['photos360']} adet 360 fotoğraf; {result['unplaced']} fotoğraf konum bekliyor.")
