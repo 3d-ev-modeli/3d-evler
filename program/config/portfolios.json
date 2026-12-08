@@ -997,7 +997,20 @@
         "zemin-kat-isik-islenmis.glb": {
           "panoramaPhotos": [],
           "panoramas": [],
-          "entranceArrow": null,
+          "entranceArrow": {
+            "position": [
+              -0.26129189394207286,
+              0.011328825950622554,
+              0.10970934509835467
+            ],
+            "direction": [
+              1,
+              0,
+              6.123233995736766e-17
+            ],
+            "length": 0.08728050647150411,
+            "moveAmount": 0.010473660776580492
+          },
           "stairArrows": []
         },
         "1-kat-isik-islenmis.glb": {
@@ -1024,3 +1037,4 @@
     }
   }
 }
+
