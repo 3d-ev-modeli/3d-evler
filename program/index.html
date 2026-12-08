@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3D Ev Turu</title>
 <script>
-(()=>{const q=new URLSearchParams(location.search);if(q.get("villa")==="ref-066v-test")document.documentElement.classList.add("test-066v");if(q.get("ui")==="c710b1b"||["ref-066v","ref-078d","ref-066v-test"].includes(q.get("villa")))document.documentElement.dataset.cleanShare="1"})();
+(()=>{const q=new URLSearchParams(location.search);if(q.get("villa")==="ref-066v-test")document.documentElement.classList.add("test-066v");if(q.get("info")==="1")document.documentElement.classList.add("show-share-info");if(q.get("ui")==="c710b1b"||["ref-066v","ref-078d","ref-066v-test"].includes(q.get("villa")))document.documentElement.dataset.cleanShare="1"})();
 </script>
   <meta property="og:type" content="website">
 <meta property="og:title" content="3D MİMARİ SUNUM">
@@ -397,6 +397,10 @@ html[data-clean-share="1"] #portraitVideoStage,
 html[data-clean-share="1"] #portfolioRound,
 html[data-clean-share="1"] #tourClose { display:none !important; }
 html[data-clean-share="1"] #tour button:not(.floor-button):not(#panoClose):not(#portfolioInfoButton) { display:none !important; }
+html.show-share-info #portfolioInfoButton { position:fixed; z-index:4; top:clamp(138px,22vh,250px); right:clamp(16px,4vw,56px); bottom:auto; left:auto; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px; padding:8px 17px 8px 10px; border:1px solid rgba(49,66,81,.22); border-radius:999px; background:rgba(255,255,255,.97); color:#334454; font:600 15px/1 Segoe UI,Arial,sans-serif; box-shadow:0 5px 18px rgba(39,31,22,.16); cursor:pointer; touch-action:manipulation; }
+html.show-share-info #portfolioInfoButton:hover { border-color:#9ab3c5; box-shadow:0 7px 22px rgba(39,31,22,.2); transform:translateY(-1px); }
+html.show-share-info #portfolioInfoMark { display:grid; place-items:center; width:29px; height:29px; border-radius:50%; background:#e8f4f7; color:#147d95; font:700 19px/1 Georgia,serif; }
+@media(max-width:520px){html.show-share-info #portfolioInfoButton{top:clamp(130px,19vh,195px);right:12px;min-height:44px;padding:7px 12px 7px 8px;gap:7px;font-size:13px}html.show-share-info #portfolioInfoMark{width:27px;height:27px}}
 </style>
 
 <script type="importmap">
