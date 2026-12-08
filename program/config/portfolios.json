@@ -1065,8 +1065,44 @@
               "thumbnailUrl": "./360/024v/zemin/030v-zemin-02-thumb.jpg"
             }
           ],
-          "entranceArrow": null,
-          "panoramas": [],
+          "entranceArrow": {
+            "position": [
+              0.2303360973601256,
+              0.011474473214378793,
+              0.21703729109366726
+            ],
+            "direction": [
+              -0.7313537016191705,
+              0,
+              -0.6819983600624986
+            ],
+            "length": 0.13738932820442676,
+            "moveAmount": 0.01648671938453121
+          },
+          "panoramas": [
+            {
+              "driveFileId": "024v-ground-001",
+              "title": "Zemin Kat · Fotoğraf 1",
+              "url": "./360/024v/zemin/030v-zemin-01.jpg?v=024v-photos-1",
+              "thumbnailUrl": "./360/024v/zemin/030v-zemin-01-thumb.jpg?v=024v-photos-2",
+              "position": [
+                -0.08828035249281853,
+                0.017016142810742475,
+                -0.08552391069085942
+              ]
+            },
+            {
+              "driveFileId": "024v-ground-002",
+              "title": "Zemin Kat · Fotoğraf 2",
+              "url": "./360/024v/zemin/030v-zemin-02.jpg",
+              "thumbnailUrl": "./360/024v/zemin/030v-zemin-02-thumb.jpg",
+              "position": [
+                -0.4214518371779315,
+                0.011474498726400788,
+                0.14834640596023163
+              ]
+            }
+          ],
           "stairArrows": []
         },
         "1-kat-isik-islenmis.glb": {
