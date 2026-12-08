@@ -1386,9 +1386,11 @@ function modelPath(folder, name) {
 
   if (folder) {
 
-    return "./" +
+    const path = "./" +
       encodeURIComponent(folder) + "/" +
       encodeURIComponent(name);
+
+    return folder === "ref-030v" ? path + "?v=030v-light-r2" : path;
 
   }
 
@@ -3187,4 +3189,5 @@ if (params.get("ui") === "c710b1b" || ["ref-066v", "ref-078d", "ref-066v-test"].
 </script>
 </body>
 </html>
+
 
