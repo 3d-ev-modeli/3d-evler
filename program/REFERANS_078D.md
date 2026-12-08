@@ -52,3 +52,6 @@
 - Otomatik kontroller dosya, bağlantı ve hash tutarlılığını doğrular. Işık, doku, parlama, gölge, titreme, ölçüler, bahçe ve ok/360 konumları her katta insan gözüyle incelenir.
 - 5DPlan GLB’ye ölçü çizgilerini aktarmadıysa sonraki aşamalar bunları geri getiremez. Ölçü kontrolü yayın öncesi zorunludur.
 - 066v ve müşteriye gönderilmiş portföyler geriye dönük değiştirilmez. Yeni çalışma ayrı taslakta doğrulanır; onaylı bağlantı ancak açık onayla güncellenir.
+- Blender ile başlatılan her Python adımı, render_profile.py içeri alınmadan önce kendi script klasörünü modül arama yoluna ekler. Profil import hatası olursa kaynak dosyalar ve eski onaylı çıktılar korunur; hata loglanır.
+- GLB bake doğrulaması tüm materyallerin unlit olmasını şart koşmaz; cam ve korunmuş PBR materyaller bu dışında kalabilir. Profil/örnek sayısı, geometri bütünlüğü, harici görsel bulunmaması ve çıktı hash’i denetlenir.
+- Başarısız veya kısmi çıktı müşteri klasörüne kopyalanmaz. Yeniden deneme ayrı sonuç klasörüne yazılır; kaynak GLB üzerine yazılmaz.
