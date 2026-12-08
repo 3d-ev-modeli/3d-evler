@@ -1168,7 +1168,15 @@ function closeVideo(allowMusicGesture = true) {
 
 function openVideo() {
   stopPortraitVideo();
-  const target = sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : videoTarget(activeVideoUrl);
+  const localTarget = videoTarget(activeVideoUrl);
+  let localHostedVideo = false;
+  try { localHostedVideo = /\/program\/media\/[\w-]+\.mp4$/i.test(new URL(activeVideoUrl, location.href).pathname); } catch {}
+  // Prefer the site's own MP4 for portfolios with a hosted copy. The shared
+  // media route can embed Drive's player, whose controls cover the video and
+  // whose iOS preview can render as a black screen.
+  const target = localHostedVideo && localTarget?.kind === "video"
+    ? localTarget
+    : sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : localTarget;
   if (!target || tourClosed) return;
   portfolioReport("video");
   closePanorama();
