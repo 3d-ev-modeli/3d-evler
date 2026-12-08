@@ -58,23 +58,23 @@
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Villa Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
 <div id="infoContent">
-<button class="infoAction videoAction" id="detailVideoLink" type="button" data-content-kind="video" data-source="https://drive.google.com/file/d/1V7W8x02HmoIiiFz6-C8Ok-72g_akFLOk/view?usp=drivesdk"><span aria-hidden="true">▶</span> Tanıtım Videosu</button>
+<button class="infoAction videoAction" id="detailVideoLink" type="button" data-content-kind="video" data-source="https://3d-ev-modeli.github.io/3d-evler/program/media/ref-067v-intro.mp4"><span aria-hidden="true">▶</span> Tanıtım Videosu</button>
 <button class="infoAction detailAction" id="detailDocLink" type="button" data-content-kind="detail" data-source="https://docs.google.com/document/d/1tfDBcqFW13PHxG7ZpwVE0JQ5gtrCdWASFGsl2Aqe2sg/edit?usp=drivesdk"><span aria-hidden="true">▤</span> Detaylı Bilgiler</button>
 
 </div></dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><div id="contentActions"><button id="contentFullscreen" type="button" aria-label="Tam ekranı aç">⛶ Tam Ekran</button><button id="contentClose" type="button">✕ Kapat</button></div></header>
-<video id="contentVideo" controls playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<video id="contentVideo" playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 </dialog>
 <script>
-(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 return u.href};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
-const returnToInfo=()=>{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()};
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'){frame.src='about:blank';frame.hidden=true;video.hidden=false;video.removeAttribute('controls');video.controls=false;video.src=raw;video.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};viewer.showModal();video.play().catch(()=>{title.textContent='Videoyu başlatmak için videoya dokunun.'});return}video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true;frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()};
+const returnToInfo=()=>{if(viewer.open)viewer.close();video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true;frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});else viewer.classList.toggle('fullscreen-fallback')});viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
 <script>

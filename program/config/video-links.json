@@ -28,7 +28,11 @@
   },
   "webVideos": {
     "64v": "./media/64v-e4d864dedf8ce735.mp4",
-    "998d": "./media/998d-070581f79789256e.mp4"
+    "998d": "./media/998d-070581f79789256e.mp4",
+    "65v": "./media/ref-065v-intro.mp4",
+    "66v": "./media/ref-066v-intro.mp4",
+    "066v-test": "./media/ref-066v-intro.mp4",
+    "67v": "./media/ref-067v-intro.mp4"
   },
   "photos": {},
   "drones": {},

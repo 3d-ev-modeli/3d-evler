@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ref: 067v | Silivri Selimpaşa · 5+2 Satılık Villa</title>
-<link rel="canonical" href="https://3d-ev-modeli.github.io/3d-evler/program/share/ref-067v-a8bb277ed5d0.html">
+<link rel="canonical" href="https://3d-ev-modeli.github.io/3d-evler/program/share/ref-067v.html">
 <meta name="description" content="3D interaktif gayrimenkul sunumu">
-<meta property="og:type" content="website"><meta property="og:url" content="https://3d-ev-modeli.github.io/3d-evler/program/share/ref-067v-a8bb277ed5d0.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://3d-ev-modeli.github.io/3d-evler/program/share/ref-067v.html">
 <meta property="og:title" content="Ref: 067v | Silivri Selimpaşa · 5+2 Satılık Villa">
 <meta property="og:description" content="3D interaktif gayrimenkul sunumu">
 <meta property="og:image" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/067v-a8bb277ed5d0.jpg"><meta property="og:image:secure_url" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/067v-a8bb277ed5d0.jpg">
@@ -43,13 +43,14 @@
 #infoList dt,#infoList dd{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-#contentDialog{position:relative;width:min(1100px,calc(100vw - 24px));height:min(88dvh,900px);max-width:calc(100vw - 24px);max-height:88dvh;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1115;box-shadow:0 22px 75px rgba(12,22,32,.4)}
+#contentDialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:0;overflow:hidden;background:#0d1115;box-shadow:none}
 #contentDialog::backdrop{background:rgba(16,24,31,.62);backdrop-filter:blur(3px)}
-#contentHeader{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 18px;background:#fff;color:#343434}
+#contentHeader{position:relative;z-index:8;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(18px,env(safe-area-inset-left));background:#fff;color:#343434}
 #contentTitle{margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 17px/1.2 'Segoe UI',Arial,sans-serif}
-#contentClose{position:absolute;z-index:8;top:66px;right:14px;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;text-decoration:none;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 3px 12px rgba(0,0,0,.24)}
-#contentFrame{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}
-@media(max-width:520px){#contentDialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);height:86dvh;max-height:86dvh;border-radius:15px}#contentHeader{height:54px;padding:6px 8px;gap:6px}#contentTitle{font-size:14px}#contentClose{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100% - 54px)}}
+#contentClose,#contentFullscreen{position:relative;z-index:9;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:0;border-radius:999px;background:#f1f3f5;color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.14)}
+#contentActions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#contentFrame{display:block;width:100%;height:calc(100dvh - 58px);border:0;background:#0d1115}
+@media(max-width:520px){#contentDialog{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}#contentHeader{height:calc(54px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));gap:6px}#contentTitle{font-size:14px}#contentActions{gap:5px}#contentClose,#contentFullscreen{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100dvh - 54px - env(safe-area-inset-top))}}
 
 </style>
 <iframe id="main3d" title="Silivri Selimpaşa · 5+2 Satılık Villa · 3D sunum" src="../?villa=ref-067v&amp;ui=c710b1b&amp;v=cf9f3698c73484" allow="autoplay;fullscreen" allowfullscreen></iframe>
@@ -57,24 +58,24 @@
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Villa Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
 <div id="infoContent">
-<button class="infoAction videoAction" id="detailVideoLink" type="button" data-content-kind="video" data-source="" disabled aria-disabled="true"><span aria-hidden="true">▶</span> Tanıtım Videosu</button>
-<button class="infoAction detailAction" id="detailDocLink" type="button" data-content-kind="detail" data-source="" disabled aria-disabled="true"><span aria-hidden="true">▤</span> Detaylı Bilgiler</button>
-<p style="margin:6px 0 0;color:#697681;font:14px/1.45 'Segoe UI',Arial,sans-serif">Video ve detay dosyaları bu portföye eklendiğinde bağlantılar açılacak.</p>
+<button class="infoAction videoAction" id="detailVideoLink" type="button" data-content-kind="video" data-source="https://3d-ev-modeli.github.io/3d-evler/program/media/ref-067v-intro.mp4"><span aria-hidden="true">▶</span> Tanıtım Videosu</button>
+<button class="infoAction detailAction" id="detailDocLink" type="button" data-content-kind="detail" data-source="https://docs.google.com/document/d/1tfDBcqFW13PHxG7ZpwVE0JQ5gtrCdWASFGsl2Aqe2sg/edit?usp=drivesdk"><span aria-hidden="true">▤</span> Detaylı Bilgiler</button>
+
 </div></dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
-<header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><button id="contentClose" type="button">✕ Kapat</button></header>
-<video id="contentVideo" controls playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay"></iframe>
+<header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><div id="contentActions"><button id="contentFullscreen" type="button" aria-label="Tam ekranı aç">⛶ Tam Ekran</button><button id="contentClose" type="button">✕ Kapat</button></div></header>
+<video id="contentVideo" playsinline webkit-playsinline preload="metadata" hidden></video><iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
 </dialog>
 <script>
-(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),title=document.getElementById('contentTitle');
+(()=>{const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 return u.href};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';frame.title=title.textContent;frame.src=embed(raw,kind);info.close();viewer.showModal()};
-const returnToInfo=()=>{if(viewer.open)viewer.close();frame.src='about:blank';if(!info.open)info.showModal()};
-document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'){frame.src='about:blank';frame.hidden=true;video.hidden=false;video.removeAttribute('controls');video.controls=false;video.src=raw;video.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};viewer.showModal();video.play().catch(()=>{title.textContent='Videoyu başlatmak için videoya dokunun.'});return}video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true;frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()};
+const returnToInfo=()=>{if(viewer.open)viewer.close();video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true;frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()};
+document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});else viewer.classList.toggle('fullscreen-fallback')});viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
 <script>
 (()=>{
