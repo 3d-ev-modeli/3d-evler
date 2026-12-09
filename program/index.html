@@ -136,6 +136,9 @@ canvas {
 }
 
 .footer-subtitle {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   font-size: 11px;
   color: #888888;
   margin-top: 4px;
@@ -1400,7 +1403,7 @@ function modelPath(folder, name) {
       encodeURIComponent(folder) + "/" +
       encodeURIComponent(name);
 
-    return folder === "ref-024v" ? path + "?v=024v-light-r1" : path;
+    return folder === "ref-024v" ? path + "?v=024v-ground-r2" : path;
 
   }
 
