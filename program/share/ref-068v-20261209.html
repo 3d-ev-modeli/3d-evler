@@ -42,6 +42,7 @@ body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-
 @media(max-width:520px){#contentHeader{flex-basis:calc(54px + env(safe-area-inset-top));height:calc(54px + env(safe-area-inset-top));gap:6px;padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left))}#contentTitle{font-size:14px}#contentActions{gap:5px}#contentClose,#contentFullscreen{min-height:36px;padding:7px 9px;font-size:11px}}
 #coverPortrait{top:calc(clamp(138px,22vh,250px) - 28px);width:101px;height:101px;border:2px solid #999;background:#fff;box-shadow:0 7px 22px rgba(39,31,22,.30)}
 #infoOpen{position:fixed!important;z-index:20!important;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:44px;padding:7px 14px 7px 9px;gap:8px}
+body.panorama-active #coverPortrait,body.panorama-active #infoOpen{display:none!important}
 </style></head><body>
 <iframe id="main3d" title="Büyükçekmece Güzelce · Satılık 5+1 Natamam Müstakil Villa · 3D sunum" src="../?villa=ref-068v&amp;ui=c710b1b&amp;v=068v-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <img id="coverPortrait" src="../covers/068v-round.jpg" alt="068v portföy kapak fotoğrafı">
@@ -58,6 +59,9 @@ body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-
 <script>
 (()=>{
 const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
+const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null;
+function syncPanoramaVisibility(){try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
+main3d.addEventListener('load',syncPanoramaVisibility);syncPanoramaVisibility();
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
