@@ -252,7 +252,7 @@ button, .open {
 #videoDialog::backdrop { background: rgba(0,0,0,.72); }
 #videoHeader { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: #555; font-size: 13px; }
 #videoClose { margin: 0; padding: 6px 10px; font-size: 11px; background: #f2f4f5; color: #444; }
-#videoContent { width: 100%; aspect-ratio: 16 / 9; background: #111; color: white; display: grid; place-items: center; }
+#videoContent { position:relative; isolation:isolate; overflow:hidden; width:100%; aspect-ratio:16/9; background:#000; color:white; display:grid; place-items:center; }
 #videoContent video, #videoContent iframe { display: block; width: 100%; height: 100%; border: 0; }
 #videoSourceLink { display: none; }
 
@@ -1218,12 +1218,13 @@ function openVideo() {
   videoContent.replaceChildren();
   {
     const media = document.createElement(target.kind === "link" ? "iframe" : target.kind);
-    media.src = target.url;
+    if (target.kind !== "video") media.src = target.url;
     if (target.kind === "video") {
       media.controls = false;
       media.playsInline = true;
       media.preload = "metadata";
       media.setAttribute("playsinline", "");
+      media.setAttribute("webkit-playsinline", "");
       media.setAttribute("controlslist", "nofullscreen nodownload noremoteplayback");
       media.disablePictureInPicture = true;
       media.addEventListener("click", () => { if (media.paused) media.play().catch(() => {}); else media.pause(); });
@@ -1245,7 +1246,11 @@ function openVideo() {
   }
   videoDialog.showModal();
   const inlineVideo = videoContent.querySelector("video");
-  if (inlineVideo) inlineVideo.play().catch(() => {});
+  if (inlineVideo) {
+    inlineVideo.src = target.url;
+    inlineVideo.load();
+    inlineVideo.play().catch(() => {});
+  }
 }
 videoButton.addEventListener("click", openVideo);
 document.getElementById("videoClose").addEventListener("click", () => closeVideo());
