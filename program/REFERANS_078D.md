@@ -74,3 +74,11 @@
 - Villa bahçesinde çim alanının dış sınırında 068v’deki gibi zemine hacim veren, devamlı ve ölçülü bir kenar/kalınlık modellenir. 068v GLB’sinde bu, ayrı `068v_Garden_Edge_Mesh` ve `068v_Garden_Lawn_Mesh` nesneleriyle hazırlanmıştır. Yeni portföylerde sınır bütün açılardan kontrol edilir; çim düz bir levha gibi bırakılmaz ve rastgele çiçek/ağaç eklenmez. Bu geometri kaynak bahçe modelinde hazırlanır; görüntüleyici eksik bahçe geometrisini uydurmaz.
 - Maket üzerindeki 360° logo rozeti görünür ölçüsünün %80’ine indirilir (%20 küçük); tıklama alanı küçültülmez. Bu ayar WhatsApp kapak görselindeki 360° logosunu değiştirmez.
 - Bu profil ışık/gölge ve görünür yüzey karakterini standardize eder; yeni GLB’nin malzeme/UV düzeni değişirse her kat ayrı incelenir. Yeni profili kullanmak eski paylaşımları veya onaylı portföyleri kendiliğinden güncellemez.
+
+
+## 9 Aralık 2026 — 068v kapak portresi ve bilgi düğmesi
+
+- Paylaşım sayfasında, `Detaylı Bilgi` düğmesiyle dikeyde merkez hizalı dairesel portföy fotoğrafı gösterilir. 068v için görünür çap 101 px, kenarlık 2 px düz gri (`#999`) ve hafif gölge kullanılır. Yerleşim küçük ve büyük ekranlarda kenar boşluğunu korur.
+- Dairede WhatsApp paylaşım kapağının tamamı kullanılmaz; üzerindeki Ref/3D/360 logoları ve sarı başlık şeridi daire içine taşınmaz. Kaynak, masaüstü `portföy glb 360 kapak/Villa/068v/whatsapp kapak/Hazır Kapak/068v-round.jpg` içindeki temiz fotoğraftır; yayımlanan kopya `program/covers/068v-round.jpg` olarak projede tutulur. WhatsApp önizleme kapağı `program/covers/068v-cover.jpg` olarak ayrı kalır.
+- `Detaylı Bilgi` düğmesinde, metnin solunda eski portföylerdeki açık mavi zeminli dairesel `i` işareti bulunur. Düğme açıldığında `Portföy Bilgileri` kutusunda **Tanıtım Videosu** ve **Detaylı Bilgiler** seçenekleri görünür.
+- Bu görünüm 068v’nin onaylı paylaşım düzenidir; eski portföy sayfalarına geriye dönük uygulanmaz. Yeni portföylerde kopyalanacaksa portföye ait temiz kaynak fotoğraf seçilir, tam WhatsApp kapağıyla karıştırılmaz ve küçük/büyük ekranda bilgi düğmesinin görünürlüğü kontrol edilir.
