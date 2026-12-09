@@ -14,7 +14,8 @@
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-serif}
 #main3d{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
-#coverPortrait{position:fixed;z-index:4;top:clamp(138px,22vh,250px);left:clamp(16px,4vw,56px);width:62px;height:62px;border:3px solid #fff;border-radius:50%;object-fit:cover;object-position:center;box-shadow:0 5px 18px rgba(39,31,22,.28);background:#f2f4f5}
+#coverPortrait{position:fixed;z-index:4;top:calc(clamp(138px,22vh,250px) - 16px);left:clamp(16px,4vw,56px);width:80px;height:80px;border:4px solid transparent;border-radius:50%;object-fit:cover;object-position:center;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#f9fafb 0%,#8e969e 20%,#fff 42%,#a0a7ae 62%,#edf0f2 82%,#818991 100%) border-box;box-shadow:0 7px 22px rgba(39,31,22,.30),inset 0 1px 1px rgba(255,255,255,.72)
+}
 #infoOpen{position:fixed;z-index:4;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:8px 17px 8px 10px;border:1px solid rgba(49,66,81,.22);border-radius:999px;background:rgba(255,255,255,.97);color:#334454;font:600 15px/1 'Segoe UI',Arial,sans-serif;box-shadow:0 5px 18px rgba(39,31,22,.16);cursor:pointer;touch-action:manipulation}
 #infoMark{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e8f4f7;color:#147d95;font:700 19px/1 Georgia,serif}
 #infoDialog{width:min(440px,calc(100vw - 28px));max-height:min(76dvh,600px);padding:0;border:0;border-radius:22px;color:#343434;background:#fff;box-shadow:0 22px 75px rgba(12,22,32,.32)}
@@ -44,9 +45,11 @@ body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-
 #contentVideo{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;object-fit:contain;background:#0d1115}
 #contentVideo[hidden],#contentFrame[hidden]{display:none!important}
 #contentClose{pointer-events:auto!important;position:fixed!important;z-index:20!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;min-height:44px!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;color:#145e6e!important;box-shadow:0 3px 12px rgba(0,0,0,.24)!important}
+#coverPortrait{top:calc(clamp(138px,22vh,250px) - 22px);width:92px;height:92px;border:2px solid #999;background:#fff;box-shadow:0 7px 22px rgba(39,31,22,.30)}
+#infoOpen{position:fixed!important;z-index:20!important;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:44px;padding:7px 14px 7px 9px;gap:8px}
 </style></head><body>
 <iframe id="main3d" title="Büyükçekmece Güzelce · Satılık 5+1 Natamam Müstakil Villa · 3D sunum" src="../?villa=ref-068v&amp;ui=c710b1b&amp;v=068v-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
-<img id="coverPortrait" src="../covers/068v-cover.jpg" alt="068v portföy kapak fotoğrafı">
+<img id="coverPortrait" src="../covers/068v-round.jpg" alt="068v portföy kapak fotoğrafı">
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"><span id="infoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button>
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Portföy Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
