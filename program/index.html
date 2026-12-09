@@ -1403,7 +1403,7 @@ function modelPath(folder, name) {
       encodeURIComponent(folder) + "/" +
       encodeURIComponent(name);
 
-    return folder === "ref-024v" ? path + "?v=024v-ground-r5" : path;
+    return folder === "ref-024v" ? path + "?v=024v-ground-r6" : path;
 
   }
 
@@ -2537,7 +2537,7 @@ obj.renderOrder = 10;
       });
       setLighting(compareLighting ? lightingMode : (document.documentElement.classList.contains("test-066v") ? "current" : "neutral"));
       if (cleanGroundPresentation && !compareLighting && !document.documentElement.classList.contains("test-066v")) {
-        hemisphereLight.intensity = 1.35;
+        hemisphereLight.intensity = 1.8;
       }
 
       status.hidden = true;
