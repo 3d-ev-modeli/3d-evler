@@ -77,17 +77,5 @@ const openContent=button=>{const raw=button.dataset.source||'',kind=button.datas
 const returnToInfo=()=>{if(viewer.open)viewer.close();video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true;frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});else viewer.classList.toggle('fullscreen-fallback')});viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
-<script>
-(()=>{
-  const modelFrame=document.getElementById('main3d');
-  const hide360Subtitle=()=>{
-    try{
-      const subtitle=modelFrame.contentDocument?.querySelector('.footer-subtitle');
-      if(subtitle) subtitle.style.display='none';
-    }catch{}
-  };
-  modelFrame.addEventListener('load',hide360Subtitle);
-  hide360Subtitle();
-})();
-</script>
+
 </body></html>
