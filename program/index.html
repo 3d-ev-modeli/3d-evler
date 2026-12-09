@@ -1403,7 +1403,7 @@ function modelPath(folder, name) {
       encodeURIComponent(folder) + "/" +
       encodeURIComponent(name);
 
-    return folder === "ref-024v" ? path + "?v=024v-ground-r4" : path;
+    return folder === "ref-024v" ? path + "?v=024v-ground-r5" : path;
 
   }
 
@@ -2463,20 +2463,41 @@ obj.renderOrder = 10;
 });
 
 
-      const box = new THREE.Box3()
-        .setFromObject(model);
+      const cleanGroundPresentation = folder === "ref-024v" && floorRank(name) === 1;
+      const portfolioBounds = new THREE.Box3().setFromObject(model);
+      const portfolioCenter = portfolioBounds.getCenter(new THREE.Vector3());
+      const portfolioSize = portfolioBounds.getSize(new THREE.Vector3());
 
-      const center = box.getCenter(
-        new THREE.Vector3()
-      );
+      let box = portfolioBounds;
+      if (cleanGroundPresentation) {
+        // 024v's ground GLB includes a V7 garden that overwhelms the floor plan
+        // in the viewer. Hide only those presentation extras and fit the camera
+        // to the visible house, while keeping the original model origin so the
+        // already placed photo markers and entrance arrow stay in place.
+        model.traverse(object => {
+          if (object.name.startsWith("V6_") || object.name.startsWith("V7_")) {
+            object.visible = false;
+          }
+        });
+        model.updateWorldMatrix(true, true);
+        box = new THREE.Box3();
+        model.traverse(object => {
+          if (!object.isMesh || !object.visible || !object.geometry) return;
+          if (!object.geometry.boundingBox) object.geometry.computeBoundingBox();
+          if (object.geometry.boundingBox) {
+            box.union(object.geometry.boundingBox.clone().applyMatrix4(object.matrixWorld));
+          }
+        });
+      }
 
-      const size = box.getSize(
-        new THREE.Vector3()
-      );
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
 
-      model.position.x -= center.x;
-      model.position.z -= center.z;
-      model.position.y -= box.min.y;
+      const modelOrigin = cleanGroundPresentation ? portfolioCenter : center;
+      const modelFloor = cleanGroundPresentation ? portfolioBounds.min.y : box.min.y;
+      model.position.x -= modelOrigin.x;
+      model.position.z -= modelOrigin.z;
+      model.position.y -= modelFloor;
 
       model.position.y += 0.01;
 
@@ -2499,7 +2520,7 @@ obj.renderOrder = 10;
         });
       }
       applyPlatformStyle(folder, name);
-      setupModelFeatures(folder, name, size);
+      setupModelFeatures(folder, name, cleanGroundPresentation ? portfolioSize : size);
       currentModel = model;
       modelHasLights = false;
       model.traverse(object => {
@@ -2515,6 +2536,9 @@ obj.renderOrder = 10;
         }
       });
       setLighting(compareLighting ? lightingMode : (document.documentElement.classList.contains("test-066v") ? "current" : "neutral"));
+      if (cleanGroundPresentation && !compareLighting && !document.documentElement.classList.contains("test-066v")) {
+        hemisphereLight.intensity = 1.35;
+      }
 
       status.hidden = true;
 
@@ -2554,14 +2578,15 @@ obj.renderOrder = 10;
 
       const h = baseDistance / Math.SQRT2;
 
-      controls.target.set(
-        0, size.y / 2, 0
-      );
+      const fitTarget = cleanGroundPresentation
+        ? center.clone().add(model.position)
+        : new THREE.Vector3(0, size.y / 2, 0);
+      controls.target.copy(fitTarget);
 
       camera.position.set(
-        0,
-        size.y / 2 + h,
-        h
+        fitTarget.x,
+        fitTarget.y + h,
+        fitTarget.z + h
       );
 
       controls.minDistance = d * 0.15;
