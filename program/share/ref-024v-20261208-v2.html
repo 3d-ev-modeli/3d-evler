@@ -54,8 +54,12 @@
 #contentVideo[hidden]{display:none}
 @media(max-width:520px){#contentDialog{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0}#contentHeader{height:calc(54px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));gap:6px}#contentTitle{font-size:14px}#contentActions{gap:5px}#contentClose,#contentFullscreen{min-height:36px;padding:7px 9px;font-size:11px}#contentFrame,#contentVideo{height:calc(100dvh - 54px - env(safe-area-inset-top))}}
 
+#coverPortrait{position:fixed;z-index:4;top:calc(clamp(138px,22vh,250px) - 28px);left:clamp(16px,4vw,56px);width:101px;height:101px;border:2px solid #999;border-radius:50%;object-fit:cover;object-position:center;background:#fff;box-shadow:0 7px 22px rgba(39,31,22,.30);pointer-events:none}
+@media(max-width:520px){#coverPortrait{top:calc(clamp(130px,19vh,195px) - 28px);left:12px}}
+body.panorama-active #coverPortrait{display:none!important}
 </style>
 <iframe id="main3d" title="Beylikdüzü Dereağzı · Satılık 5+1 Villa · 3D sunum" src="../?villa=ref-024v&amp;ui=c710b1b&amp;v=024v-light-r9" allow="autoplay;fullscreen" allowfullscreen></iframe>
+<img id="coverPortrait" src="../covers/024v-068-round.jpg" alt="024v portföy fotoğrafı">
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"><span id="infoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button>
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Villa Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
@@ -81,4 +85,4 @@ const returnToInfo=()=>{if(viewer.open)viewer.close();clearVideo();frame.src='ab
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());document.getElementById('infoClose').addEventListener('click',()=>info.close());document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));document.getElementById('contentClose').addEventListener('click',returnToInfo);document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});else viewer.classList.toggle('fullscreen-fallback')});viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});info.addEventListener('click',event=>{if(event.target===info)info.close()})})();
 </script>
 
-</body></html>
+<script id="roundPortraitSync">(()=>{const frame=document.querySelector('#main3d,iframe');if(!frame)return;let watcher=null,observed=null;function bind(){try{const doc=frame.contentDocument;if(!doc?.body)return;if(doc===observed)return;watcher?.disconnect();observed=doc;const sync=()=>{const pano=doc.getElementById('panoOverlay');const active=!!doc.querySelector('dialog[open]')||!!(pano&&!pano.hidden);document.body.classList.toggle('panorama-active',active)};sync();watcher=new MutationObserver(sync);watcher.observe(doc.body,{subtree:true,attributes:true,attributeFilter:['hidden','open']})}catch{document.body.classList.remove('panorama-active')}}frame.addEventListener('load',bind);bind()})();</script></body></html>
