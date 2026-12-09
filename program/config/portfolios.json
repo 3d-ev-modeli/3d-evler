@@ -1119,6 +1119,204 @@
       ],
       "coverImage": "./covers/024v-cover-v1.jpg",
       "sharePath": "./share/ref-024v-20261208-v2.html"
+    },
+    "ref-068v": {
+      "ref": "068v",
+      "location": "Büyükçekmece - Güzelce",
+      "details": "Satılık 5+1 Natamam Müstakil Villa",
+      "localPortfolioId": "local-068v-20261209",
+      "floors": {
+        "bodrum.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "zemin.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "068v-zemin-01",
+              "sourceName": "IMG_20261209_121602_00_001.jpg",
+              "title": "Zemin Kat · Fotoğraf 1",
+              "url": "./360/068v/zemin/068v-zemin-01.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-01-thumb.jpg"
+            },
+            {
+              "id": "068v-zemin-02",
+              "sourceName": "IMG_20261209_121618_00_002.jpg",
+              "title": "Zemin Kat · Fotoğraf 2",
+              "url": "./360/068v/zemin/068v-zemin-02.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-02-thumb.jpg"
+            },
+            {
+              "id": "068v-zemin-03",
+              "sourceName": "IMG_20261209_121637_00_003.jpg",
+              "title": "Zemin Kat · Fotoğraf 3",
+              "url": "./360/068v/zemin/068v-zemin-03.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-03-thumb.jpg"
+            },
+            {
+              "id": "068v-zemin-04",
+              "sourceName": "IMG_20261209_121654_00_004.jpg",
+              "title": "Zemin Kat · Fotoğraf 4",
+              "url": "./360/068v/zemin/068v-zemin-04.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-04-thumb.jpg"
+            },
+            {
+              "id": "068v-zemin-05",
+              "sourceName": "IMG_20261209_122407_00_008.jpg",
+              "title": "Zemin Kat · Fotoğraf 5",
+              "url": "./360/068v/zemin/068v-zemin-05.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-05-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "068v-zemin-01",
+              "title": "Zemin Kat · Fotoğraf 1",
+              "url": "./360/068v/zemin/068v-zemin-01.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-01-thumb.jpg",
+              "position": [
+                -0.11144941041317181,
+                0.025512945948724115,
+                -0.07865120783338339
+              ]
+            },
+            {
+              "driveFileId": "068v-zemin-02",
+              "title": "Zemin Kat · Fotoğraf 2",
+              "url": "./360/068v/zemin/068v-zemin-02.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-02-thumb.jpg",
+              "position": [
+                -0.2448339131780968,
+                0.02551669258356564,
+                -0.19156664141454427
+              ]
+            },
+            {
+              "driveFileId": "068v-zemin-03",
+              "title": "Zemin Kat · Fotoğraf 3",
+              "url": "./360/068v/zemin/068v-zemin-03.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-03-thumb.jpg",
+              "position": [
+                0.1551492209697261,
+                0.02550919902882642,
+                0.047434456179734796
+              ]
+            },
+            {
+              "driveFileId": "068v-zemin-04",
+              "title": "Zemin Kat · Fotoğraf 4",
+              "url": "./360/068v/zemin/068v-zemin-04.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-04-thumb.jpg",
+              "position": [
+                0.1604789683253927,
+                0.0255091886276187,
+                0.18730484946536924
+              ]
+            },
+            {
+              "driveFileId": "068v-zemin-05",
+              "title": "Zemin Kat · Fotoğraf 5",
+              "url": "./360/068v/zemin/068v-zemin-05.jpg",
+              "thumbnailUrl": "./360/068v/zemin/068v-zemin-05-thumb.jpg",
+              "position": [
+                0.4229644538027916,
+                0.017999993860721583,
+                -0.4867904461688126
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.366908544671196,
+              0.02089984351104462,
+              -0.09983303833629766
+            ],
+            "direction": [
+              -0.9998476951563913,
+              0,
+              -0.017452406437283498
+            ],
+            "length": 0.10194828195570366,
+            "moveAmount": 0.012233793834684438
+          },
+          "stairArrows": []
+        },
+        "1-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "068v-1-kat-01",
+              "sourceName": "IMG_20261209_121735_00_005.jpg",
+              "title": "1. Kat · Fotoğraf 1",
+              "url": "./360/068v/1-kat/068v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-01-thumb.jpg"
+            },
+            {
+              "id": "068v-1-kat-02",
+              "sourceName": "IMG_20261209_121751_00_006.jpg",
+              "title": "1. Kat · Fotoğraf 2",
+              "url": "./360/068v/1-kat/068v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-02-thumb.jpg"
+            },
+            {
+              "id": "068v-1-kat-03",
+              "sourceName": "IMG_20261209_121812_00_007.jpg",
+              "title": "1. Kat · Fotoğraf 3",
+              "url": "./360/068v/1-kat/068v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-03-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "068v-1-kat-01",
+              "title": "1. Kat · Fotoğraf 1",
+              "url": "./360/068v/1-kat/068v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-01-thumb.jpg",
+              "position": [
+                -0.08700679297978042,
+                0.01736289580304183,
+                -0.16001212608703255
+              ]
+            },
+            {
+              "driveFileId": "068v-1-kat-02",
+              "title": "1. Kat · Fotoğraf 2",
+              "url": "./360/068v/1-kat/068v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-02-thumb.jpg",
+              "position": [
+                -0.22798138937578596,
+                0.022362908755090356,
+                -0.15648035043478858
+              ]
+            },
+            {
+              "driveFileId": "068v-1-kat-03",
+              "title": "1. Kat · Fotoğraf 3",
+              "url": "./360/068v/1-kat/068v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/068v/1-kat/068v-1-kat-03-thumb.jpg",
+              "position": [
+                -0.1494939303027323,
+                0.017362910803370706,
+                0.04331174709530787
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "bodrum.glb",
+        "zemin.glb",
+        "1-kat.glb"
+      ],
+      "coverImage": "./covers/068v-cover.jpg",
+      "sharePath": "./share/ref-068v-20261209.html",
+      "presentation": {
+        "cameraScale": 0.65,
+        "preset": "soft-sun-plaster-v1"
+      }
     }
   }
 }

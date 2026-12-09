@@ -327,6 +327,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     for name, spec in list(villas.items()) + list(config["models"].items()):
         if str(spec.get("ref", "")) == ref and name != folder_name:
             raise ImportError_("Bu Ref başka bir kayıt tarafından kullanılıyor.")
+    is_new_portfolio = folder_name not in villas
     previous = villas.get(folder_name, {})
     if previous.get("driveFolderId") not in (None, fid):
         raise ImportError_("Bu Ref farklı bir Drive klasörüne bağlı; kaynak eşleşmesini kontrol edin.")
@@ -339,6 +340,10 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     pending, warnings = {}, []
     children = drive.children(fid)
     modern = next((f for f in children if f["mimeType"] == FOLDER and normalize(f["name"]) == "09-glb"), None)
+    if modern and is_new_portfolio:
+        # Give newly imported modern portfolios the user-approved 068v
+        # sun/shadow, plaster, and 360-badge presentation preset.
+        record["presentation"] = {"preset": "soft-sun-plaster-v1"}
     legacy_children = children
     if modern:
         nested = drive.children(modern["id"])

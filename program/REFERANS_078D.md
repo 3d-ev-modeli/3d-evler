@@ -64,3 +64,13 @@
 - Bilgi düğmesinin görünürlüğünde JavaScript `hidden` durumu ve CSS `display` kuralları birlikte değerlendirilir.
 - Duvar titremesi, 5DPlan'ın bildirdiği üzere duvar köşelerinde üst üste gelen yüzeylerden kaynaklanır. Kaynak model güncellendikten sonra GLB yeniden dışa aktarılır ve duvar birleşimleri kontrol edilir.
 - Kat zeminlerindeki parlama ayrı sorundur; duvar geometrisinin düzeldiği bilgisi zemin yansımalarının da düzeldiğini kanıtlamaz. Roughness, doku/UV ve ışık bodrum, zemin ve üst katlarda ayrı karşılaştırılır.
+
+
+## 9 Aralık 2026 — onaylı yumuşak güneş ve sıva profili
+
+- 068v’de kullanıcı tarafından onaylanan `soft-sun-plaster-v1` profili yeni modern portföy aktarımlarında başlangıç görünüşü olarak uygulanır. Mevcut portföy kayıtlarına geriye dönük eklenmez.
+- Güneş/gölge değerleri: current lighting, gerçek zamanlı gölge açık, hemisphere 1.25, key 2.0, fill 0.35, shadow intensity 0.45, shadow radius 4. Bu radius 068v’de beğenilen gölgeleri bir miktar daha yumuşatır.
+- Sıva yüzey değerleri: `PaintedPlaster017` için malzeme rengi 1.05, normal haritası 3, doku kontrastı 1.7, bump 0.03. Malzeme adı yeni GLB’de farklıysa profil kendiliğinden başka materyali tahmin edip değiştirmez; duvar materyali eşleştirilip görsel olarak doğrulanır.
+- Villa bahçesinde çim alanının dış sınırında 068v’deki gibi zemine hacim veren, devamlı ve ölçülü bir kenar/kalınlık modellenir. 068v GLB’sinde bu, ayrı `068v_Garden_Edge_Mesh` ve `068v_Garden_Lawn_Mesh` nesneleriyle hazırlanmıştır. Yeni portföylerde sınır bütün açılardan kontrol edilir; çim düz bir levha gibi bırakılmaz ve rastgele çiçek/ağaç eklenmez. Bu geometri kaynak bahçe modelinde hazırlanır; görüntüleyici eksik bahçe geometrisini uydurmaz.
+- Maket üzerindeki 360° logo rozeti görünür ölçüsünün %80’ine indirilir (%20 küçük); tıklama alanı küçültülmez. Bu ayar WhatsApp kapak görselindeki 360° logosunu değiştirmez.
+- Bu profil ışık/gölge ve görünür yüzey karakterini standardize eder; yeni GLB’nin malzeme/UV düzeni değişirse her kat ayrı incelenir. Yeni profili kullanmak eski paylaşımları veya onaylı portföyleri kendiliğinden güncellemez.

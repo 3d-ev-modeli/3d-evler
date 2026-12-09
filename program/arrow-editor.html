@@ -951,10 +951,17 @@ async function start(){
   PANORAMA_STORAGE_KEY = "3d-ev-panorama-editor-v1:" + folder;
   document.getElementById("backLink").href = "./?villa=" + encodeURIComponent(folder);
   try {
-    const response = await fetch("https://api.github.com/repos/3d-ev-modeli/3d-evler/contents/program/" + encodeURIComponent(folder) + "?ref=main");
-    if (!response.ok) throw new Error("Kat listesi alınamadı.");
-    const files = await response.json();
-    floorNames = files.filter(item => item.type === "file" && /\.glb$/i.test(item.name)).map(item => item.name).sort((a,b) => a.localeCompare(b,"tr",{numeric:true}));
+    // The portfolio config is also the local source of truth for active floor files.
+    // Prefer it so the editor works offline and does not depend on GitHub's API.
+    floorNames = Array.isArray(appConfig.villas[folder].activeFloors)
+      ? [...appConfig.villas[folder].activeFloors]
+      : [];
+    if (!floorNames.length) {
+      const response = await fetch("https://api.github.com/repos/3d-ev-modeli/3d-evler/contents/program/" + encodeURIComponent(folder) + "?ref=main");
+      if (!response.ok) throw new Error("Kat listesi alınamadı.");
+      const files = await response.json();
+      floorNames = files.filter(item => item.type === "file" && /\.glb$/i.test(item.name)).map(item => item.name).sort((a,b) => a.localeCompare(b,"tr",{numeric:true}));
+    }
     floorSelect.replaceChildren(...floorNames.map(name => {
       const option = document.createElement("option");
       option.value = name;

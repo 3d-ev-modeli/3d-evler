@@ -735,6 +735,30 @@ async function loadAppConfig() {
   }
 }
 
+const PRESENTATION_PRESETS = Object.freeze({
+  "soft-sun-plaster-v1": Object.freeze({
+    lightingMode: "current",
+    enableShadows: true,
+    hemisphereIntensity: 1.25,
+    keyLightIntensity: 2.0,
+    fillLightIntensity: 0.35,
+    shadowIntensity: 0.45,
+    shadowRadius: 4,
+    wallMaterialNames: ["PaintedPlaster017"],
+    wallMaterialBoost: 1.05,
+    wallNormalBoost: 3,
+    wallTextureContrast: 1.7,
+    wallBumpScale: 0.03,
+    panoramaBadgeScale: 0.8
+  })
+});
+
+function resolvePresentation(config) {
+  const presentation = config?.presentation || {};
+  const preset = PRESENTATION_PRESETS[presentation.preset] || {};
+  return { ...preset, ...presentation };
+}
+
 function getPortfolioConfig(folder, name) {
   const base = folder
     ? (appConfig.villas?.[folder] || {})
@@ -1241,13 +1265,32 @@ const lightingControl = document.getElementById("lightingComparison");
 let lightingMode = "current";
 let hemisphereLight, keyLight, fillLight;
 let modelHasLights = false;
+let activePresentation = {};
 
 function setLighting(mode) {
   lightingMode = mode === "neutral" ? "neutral" : "current";
   if (!hemisphereLight) return;
   const neutral = lightingMode === "neutral";
   hemisphereLight.visible = !neutral || !modelHasLights;
-  hemisphereLight.intensity = neutral ? 1 : 1.8;
+  hemisphereLight.intensity = neutral
+    ? 1
+    : (Number.isFinite(activePresentation.hemisphereIntensity)
+      ? THREE.MathUtils.clamp(activePresentation.hemisphereIntensity, 0.5, 2.5)
+      : 1.8);
+  keyLight.intensity = Number.isFinite(activePresentation.keyLightIntensity)
+    ? THREE.MathUtils.clamp(activePresentation.keyLightIntensity, 1, 4)
+    : 2;
+  fillLight.intensity = Number.isFinite(activePresentation.fillLightIntensity)
+    ? THREE.MathUtils.clamp(activePresentation.fillLightIntensity, 0, 1)
+    : 0.5;
+  if (Number.isFinite(activePresentation.shadowIntensity)) {
+    keyLight.shadow.intensity = THREE.MathUtils.clamp(activePresentation.shadowIntensity, 0.2, 1);
+  } else {
+    keyLight.shadow.intensity = 0.55;
+  }
+  keyLight.shadow.radius = Number.isFinite(activePresentation.shadowRadius)
+    ? THREE.MathUtils.clamp(activePresentation.shadowRadius, 1, 6)
+    : 1;
   hemisphereLight.groundColor.set(neutral ? 0xffffff : 0xaaaaaa);
   keyLight.visible = !neutral;
   fillLight.visible = !neutral;
@@ -1797,6 +1840,10 @@ function setupModelFeatures(folder, name, size) {
   animatedArrows = [];
 
   const cfg = getPortfolioConfig(folder, name);
+  const presentation = resolvePresentation(cfg);
+  const panoramaBadgeScale = Number.isFinite(presentation.panoramaBadgeScale)
+    ? THREE.MathUtils.clamp(presentation.panoramaBadgeScale, 0.5, 1.2)
+    : 1;
   const panoramas = Array.isArray(cfg.panoramas) ? cfg.panoramas : [];
   panoramaButtons.replaceChildren();
   panoramas.forEach((pano, index) => {
@@ -1823,7 +1870,7 @@ function setupModelFeatures(folder, name, size) {
       marker.add(hitTarget);
 
       const badge = new THREE.Mesh(
-        new THREE.PlaneGeometry(radius * 1.45, radius * 0.725),
+        new THREE.PlaneGeometry(radius * 1.45 * panoramaBadgeScale, radius * 0.725 * panoramaBadgeScale),
         new THREE.MeshBasicMaterial({
           map: createPanoramaBadgeTexture(),
           transparent: true,
@@ -2464,6 +2511,8 @@ obj.renderOrder = 10;
 
 
       const brightGroundPresentation = folder === "ref-024v" && floorRank(name) === 1;
+      const presentation = resolvePresentation(getPortfolioConfig(folder, name));
+      activePresentation = presentation;
       const portfolioBounds = new THREE.Box3().setFromObject(model);
       const portfolioCenter = portfolioBounds.getCenter(new THREE.Vector3());
       const portfolioSize = portfolioBounds.getSize(new THREE.Vector3());
@@ -2471,11 +2520,96 @@ obj.renderOrder = 10;
       const center = portfolioCenter;
       const size = portfolioSize;
 
+      // Keep real-time shadows opt-in per portfolio. 068v needs stronger wall
+      // definition; all existing portfolios keep the renderer's prior setting.
+      renderer.shadowMap.enabled = presentation.enableShadows === true;
+      if (renderer.shadowMap.enabled && keyLight) {
+        const shadowExtent = Math.max(size.x, size.y, size.z, 1) * 1.25;
+        keyLight.shadow.camera.left = -shadowExtent;
+        keyLight.shadow.camera.right = shadowExtent;
+        keyLight.shadow.camera.top = shadowExtent;
+        keyLight.shadow.camera.bottom = -shadowExtent;
+        keyLight.shadow.camera.near = 0.1;
+        keyLight.shadow.camera.far = keyLight.position.length() + shadowExtent * 3;
+        keyLight.shadow.camera.updateProjectionMatrix();
+      }
+
       model.position.x -= center.x;
       model.position.z -= center.z;
       model.position.y -= portfolioBounds.min.y;
 
       model.position.y += 0.01;
+
+      const wallMaterialBoost = Number.isFinite(presentation.wallMaterialBoost)
+        ? THREE.MathUtils.clamp(presentation.wallMaterialBoost, 1, 1.6)
+        : 1;
+      const wallNormalBoost = Number.isFinite(presentation.wallNormalBoost)
+        ? THREE.MathUtils.clamp(presentation.wallNormalBoost, 1, 3)
+        : 1;
+      const wallTextureContrast = Number.isFinite(presentation.wallTextureContrast)
+        ? THREE.MathUtils.clamp(presentation.wallTextureContrast, 1, 1.8)
+        : 1;
+      const wallBumpScale = Number.isFinite(presentation.wallBumpScale)
+        ? THREE.MathUtils.clamp(presentation.wallBumpScale, 0, 0.04)
+        : 0;
+      if (wallMaterialBoost > 1 || wallNormalBoost > 1 || wallTextureContrast > 1 || wallBumpScale > 0) {
+        const adjustedMaterials = new Map();
+        const adjustedTextures = new Map();
+        model.traverse(object => {
+          if (!object.isMesh || !object.material) return;
+          const list = Array.isArray(object.material) ? object.material : [object.material];
+          const adjusted = list.map(material => {
+            if (!material || !presentation.wallMaterialNames?.includes(material.name)) return material;
+            if (!adjustedMaterials.has(material)) {
+              const copy = material.clone();
+              if (copy.color) copy.color.multiplyScalar(wallMaterialBoost);
+              if (copy.normalScale) copy.normalScale.multiplyScalar(wallNormalBoost);
+              if (wallTextureContrast > 1 && copy.map?.image) {
+                const sourceTexture = copy.map;
+                if (!adjustedTextures.has(sourceTexture)) {
+                  const sourceImage = sourceTexture.image;
+                  const canvas = document.createElement("canvas");
+                  canvas.width = sourceImage.naturalWidth || sourceImage.width;
+                  canvas.height = sourceImage.naturalHeight || sourceImage.height;
+                  const context = canvas.getContext("2d", { willReadFrequently: true });
+                  if (context && canvas.width && canvas.height) {
+                    context.drawImage(sourceImage, 0, 0, canvas.width, canvas.height);
+                    const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+                    for (let i = 0; i < pixels.data.length; i += 4) {
+                      for (let channel = 0; channel < 3; channel++) {
+                        pixels.data[i + channel] = THREE.MathUtils.clamp(
+                          (pixels.data[i + channel] - 128) * wallTextureContrast + 128,
+                          0,
+                          255
+                        );
+                      }
+                    }
+                    context.putImageData(pixels, 0, 0);
+                    const contrastTexture = new THREE.CanvasTexture(canvas);
+                    contrastTexture.copy(sourceTexture);
+                    contrastTexture.image = canvas;
+                    contrastTexture.needsUpdate = true;
+                    adjustedTextures.set(sourceTexture, contrastTexture);
+                  } else {
+                    adjustedTextures.set(sourceTexture, sourceTexture);
+                  }
+                }
+                copy.map = adjustedTextures.get(sourceTexture);
+              }
+              if (wallBumpScale > 0 && copy.map) {
+                copy.bumpMap = copy.map.clone();
+                copy.bumpMap.colorSpace = THREE.NoColorSpace;
+                copy.bumpScale = wallBumpScale;
+              }
+              adjustedMaterials.set(material, copy);
+            }
+            return adjustedMaterials.get(material);
+          });
+          if (adjusted.some((material, index) => material !== list[index])) {
+            object.material = Array.isArray(object.material) ? adjusted : adjusted[0];
+          }
+        });
+      }
 
       scene.add(model);
       // 066v test: only the baked floor slabs on the basement and 2nd floor
@@ -2511,7 +2645,7 @@ obj.renderOrder = 10;
           if (object.groundColor) object.groundColor.set(0xffffff);
         }
       });
-      setLighting(compareLighting ? lightingMode : (document.documentElement.classList.contains("test-066v") ? "current" : "neutral"));
+      setLighting(compareLighting ? lightingMode : (document.documentElement.classList.contains("test-066v") ? "current" : (presentation.lightingMode || "neutral")));
       if (brightGroundPresentation && !compareLighting && !document.documentElement.classList.contains("test-066v")) {
         hemisphereLight.intensity = 1.8;
       }
@@ -2543,14 +2677,14 @@ obj.renderOrder = 10;
         horizontalFov
       );
 
-      baseDistance = Math.max(
-
+      const defaultBaseDistance = Math.max(
         d * 1.6 * Math.SQRT2 * fit,
-
-        radius /
-        Math.sin(limitingFov / 2) * 1.15
-
+        radius / Math.sin(limitingFov / 2) * 1.15
       );
+      const cameraScale = Number.isFinite(presentation.cameraScale)
+        ? THREE.MathUtils.clamp(presentation.cameraScale, 0.45, 1.25)
+        : 1;
+      baseDistance = defaultBaseDistance * cameraScale;
 
       const h = baseDistance / Math.SQRT2;
 
