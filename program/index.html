@@ -1763,6 +1763,9 @@ function createPanoramaBadgeTexture(){
   return texture;
 }
 
+const ENTRANCE_ARROW_COLOR = 0xff4a24; // #FF4A24, approved entrance arrow orange-red
+const STAIR_ARROW_COLOR = 0x19a45b; // #19A45B, stair arrow green
+
 function addArrow(spec, color, modelSize) {
   if (!spec || !Array.isArray(spec.position) || spec.position.length !== 3 ||
       !Array.isArray(spec.direction) || spec.direction.length !== 3) return;
@@ -1799,8 +1802,8 @@ function addArrow(spec, color, modelSize) {
     roughness: 0.43,
     metalness: 0.025,
     emissive: color,
-    emissiveIntensity: color === 0xff4a24 ? 0.75 : 0.025,
-    toneMapped: color !== 0xff4a24,
+    emissiveIntensity: color === ENTRANCE_ARROW_COLOR ? 0.75 : 0.025,
+    toneMapped: color !== ENTRANCE_ARROW_COLOR,
     side: THREE.DoubleSide,
     depthTest: true,
     depthWrite: true
@@ -1819,7 +1822,7 @@ function addArrow(spec, color, modelSize) {
   arrow.userData.moveDirection = direction.clone();
   arrow.userData.moveAmount = Math.max(Number(spec.moveAmount) || 0, length * 0.12);
   arrow.castShadow = true;
-  arrow.receiveShadow = color !== 0xff4a24;
+  arrow.receiveShadow = color !== ENTRANCE_ARROW_COLOR;
   featureGroup.add(arrow);
   animatedArrows.push(arrow);
 }
@@ -1901,9 +1904,9 @@ function setupModelFeatures(folder, name, size) {
   });
   panoramaButtons.hidden = panoramaButtons.childElementCount === 0;
 
-  if (cfg.entranceArrow) addArrow(cfg.entranceArrow, 0xff4a24, size.length());
+  if (cfg.entranceArrow) addArrow(cfg.entranceArrow, ENTRANCE_ARROW_COLOR, size.length());
   if (Array.isArray(cfg.stairArrows)) {
-    cfg.stairArrows.forEach(spec => addArrow(spec, 0x19a45b, size.length()));
+    cfg.stairArrows.forEach(spec => addArrow(spec, STAIR_ARROW_COLOR, size.length()));
   }
 }
 
