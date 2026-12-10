@@ -43,6 +43,7 @@ body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-
 #coverPortrait{top:calc(clamp(138px,22vh,250px) - 28px);width:101px;height:101px;border:2px solid #999;background:#fff;box-shadow:0 7px 22px rgba(39,31,22,.30)}
 #infoOpen{position:fixed!important;z-index:20!important;top:clamp(138px,22vh,250px);right:clamp(16px,4vw,56px);display:inline-flex!important;visibility:visible!important;opacity:1!important;min-height:44px;padding:7px 14px 7px 9px;gap:8px}
 body.panorama-active #coverPortrait,body.panorama-active #infoOpen{display:none!important}
+body.video-active #coverPortrait,body.video-active #infoOpen{display:none!important}
 </style></head><body>
 <iframe id="main3d" title="BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 2 · Satılık 3+1 Daire · 3D sunum" src="../?villa=ref-080d&amp;ui=c710b1b&amp;v=080d-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
 <img id="coverPortrait" src="../covers/080d-cover.jpg" alt="080d portföy kapak fotoğrafı">
@@ -72,14 +73,14 @@ if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\
 if(kind==='detail'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 return u.href};
 const clearVideo=()=>{video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true};
-const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'&&/\.mp4(?:$|[?#])/i.test(raw)){frame.src='about:blank';frame.hidden=true;video.controls=false;video.removeAttribute('controls');video.src=raw;video.hidden=false;video.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};viewer.showModal();video.play().catch(()=>{title.textContent='Videoyu başlatmak için videoya dokunun.'});return}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()};
+const openContent=button=>{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';document.body.classList.toggle('video-active',kind==='video');info.close();if(kind==='video'&&/\.mp4(?:$|[?#])/i.test(raw)){frame.src='about:blank';frame.hidden=true;video.controls=false;video.removeAttribute('controls');video.src=raw;video.hidden=false;video.onclick=()=>{if(video.paused)video.play().catch(()=>{});else video.pause()};viewer.showModal();video.play().catch(()=>{title.textContent='Videoyu başlatmak için videoya dokunun.'});return}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()};
 const returnToInfo=()=>{if(viewer.open)viewer.close();clearVideo();frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
 document.getElementById('infoClose').addEventListener('click',()=>info.close());
 document.querySelectorAll('[data-content-kind]').forEach(button=>button.addEventListener('click',()=>openContent(button)));
 document.getElementById('contentClose').addEventListener('click',returnToInfo);
 document.getElementById('contentFullscreen').addEventListener('click',()=>{if(viewer.requestFullscreen)viewer.requestFullscreen().catch(()=>{});});
-viewer.addEventListener('close',clearVideo);
+viewer.addEventListener('close',()=>{clearVideo();document.body.classList.remove('video-active')});
 viewer.addEventListener('cancel',event=>{event.preventDefault();returnToInfo()});
 viewer.addEventListener('click',event=>{if(event.target===viewer)returnToInfo()});
 info.addEventListener('click',event=>{if(event.target===info)info.close()});
