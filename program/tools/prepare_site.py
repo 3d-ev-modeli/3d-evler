@@ -115,4 +115,64 @@ def ignore_files(directory, names):
 
 shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
                 ignore=ignore_files)
+
+# Build the 080d WhatsApp cover from its existing photo. Keep the source photo
+# untouched; add only the same Ref, 360° and 3D badges used on prior cards.
+from PIL import Image, ImageDraw, ImageFont
+
+cover_source = site / "program" / "covers" / "080d-round.jpg"
+cover_output = site / "program" / "covers" / "080d-cover.jpg"
+if not cover_source.is_file():
+    raise RuntimeError("080d WhatsApp kapağı için kaynak fotoğraf bulunamadı.")
+
+font_candidates = [
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
+    "DejaVuSans-Bold.ttf",
+]
+font_path = next((candidate for candidate in font_candidates if Path(candidate).is_file()), None)
+
+def badge_font(size):
+    if font_path:
+        return ImageFont.truetype(font_path, size=size)
+    return ImageFont.load_default(size=size)
+
+with Image.open(cover_source) as source_image:
+    image = source_image.convert("RGB")
+    width, height = image.size
+    target_height = round(width * 2 / 3)
+    if height > target_height:
+        top = (height - target_height) // 2
+        image = image.crop((0, top, width, top + target_height))
+    else:
+        target_width = round(height * 3 / 2)
+        left = max(0, (width - target_width) // 2)
+        image = image.crop((left, 0, left + target_width, height))
+    image = image.resize((1200, 800), Image.Resampling.LANCZOS)
+
+draw = ImageDraw.Draw(image)
+ref_box = (44, 32, 264, 102)
+draw.rounded_rectangle(ref_box, radius=18, fill=(194, 22, 38))
+draw.text(
+    ((ref_box[0] + ref_box[2]) // 2, (ref_box[1] + ref_box[3]) // 2),
+    "Ref: 080d", font=badge_font(34), fill=(255, 255, 255), anchor="mm",
+)
+
+badge_y = 700
+badge_h = 62
+blue_box = (914, badge_y, 1054, badge_y + badge_h)
+yellow_box = (1068, badge_y, 1160, badge_y + badge_h)
+draw.rounded_rectangle(blue_box, radius=25, fill=(0, 160, 229), outline=(13, 105, 170), width=4)
+draw.rounded_rectangle(yellow_box, radius=18, fill=(255, 204, 0), outline=(228, 165, 0), width=2)
+draw.text(
+    ((blue_box[0] + blue_box[2]) // 2, (blue_box[1] + blue_box[3]) // 2),
+    "360°", font=badge_font(31), fill=(255, 255, 255), anchor="mm",
+)
+draw.text(
+    ((yellow_box[0] + yellow_box[2]) // 2, (yellow_box[1] + yellow_box[3]) // 2),
+    "3D", font=badge_font(30), fill=(24, 24, 24), anchor="mm",
+)
+image.save(cover_output, format="JPEG", quality=84, optimize=True, progressive=True)
+print(f"080d WhatsApp kapağı üretildi: {cover_output.stat().st_size} bytes")
+
 (site / ".nojekyll").touch()
