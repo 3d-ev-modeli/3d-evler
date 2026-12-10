@@ -254,14 +254,15 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 
 #contentFrame{{display:block;width:100%;height:calc(100% - 58px);border:0;background:#0d1115}}
 #contentClose{{position:absolute;z-index:8;top:66px;right:14px;min-height:38px;padding:8px 12px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#145e6e;font:700 13px 'Segoe UI',Arial,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.24)}}
-# 078d standard: show the hosted MP4 at full viewport size without native player controls.
+# 068v standard: show the hosted MP4 at full viewport size without native player controls.
 # The close control returns from video/document preview to the two-choice info dialog.
 #contentDialog{{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:100vw!important;max-height:100vh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important}}
 #contentHeader{{position:absolute!important;z-index:9!important;inset:0 0 auto!important;height:0!important;padding:0!important;border:0!important;background:transparent!important;pointer-events:none!important}}
 #contentTitle{{display:none!important}}
 #contentFrame{{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;border:0!important}}
 #contentVideo{{position:absolute!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;object-fit:contain;background:#0d1115}}
-#contentVideo[hidden],#contentFrame[hidden]{{display:none!important}}
+#contentVideo[hidden],#contentFrame[hidden],#contentMessage[hidden]{{display:none!important}}
+#contentMessage{{position:absolute;z-index:12;inset:50% 20px auto;transform:translateY(-50%);text-align:center;color:#fff;font:600 17px/1.5 Arial,sans-serif;text-shadow:0 1px 8px #000}}
 #contentClose{{pointer-events:auto!important;position:fixed!important;z-index:20!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;min-height:44px!important;padding:9px 16px!important;border-radius:999px!important;background:#fff!important;color:#145e6e!important;box-shadow:0 3px 12px rgba(0,0,0,.24)!important}}
 </style></head><body>
 <iframe id="main3d" title="{esc(title)} · 3D sunum" src="../?villa=ref-{esc(ref)}&amp;ui=c710b1b&amp;v={esc(revision)}" allow="autoplay; fullscreen" allowfullscreen></iframe>
@@ -272,19 +273,21 @@ body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans
 </dialog>
 <dialog id="contentDialog" aria-labelledby="contentTitle">
 <header id="contentHeader"><h1 id="contentTitle">Tanıtım Videosu</h1><button id="contentClose" type="button">✕ Kapat</button></header>
-<video id="contentVideo" playsinline webkit-playsinline preload="metadata" hidden></video>
+<video id="contentVideo" playsinline webkit-playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture hidden></video>
+<div id="contentMessage" role="status" aria-live="polite" hidden></div>
 <iframe id="contentFrame" title="Portföy içeriği" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allow="autoplay"></iframe>
 </dialog>
 <script>
 (()=>{{
-const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
+const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle'),message=document.getElementById('contentMessage');
 const embed=(raw,kind)=>{{let u;try{{u=new URL(raw,location.href)}}catch{{return raw}}
 if(kind==='video'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
 if(kind==='detail'&&u.hostname==='docs.google.com'){{const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}}
 if(kind==='detail'&&u.hostname==='drive.google.com'){{const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}}
 return u.href}};
-const clearVideo=()=>{{video.pause();video.removeAttribute('src');video.load();video.controls=false;video.hidden=true}};
-const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'&&/\.mp4(?:$|[?#])/i.test(raw)){{frame.src='about:blank';frame.hidden=true;video.controls=false;video.removeAttribute('controls');video.src=raw;video.hidden=false;video.onclick=()=>{{if(video.paused)video.play().catch(()=>{{}});else video.pause()}};viewer.showModal();video.play().catch(()=>{{title.textContent='Videoyu başlatmak için videoya dokunun.'}});return}}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()}};
+const clearVideo=()=>{{video.pause();video.removeAttribute('src');video.load();video.controls=false;video.removeAttribute('controls');video.hidden=true;video.onclick=null;message.hidden=true;message.textContent=''}};
+video.addEventListener('error',()=>{{message.textContent='Video yüklenemedi. Kapatıp yeniden deneyin.';message.hidden=false}});
+const openContent=button=>{{const raw=button.dataset.source||'',kind=button.dataset.contentKind||'detail';title.textContent=kind==='video'?'Tanıtım Videosu':'Detaylı Bilgiler';info.close();if(kind==='video'){{let source;try{{source=new URL(raw,location.href)}}catch{{source=null}}if(!source||source.origin!==location.origin||!/\.mp4$/i.test(source.pathname)){{clearVideo();frame.hidden=true;message.textContent='Bu portföyün web videosu hazır değil.';message.hidden=false;viewer.showModal();return}}frame.src='about:blank';frame.hidden=true;message.hidden=true;video.controls=false;video.removeAttribute('controls');video.src=source.href;video.hidden=false;video.onclick=()=>{{if(video.paused)video.play().catch(()=>{{message.textContent='Videoyu başlatmak için videoya dokunun.';message.hidden=false}});else video.pause()}};viewer.showModal();video.play().catch(()=>{{message.textContent='Videoyu başlatmak için videoya dokunun.';message.hidden=false}});return}}clearVideo();frame.hidden=false;frame.title=title.textContent;frame.src=embed(raw,kind);viewer.showModal()}};
 const returnToInfo=()=>{{if(viewer.open)viewer.close();clearVideo();frame.src='about:blank';frame.hidden=false;if(!info.open)info.showModal()}};
 document.getElementById('infoOpen').addEventListener('click',()=>info.showModal());
 document.getElementById('infoClose').addEventListener('click',()=>info.close());
@@ -499,7 +502,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
                 continue
             image.thumbnail((4096, 2048), Image.Resampling.LANCZOS)
             out = io.BytesIO()
-            image.save(out, "JPEG", quality=88, optimize=True)
+            image.save(out, "JPEG", quality=84, optimize=True, progressive=True, subsampling=1)
             data = out.getvalue()
             digest = hashlib.sha256(data).hexdigest()[:12]
             path = f"360/{ref}/{normalize(Path(name).stem)}/{item['id']}-{digest}.jpg"
