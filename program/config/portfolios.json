@@ -1317,6 +1317,94 @@
         "cameraScale": 0.65,
         "preset": "soft-sun-plaster-v1"
       }
+    },
+    "ref-080d": {
+      "ref": "080d",
+      "location": "BEYLİKDÜZÜ · ADNAN KAHVECİ",
+      "details": "Kalekent 2 · Satılık 3+1 Daire",
+      "floors": {
+        "2. kat_isik_islenmis.glb": {
+          "panoramaPhotos": [
+            {
+              "driveFileId": "080d-panorama-01",
+              "title": "360° Fotoğraf 1",
+              "url": "./ref-080d/360-fotograf-01.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-01.jpg"
+            },
+            {
+              "driveFileId": "080d-panorama-02",
+              "title": "360° Fotoğraf 2",
+              "url": "./ref-080d/360-fotograf-02.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-02.jpg"
+            },
+            {
+              "driveFileId": "080d-panorama-03",
+              "title": "360° Fotoğraf 3",
+              "url": "./ref-080d/360-fotograf-03.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-03.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "080d-panorama-01",
+              "title": "360° Fotoğraf 1",
+              "url": "./ref-080d/360-fotograf-01.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-01.jpg",
+              "position": [
+                -0.17596397290565977,
+                0.014985114951827222,
+                0.06684330116469965
+              ]
+            },
+            {
+              "driveFileId": "080d-panorama-02",
+              "title": "360° Fotoğraf 2",
+              "url": "./ref-080d/360-fotograf-02.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-02.jpg",
+              "position": [
+                -0.1730726518629773,
+                0.014985136309987957,
+                -0.12291803384679517
+              ]
+            },
+            {
+              "driveFileId": "080d-panorama-03",
+              "title": "360° Fotoğraf 3",
+              "url": "./ref-080d/360-fotograf-03.jpg",
+              "thumbnailUrl": "./ref-080d/360-fotograf-03.jpg",
+              "position": [
+                0.3160968922798246,
+                0.014985108269831952,
+                0.06833714222574734
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.05945641975054384,
+              0.010000216971362445,
+              -0.28920546592646773
+            ],
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "length": 0.0850401640025108,
+            "moveAmount": 0.010204819680301295
+          },
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "2. kat_isik_islenmis.glb"
+      ],
+      "coverImage": "./covers/080d-round.jpg",
+      "roundImage": "./covers/080d-round.jpg",
+      "presentation": {
+        "cameraScale": 0.65,
+        "preset": "soft-sun-plaster-v1"
+      }
     }
   }
 }
