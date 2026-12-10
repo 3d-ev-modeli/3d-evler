@@ -116,13 +116,15 @@ def ignore_files(directory, names):
 shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
                 ignore=ignore_files)
 
-# Copy the public 080d Drive video into the Pages artifact so the page can use
-# the same controls-free HTML5 player as 068v.
+# Download and compress the 080d MP4 before adding it to Pages.
+import subprocess
 import urllib.request
+from PIL import Image as PILImage
 
 video_output = site / "program" / "media" / "080d.mp4"
 if not video_output.is_file():
-    video_tmp = video_output.with_suffix(".mp4.download")
+    video_source = root / ".080d-source-download.mp4"
+    video_tmp = video_output.with_name("080d-optimized.mp4")
     video_url = "https://drive.google.com/uc?export=download&id=14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo"
     request = urllib.request.Request(
         video_url, headers={"User-Agent": "Mozilla/5.0"}
@@ -132,16 +134,62 @@ if not video_output.is_file():
             header = response.read(16)
             if len(header) < 12 or header[4:8] != b"ftyp":
                 raise RuntimeError("080d Drive videosu geçerli MP4 olarak alınamadı.")
-            with video_tmp.open("wb") as output_file:
+            with video_source.open("wb") as output_file:
                 output_file.write(header)
                 shutil.copyfileobj(response, output_file)
-        if video_tmp.stat().st_size < 1024 * 1024:
+        source_size = video_source.stat().st_size
+        if source_size < 1024 * 1024:
             raise RuntimeError("080d videosu eksik indirildi; yayın durduruldu.")
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(video_source),
+            "-map", "0:v:0", "-map", "0:a?",
+            "-vf", "scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "27",
+            "-maxrate", "1800k", "-bufsize", "3600k",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
+            "-movflags", "+faststart", str(video_tmp),
+        ], check=True)
+        if not video_tmp.is_file() or video_tmp.stat().st_size >= source_size:
+            raise RuntimeError("080d videosu küçültülemedi; yayın durduruldu.")
+        with video_tmp.open("rb") as optimized:
+            header = optimized.read(16)
+        if len(header) < 12 or header[4:8] != b"ftyp":
+            raise RuntimeError("080d sıkıştırılmış videosu geçerli MP4 değil.")
         video_tmp.replace(video_output)
+        print(
+            f"080d video: {source_size} -> {video_output.stat().st_size} bytes"
+        )
     except Exception:
+        video_source.unlink(missing_ok=True)
         video_tmp.unlink(missing_ok=True)
         raise
-    print(f"080d MP4 yayına eklendi: {video_output.stat().st_size} bytes")
+    finally:
+        video_source.unlink(missing_ok=True)
+
+# Compress only 080d photos in the publication copy; source files remain intact.
+photo_paths = sorted((site / "program" / "ref-080d").glob("360-fotograf-*.jpg"))
+cover_source = site / "program" / "covers" / "080d-round.jpg"
+if not cover_source.is_file():
+    raise RuntimeError("080d WhatsApp kapağı için kaynak fotoğraf bulunamadı.")
+photo_paths.append(cover_source)
+photo_bytes_before = sum(path.stat().st_size for path in photo_paths)
+for photo_path in photo_paths:
+    is_panorama = photo_path.name.startswith("360-fotograf-")
+    with PILImage.open(photo_path) as photo:
+        photo = photo.convert("RGB")
+        photo.thumbnail(
+            (4096, 2048) if is_panorama else (1800, 1800),
+            PILImage.Resampling.LANCZOS,
+        )
+        photo.save(
+            photo_path, format="JPEG", quality=84,
+            optimize=True, progressive=True, subsampling=1,
+        )
+photo_bytes_after = sum(path.stat().st_size for path in photo_paths)
+print(
+    f"080d photos ({len(photo_paths)}): "
+    f"{photo_bytes_before} -> {photo_bytes_after} bytes"
+)
 
 # Build the 080d WhatsApp cover from its existing photo. Keep the source photo
 # untouched; match the badge positions, shapes and colors of the 068v cover.
