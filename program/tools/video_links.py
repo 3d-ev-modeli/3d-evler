@@ -196,14 +196,14 @@ def prepare_web_videos(drive, root, pending):
             # Hash actual source bytes so changes to the same Drive file are detected.
             data = drive.download({"id": fid, "name": "video.mp4"}, 300 * 1024 * 1024)
             digest = hashlib.sha256(data).hexdigest()[:16]
-            rel = f"media/{ref}-{digest}.mp4"
+            rel = f"media/{ref}-{digest}-h264-1280-crf27-v2.mp4"
             target = root / "program" / rel
             if not target.is_file():
                 with tempfile.TemporaryDirectory() as tmp:
                     src = Path(tmp) / "source"
                     out = Path(tmp) / "video.mp4"
                     src.write_bytes(data)
-                    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(src),"-vf","scale=720:1280:force_original_aspect_ratio=decrease:force_divisible_by=2","-c:v","libx264","-pix_fmt","yuv420p","-preset","fast","-crf","22","-maxrate","4M","-bufsize","8M","-c:a","aac","-b:a","128k","-movflags","+faststart",str(out)],check=True,timeout=600)
+                    subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(src),"-map","0:v:0","-map","0:a?","-vf","scale=1280:1280:force_original_aspect_ratio=decrease:force_divisible_by=2","-c:v","libx264","-pix_fmt","yuv420p","-preset","medium","-crf","27","-maxrate","1800k","-bufsize","3600k","-c:a","aac","-b:a","96k","-movflags","+faststart",str(out)],check=True,timeout=600)
                     if out.stat().st_size >= 95000000:
                         raise ValueError("Video boyutu sınırı aşıldı")
                     pending["program/" + rel] = out.read_bytes()
