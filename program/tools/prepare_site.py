@@ -116,6 +116,33 @@ def ignore_files(directory, names):
 shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
                 ignore=ignore_files)
 
+# Copy the public 080d Drive video into the Pages artifact so the page can use
+# the same controls-free HTML5 player as 068v.
+import urllib.request
+
+video_output = site / "program" / "media" / "080d.mp4"
+if not video_output.is_file():
+    video_tmp = video_output.with_suffix(".mp4.download")
+    video_url = "https://drive.google.com/uc?export=download&id=14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo"
+    request = urllib.request.Request(
+        video_url, headers={"User-Agent": "Mozilla/5.0"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=180) as response:
+            header = response.read(16)
+            if len(header) < 12 or header[4:8] != b"ftyp":
+                raise RuntimeError("080d Drive videosu geçerli MP4 olarak alınamadı.")
+            with video_tmp.open("wb") as output_file:
+                output_file.write(header)
+                shutil.copyfileobj(response, output_file)
+        if video_tmp.stat().st_size < 1024 * 1024:
+            raise RuntimeError("080d videosu eksik indirildi; yayın durduruldu.")
+        video_tmp.replace(video_output)
+    except Exception:
+        video_tmp.unlink(missing_ok=True)
+        raise
+    print(f"080d MP4 yayına eklendi: {video_output.stat().st_size} bytes")
+
 # Build the 080d WhatsApp cover from its existing photo. Keep the source photo
 # untouched; match the badge positions, shapes and colors of the 068v cover.
 from PIL import Image, ImageDraw, ImageFont
