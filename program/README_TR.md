@@ -8,10 +8,10 @@ Yeni portföyler için görsel ve etkileşim standardı [REFERANS_078D.md](REFER
 - Villalarda birden fazla kat bulunur. Zemin kat GLB’si 078d referansındaki bahçe, çiçek ve zemin düzenini taşır; kat seçimi görünür kalır.
 - Dubleks dairelerde daire1.glb ve daire2.glb, 1. Kat ve 2. Kat olarak görünür; bahçe/zemin kat zorunluluğu yoktur.
 - Sayfaya fiyat, PDF/katalog, harita, drone, normal fotoğraf galerisi veya video düğmesi eklenmez.
-- Bilgi işareti iki seçenek açar: Tanıtım Videosu ve Detaylı Bilgiler.
+- Bilgi düğmesi iki seçenek açar: Tanıtım Videosu ve Fiyat ve Bilgiler.
 - Bilgi düğmesi iki seçenek açar. Pencere konumu tüm yeni portföylerde 078d ile aynı responsive düzende kalır: masaüstünde ortalı, telefonda altta.
 - Video için paylaşım sayfası yerel, web uyumlu MP4 kullanır. Video düğmesi Drive iframe'ine düşmez; oynatıcı kontrolleri videonun üstünde görünmez. Kapat düğmesi bilgi seçeneklerine döndürür.
-- Detaylı Bilgiler kaynak Drive/Docs belgesini açar. Fiyat ve değişebilir ilan bilgileri o belgede tutulur; Excel fiyatı gösterilmez.
+- Fiyat ve Bilgiler seçeneği kaynak Drive/Docs belgesini açar. Fiyat ve değişebilir ilan bilgileri o belgede tutulur; Excel ve kayan yazı fiyatı göstermez.
 - WhatsApp kapağında Ref, 3D ve 360° işaretleri bulunur.
 
 ## Temel dosyalar
@@ -48,3 +48,13 @@ Bu düzen 081d paylaşım sayfasında uygulanmış ve onaylanmıştır. Kod: `sh
 - Alt bilgi şeridi fiyatı içermez; kırmızı daire içindeki `i` işaretiyle başlar, maddeler `·` ile ayrılır ve kesintisiz sağdan sola akar. Okunaklı Segoe UI yazı tipi kullanılır.
 - Kayan yazının metni paylaşım HTML’sinde kayıtlı bir kopyadır; Google Docs metni değişince kayan yazı kendiliğinden değişmez. Kayan yazı metni güncellenecekse HTML de yeniden düzenlenip aynı paylaşım yoluna yayımlanmalıdır. Fiyat kayan yazıda tutulmaz; güncel fiyat için “Fiyat ve Bilgiler” belgesi kullanılır.
 - Bu 081d pilotundaki ekran düzeni başka portföylere aktarılırken onların maket/render/GLB dosyalarına dokunulmaz; yalnızca paylaşım sayfası arayüzü güncellenir.
+
+## 12 Aralık 2026 — kayan yazı ve bilgi düğmesi uygulaması
+
+081d'de onaylanan fiyat içermeyen kayan yazı ve “Fiyat ve Bilgiler” düğme adı, ilk kontrol örneği olarak 065v paylaşım sayfasına uygulandı. Diğer beş portföy, 065v örneği kullanıcı tarafından kontrol edilene kadar bekletilir.
+
+- 065v — `share/test-065v-tam-ekran-video.html`
+
+Kayan yazı, ilgili Drive bilgi belgesindeki ilan maddelerinin kopyasını kullanır; para birimi/fiyat satırı alınmaz. Kırmızı daire içinde `i` işareti, maddeler arasında `·`, okunaklı Segoe UI ve kesintisiz sağdan sola akış kullanılır. “Fiyat ve Bilgiler” düğmesi 065v'nin kendi Drive/Docs belgesini açar.
+
+Kayan yazı metni Drive belgesi değişince otomatik yenilenmez. Belgedeki fiyat ve diğer güncel bilgiler düğmeden açılan belgede görüntülenir. Kayan yazı metni değişecekse paylaşım HTML'si ayrıca güncellenir.
