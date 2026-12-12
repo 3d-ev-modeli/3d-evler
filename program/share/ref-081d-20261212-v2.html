@@ -92,6 +92,18 @@ body.panorama-active #videoPanel{display:none!important}
 @media(max-width:700px){#videoPanel{left:max(10px,env(safe-area-inset-left));width:clamp(80px,21vw,94px)}#videoPortrait{border-radius:9px;clip-path:inset(0 round 9px)}}
 @media(max-height:650px){#videoPanel{gap:5px}}
 @media(prefers-reduced-motion:reduce){#videoPanel.is-playing .eq-side span{animation:none;height:12px}}
+</style><style id="infoTickerStyle">
+#infoTicker{position:fixed;z-index:14;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:translateX(-50%);width:min(96vw,1280px);height:42px;display:flex;align-items:center;overflow:hidden;border:1px solid rgba(49,66,81,.16);border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 5px 18px rgba(39,31,22,.13);color:#343b42;font-family:'Segoe UI',Arial,sans-serif;backdrop-filter:blur(5px)}
+#infoTickerTrack{display:flex;width:max-content;align-items:center;animation:infoTickerScroll 52s linear infinite;transform:translate3d(0,0,0);will-change:transform}
+.infoTickerGroup{display:flex;flex:0 0 auto;align-items:center;gap:0;width:max-content;min-width:100vw;padding-right:3rem;white-space:nowrap}
+.infoTickerIcon{display:inline-grid;flex:0 0 25px;place-items:center;width:25px;height:25px;margin:0 12px 0 16px;border-radius:50%;background:#c51b24;color:#fff;font:700 16px/1 Georgia,serif}
+.infoTickerPrice{margin:0 8px 0 0;color:#b91520;font-size:18px;font-weight:800;letter-spacing:.1px}
+.infoTickerText{font-size:14px;font-weight:600;letter-spacing:.1px}
+.infoTickerSep{padding:0 12px;color:#b91520;font-size:17px;font-weight:700}
+@keyframes infoTickerScroll{to{transform:translate3d(-50%,0,0)}}
+body.panorama-active #infoTicker{display:none!important}
+@media(max-width:600px){#infoTicker{bottom:calc(env(safe-area-inset-bottom,0px) + 58px);width:calc(100vw - 20px);height:38px}.infoTickerIcon{flex-basis:23px;width:23px;height:23px;margin-left:12px}.infoTickerPrice{font-size:16px}.infoTickerText{font-size:13px}.infoTickerSep{padding:0 9px}}
+@media(prefers-reduced-motion:reduce){#infoTickerTrack{animation:none!important}}
 </style></head><body>
 <iframe id="main3d" title="BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire · 3D sunum" src="../?villa=ref-081d&amp;ui=c710b1b&amp;v=081d-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
 
@@ -138,5 +150,9 @@ info.addEventListener('click',event=>{if(event.target===info)info.close()});
 </aside>
 <script>
 (()=>{const panel=document.getElementById("videoPanel"),video=document.getElementById("videoPortrait"),button=document.getElementById("videoToggle"),icon=document.getElementById("videoToggleIcon"),text=document.getElementById("videoToggleText");const sync=()=>{const playing=!video.paused&&!video.ended;panel.classList.toggle("is-playing",playing);icon.textContent=playing?"■":"▶";button.setAttribute("aria-label",playing?"Videoyu durdur":"Videoyu oynat")};button.addEventListener("click",()=>{if(video.paused||video.ended){if(video.ended)video.currentTime=0;video.play().catch(()=>{})}else{video.pause();video.currentTime=0}});video.addEventListener("play",sync);video.addEventListener("pause",sync);video.addEventListener("ended",sync);document.getElementById("infoOpen")?.addEventListener("click",()=>video.pause());new MutationObserver(()=>{if(document.body.classList.contains("panorama-active"))video.pause()}).observe(document.body,{attributes:true,attributeFilter:["class"]})})();
-</script></body></html>
-
+</script><div id="infoTicker" role="marquee" aria-label="Portföy bilgileri">
+<div id="infoTickerTrack" aria-hidden="true">
+<div class="infoTickerGroup"><span class="infoTickerIcon">i</span><span class="infoTickerPrice">14.200.000 TL</span><span class="infoTickerSep">·</span><span class="infoTickerText">Beylikdüzü - Adnan Kahveci</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kalekent 1 - Satılık 3+1 Daire</span><span class="infoTickerSep">·</span><span class="infoTickerText">7 katlı bina, 1. kat</span><span class="infoTickerSep">·</span><span class="infoTickerText">Vatandaşlığa uygun değil</span><span class="infoTickerSep">·</span><span class="infoTickerText">Güvenlik</span><span class="infoTickerSep">·</span><span class="infoTickerText">Yüzme havuzu, spor salonu</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kapalı otopark</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kat mülkiyetli tapu</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kiracılı (çıkacak)</span><span class="infoTickerSep">·</span><span class="infoTickerText">Merkezi lokasyon</span></div>
+<div class="infoTickerGroup"><span class="infoTickerIcon">i</span><span class="infoTickerPrice">14.200.000 TL</span><span class="infoTickerSep">·</span><span class="infoTickerText">Beylikdüzü - Adnan Kahveci</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kalekent 1 - Satılık 3+1 Daire</span><span class="infoTickerSep">·</span><span class="infoTickerText">7 katlı bina, 1. kat</span><span class="infoTickerSep">·</span><span class="infoTickerText">Vatandaşlığa uygun değil</span><span class="infoTickerSep">·</span><span class="infoTickerText">Güvenlik</span><span class="infoTickerSep">·</span><span class="infoTickerText">Yüzme havuzu, spor salonu</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kapalı otopark</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kat mülkiyetli tapu</span><span class="infoTickerSep">·</span><span class="infoTickerText">Kiracılı (çıkacak)</span><span class="infoTickerSep">·</span><span class="infoTickerText">Merkezi lokasyon</span></div>
+</div>
+</div></body></html>
