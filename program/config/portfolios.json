@@ -208,7 +208,7 @@
               "direction": [
                 -1,
                 0,
-                -1.8369701987210297e-16
+                -1.8369701987210297E-16
               ],
               "length": 0.04355442632489621,
               "moveAmount": 0.005226531158987545
@@ -800,7 +800,7 @@
             "direction": [
               -1,
               0,
-              -1.8369701987210297e-16
+              -1.8369701987210297E-16
             ],
             "length": 0.09370894137092879,
             "moveAmount": 0.011245072964511455
@@ -1006,7 +1006,7 @@
             "direction": [
               1,
               0,
-              6.123233995736766e-17
+              6.123233995736766E-17
             ],
             "length": 0.08728050647150411,
             "moveAmount": 0.010473660776580492
@@ -1405,6 +1405,146 @@
         "cameraScale": 0.65,
         "preset": "soft-sun-plaster-v1"
       }
+    },
+    "ref-081d": {
+      "ref": "081d",
+      "location": "BEYLİKDÜZÜ - ADNAN KAHVECİ",
+      "details": "Kalekent 1 · Satılık 3+1 Daire",
+      "floors": {
+        "1. kat_islenmis.glb": {
+          "panoramaPhotos": [
+            {
+              "driveFileId": "081d-panorama-01",
+              "title": "360° Fotoğraf 1",
+              "url": "./ref-081d/360-fotograf-01.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-01.jpg"
+            },
+            {
+              "driveFileId": "081d-panorama-02",
+              "title": "360° Fotoğraf 2",
+              "url": "./ref-081d/360-fotograf-02.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-02.jpg"
+            },
+            {
+              "driveFileId": "081d-panorama-03",
+              "title": "360° Fotoğraf 3",
+              "url": "./ref-081d/360-fotograf-03.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-03.jpg"
+            },
+            {
+              "driveFileId": "081d-panorama-04",
+              "title": "360° Fotoğraf 4",
+              "url": "./ref-081d/360-fotograf-04.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-04.jpg"
+            },
+            {
+              "driveFileId": "081d-panorama-05",
+              "title": "360° Fotoğraf 5",
+              "url": "./ref-081d/360-fotograf-05.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-05.jpg"
+            },
+            {
+              "driveFileId": "081d-panorama-06",
+              "title": "360° Fotoğraf 6",
+              "url": "./ref-081d/360-fotograf-06.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-06.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "081d-panorama-01",
+              "title": "360° Fotoğraf 1",
+              "url": "./ref-081d/360-fotograf-01.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-01.jpg",
+              "position": [
+                -0.2133334495972696,
+                0.014628286275774286,
+                -0.06593814981053361
+              ]
+            },
+            {
+              "driveFileId": "081d-panorama-05",
+              "title": "360° Fotoğraf 5",
+              "url": "./ref-081d/360-fotograf-05.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-05.jpg",
+              "position": [
+                0.3048113414012054,
+                0.014635782750094107,
+                0.005559826958545212
+              ]
+            },
+            {
+              "driveFileId": "081d-panorama-06",
+              "title": "360° Fotoğraf 6",
+              "url": "./ref-081d/360-fotograf-06.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-06.jpg",
+              "position": [
+                -0.335847472023463,
+                0.019639511526821047,
+                0.12409171718255457
+              ]
+            },
+            {
+              "driveFileId": "081d-panorama-02",
+              "title": "360° Fotoğraf 2",
+              "url": "./ref-081d/360-fotograf-02.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-02.jpg",
+              "position": [
+                -0.2070613904749908,
+                0.019639515795910067,
+                0.11537232013451938
+              ]
+            },
+            {
+              "driveFileId": "081d-panorama-03",
+              "title": "360° Fotoğraf 3",
+              "url": "./ref-081d/360-fotograf-03.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-03.jpg",
+              "position": [
+                0.031262037981131335,
+                0.014632008629961859,
+                -0.09927039325294146
+              ]
+            },
+            {
+              "driveFileId": "081d-panorama-04",
+              "title": "360° Fotoğraf 4",
+              "url": "./ref-081d/360-fotograf-04.jpg",
+              "thumbnailUrl": "./ref-081d/360-fotograf-04.jpg",
+              "position": [
+                0.1517511698359871,
+                0.014635780328701803,
+                -0.08407207973065789
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.04928373192219414,
+              0.010000000526901713,
+              0.3051064320041693
+            ],
+            "direction": [
+              1.2246467991473532E-16,
+              0,
+              -1
+            ],
+            "length": 0.09755251330817614,
+            "moveAmount": 0.011706301596981137
+          },
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "1. kat_islenmis.glb"
+      ],
+      "coverImage": "./covers/081d-round.jpg",
+      "roundImage": "./covers/081d-round.jpg",
+      "presentation": {
+        "cameraScale": 0.65,
+        "preset": "soft-sun-plaster-v1"
+      },
+      "sharePath": "./share/ref-081d-20261212.html"
     }
   }
 }
