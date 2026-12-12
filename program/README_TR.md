@@ -35,3 +35,16 @@ Eski 080d kaydı, PDF katalogları, yönetim/medya sayfası ve 064v deneme çık
 - Yayın kontrolü başarılı olsa bile telefondaki oynatma ayrıca doğrulanır. Tamamlandı demeden önce dağıtımın bittiği ve eski bağlantının beklenen yerel MP4 yolunu açtığı kontrol edilir; cihazdaki son doğrulama ayrı tutulur.
 - 5DPlan'ın belirttiği duvar titremesi, köşelerde üst üste gelen duvar yüzeylerinden kaynaklanıyor. Düzeltme yeni GLB dışa aktarımında doğrulanır; mevcut GLB'ye Blender'da rastgele müdahale edilmez.
 - Bodrum/üst kat zeminlerinin parlaması duvar çakışmasıyla aynı sorun sayılmaz. Kat başına malzeme roughness, doku, UV ve ışık ayrı karşılaştırılır; 1. kattaki iyi sonuç diğer katların düzeldiğini kanıtlamaz.
+
+## 12 Aralık 2026 — 081d maket ekranı düzeni
+
+Bu düzen 081d paylaşım sayfasında uygulanmış ve onaylanmıştır. Kod: `share/ref-081d-20261212-v2.html`. Değişiklikler paylaşım sayfasının katmanları ve kontrolleriyle sınırlıdır; GLB, render, duvar/zemin malzemeleri ve ölçü çizgileri değiştirilmez.
+
+- Maket ortada kalır; video eklemek için maket yatayda kaydırılmaz. Tam ekran 3D iframe ve mevcut maket davranışı korunur.
+- Portre video, ekranın sol kenarına yakın durur. Üst konumu varsa kat düğmelerinin hemen altından, kat düğmeleri yoksa başlık altından hesaplanır. Video ile “Fiyat ve Bilgiler” düğmesinin üst kenarı aynı hizada tutulur.
+- Video portresi hafif gölgeli ve telefon ekranı gibi yumuşak yuvarlatılmış köşelidir. Poster ilk video karesini göstererek ilk açılıştaki siyah ekranı önler.
+- Video kontrollerinde arka plan halkası olmayan kırmızı üçgen oynat işareti ve oynarken kare durdur işareti kullanılır. Kırmızı animasyonlu ekolayzer iki yanda, kontrol alanının sınırları içinde kalır.
+- “Fiyat ve Bilgiler” düğmesi mevcut Google Docs/Drive bilgi belgesini açar. Fiyat ve değişebilir bilgiler o belgede güncel tutulur.
+- Alt bilgi şeridi fiyatı içermez; kırmızı daire içindeki `i` işaretiyle başlar, maddeler `·` ile ayrılır ve kesintisiz sağdan sola akar. Okunaklı Segoe UI yazı tipi kullanılır.
+- Kayan yazının metni paylaşım HTML’sinde kayıtlı bir kopyadır; Google Docs metni değişince kayan yazı kendiliğinden değişmez. Kayan yazı metni güncellenecekse HTML de yeniden düzenlenip aynı paylaşım yoluna yayımlanmalıdır. Fiyat kayan yazıda tutulmaz; güncel fiyat için “Fiyat ve Bilgiler” belgesi kullanılır.
+- Bu 081d pilotundaki ekran düzeni başka portföylere aktarılırken onların maket/render/GLB dosyalarına dokunulmaz; yalnızca paylaşım sayfası arayüzü güncellenir.
