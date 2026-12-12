@@ -68,9 +68,9 @@ body.panorama-active #videoPanel{display:none!important}
 /* 081d: shift only the model canvas; preserve the app's title, labels and buttons. */
 #main3d{position:fixed;inset:0;width:100%;height:100%;left:0}
 #coverPortrait{display:none!important}
-#videoPanel{position:fixed;z-index:12;left:12px;top:228px;transform:none;width:clamp(86px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:'Segoe UI',Arial,sans-serif}
+#videoPanel{position:fixed;z-index:12;left:12px;top:228px;transform:none;width:clamp(100px,9vw,138px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:'Segoe UI',Arial,sans-serif}
 #videoPortrait{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border:0;border-radius:10px;background:#101418;overflow:hidden;clip-path:inset(0 round 10px)}
-#videoControls{display:grid;grid-template-columns:29px 28px 29px;gap:4px;width:94px;height:28px;align-items:center;justify-items:center}
+#videoControls{display:grid;grid-template-columns:29px 28px 29px;gap:4px;width:94px;max-width:calc(100vw - 20px);height:28px;align-items:center;justify-items:center}
 #videoToggle{grid-column:2;grid-row:1;display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#d51011;font:700 20px/1 Arial,sans-serif;box-shadow:none;cursor:pointer;touch-action:manipulation}
 #videoToggle:hover{background:transparent;color:#b10c0d}
 .eq-side{display:flex;align-items:center;justify-content:center;gap:2px;width:29px;height:28px;pointer-events:none;opacity:.65}
@@ -81,10 +81,15 @@ body.panorama-active #videoPanel{display:none!important}
 #videoPanel.is-playing .eq-side span:nth-child(3){animation-delay:-.58s}
 #videoPanel.is-playing .eq-side span:nth-child(4){animation-delay:-.16s}
 #videoPanel.is-playing .eq-side span:nth-child(5){animation-delay:-.43s}
+#videoPanel.is-playing .eq-right span:nth-child(1){animation-delay:-.43s}
+#videoPanel.is-playing .eq-right span:nth-child(2){animation-delay:-.16s}
+#videoPanel.is-playing .eq-right span:nth-child(3){animation-delay:-.58s}
+#videoPanel.is-playing .eq-right span:nth-child(4){animation-delay:-.31s}
+#videoPanel.is-playing .eq-right span:nth-child(5){animation-delay:0s}
 
 @keyframes roundEqPulse{from{height:5px}to{height:19px}}
 body.panorama-active #videoPanel{display:none!important}
-@media(max-width:700px){#videoPanel{left:max(10px,env(safe-area-inset-left));width:clamp(64px,18vw,80px)}#videoPortrait{border-radius:9px;clip-path:inset(0 round 9px)}}
+@media(max-width:700px){#videoPanel{left:max(10px,env(safe-area-inset-left));width:clamp(80px,21vw,94px)}#videoPortrait{border-radius:9px;clip-path:inset(0 round 9px)}}
 @media(max-height:650px){#videoPanel{gap:5px}}
 @media(prefers-reduced-motion:reduce){#videoPanel.is-playing .eq-side span{animation:none;height:12px}}
 </style></head><body>
