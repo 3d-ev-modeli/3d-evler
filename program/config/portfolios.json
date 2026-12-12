@@ -1538,13 +1538,13 @@
       "activeFloors": [
         "1. kat_islenmis.glb"
       ],
-      "coverImage": "./covers/081d-round.jpg",
+      "coverImage": "./covers/081d-wa-cover-v2.png",
       "roundImage": "./covers/081d-round.jpg",
       "presentation": {
         "cameraScale": 0.65,
         "preset": "soft-sun-plaster-v1"
       },
-      "sharePath": "./share/ref-081d-20261212.html"
+      "sharePath": "./share/ref-081d-20261212-v2.html"
     }
   }
 }

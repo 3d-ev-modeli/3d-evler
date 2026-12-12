@@ -6,10 +6,10 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://3d-ev-modeli.github.io/3d-evler/program/share/ref-081d-20261212.html">
 <meta property="og:title" content="Ref: 081d | BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire">
 <meta property="og:description" content="3D ve 360° interaktif gayrimenkul sunumu">
-<meta property="og:image" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-round.jpg"><meta property="og:image:secure_url" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-round.jpg">
-<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="1004">
+<meta property="og:image" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-wa-cover-v2.png"><meta property="og:image:secure_url" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-wa-cover-v2.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1072"><meta property="og:image:height" content="603">
 <meta property="og:image:alt" content="BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: 081d | BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire"><meta name="twitter:image" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-round.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: 081d | BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire"><meta name="twitter:image" content="https://3d-ev-modeli.github.io/3d-evler/program/covers/081d-wa-cover-v2.png">
 <style>
 *{box-sizing:border-box}
 body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-serif}
@@ -45,7 +45,7 @@ body{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-
 body.panorama-active #coverPortrait,body.panorama-active #infoOpen{display:none!important}
 
 /* 081d vertical video next to the model */
-#main3d{left:38vw;width:62vw}
+#main3d{left:0;width:100%}
 #videoPanel{position:fixed;z-index:12;left:21vw;top:50%;transform:translate(-50%,-50%);width:clamp(200px,22vw,330px);display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px;border:1px solid #d7dce0;border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 12px 34px rgba(29,42,53,.20);font-family:'Segoe UI',Arial,sans-serif}
 #videoPortrait{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:11px;background:#101418}
 #videoToggle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;border:0;border-radius:999px;background:#147d95;color:#fff;font:700 15px 'Segoe UI',Arial,sans-serif;box-shadow:0 3px 10px rgba(20,125,149,.25);cursor:pointer;touch-action:manipulation}
@@ -62,11 +62,33 @@ body.panorama-active #coverPortrait,body.panorama-active #infoOpen{display:none!
 #videoPanel.is-playing #videoEqualizer span:nth-child(7){animation-delay:-.36s}
 @keyframes eqPulse{from{transform:scaleY(.45)}to{transform:scaleY(2.8)}}
 body.panorama-active #videoPanel{display:none!important}
-@media(max-width:700px){#main3d{left:40vw;width:60vw}#videoPanel{left:20vw;width:clamp(126px,31vw,205px);padding:8px;gap:7px;border-radius:14px}#videoToggle{min-height:39px;font-size:13px}#videoEqualizer{height:18px}}
+@media(max-width:700px){#main3d{left:0;width:100%}#videoPanel{left:20vw;width:clamp(126px,31vw,205px);padding:8px;gap:7px;border-radius:14px}#videoToggle{min-height:39px;font-size:13px}#videoEqualizer{height:18px}}
 @media(max-height:650px){#videoPanel{width:clamp(138px,22vh,210px);gap:6px;padding:7px}#videoToggle{min-height:36px}}
-@media(prefers-reduced-motion:reduce){#videoPanel.is-playing #videoEqualizer span{animation:none;transform:scaleY(1.4)}}</style></head><body>
+@media(prefers-reduced-motion:reduce){#videoPanel.is-playing #videoEqualizer span{animation:none;transform:scaleY(1.4)}}
+/* 081d: shift only the model canvas; preserve the app's title, labels and buttons. */
+#main3d{position:fixed;inset:0;width:100%;height:100%;left:0}
+#coverPortrait{display:none!important}
+#videoPanel{position:fixed;z-index:12;left:16vw;top:50%;transform:translate(-50%,-50%);width:clamp(150px,18vw,270px);display:flex;flex-direction:column;align-items:center;gap:11px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:'Segoe UI',Arial,sans-serif}
+#videoPortrait{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border:0;border-radius:0;background:#101418}
+#videoControls{width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
+#videoToggle{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:#d71920;color:white;font:700 20px/1 'Segoe UI',Arial,sans-serif;box-shadow:0 3px 9px #0003;cursor:pointer;touch-action:manipulation}
+#videoToggle:hover{background:#b51219}
+.eq-side{height:26px;display:flex;align-items:center;gap:3px;opacity:.3}
+.eq-side span{display:block;width:3px;height:6px;border-radius:2px;background:#168c4a;transform-origin:center}
+#videoPanel.is-playing .eq-side{opacity:1}
+#videoPanel.is-playing .eq-side span{animation:eqPulse .65s ease-in-out infinite alternate}
+#videoPanel.is-playing .eq-side span:nth-child(2){animation-delay:-.18s}
+#videoPanel.is-playing .eq-side span:nth-child(3){animation-delay:-.32s}
+#videoPanel.is-playing .eq-side span:nth-child(4){animation-delay:-.12s}
+#videoPanel.is-playing .eq-side span:nth-child(5){animation-delay:-.26s}
+@keyframes eqPulse{from{transform:scaleY(.45)}to{transform:scaleY(2.5)}}
+body.panorama-active #videoPanel{display:none!important}
+@media(max-width:700px){#videoPanel{left:16vw;width:clamp(118px,25vw,180px)}#videoControls{gap:8px}#videoToggle{width:42px;height:42px;min-height:42px;flex-basis:42px;font-size:18px}}
+@media(max-height:650px){#videoPanel{width:clamp(125px,20vh,200px);gap:6px}}
+@media(prefers-reduced-motion:reduce){#videoPanel.is-playing .eq-side span{animation:none;transform:scaleY(1.3)}}
+</style></head><body>
 <iframe id="main3d" title="BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire · 3D sunum" src="../?villa=ref-081d&amp;ui=c710b1b&amp;v=081d-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
-<img id="coverPortrait" src="../covers/081d-round.jpg" alt="081d portföy kapak fotoğrafı">
+
 <button id="infoOpen" type="button" aria-haspopup="dialog" aria-controls="infoDialog"><span id="infoMark" aria-hidden="true">i</span><span>Detaylı Bilgi</span></button>
 <dialog id="infoDialog" aria-labelledby="infoTitle">
 <header id="infoHeader"><h1 id="infoTitle">Portföy Bilgileri</h1><button id="infoClose" type="button">✕ Kapat</button></header>
@@ -81,7 +103,8 @@ body.panorama-active #videoPanel{display:none!important}
 (()=>{
 const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
 const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null;
-function syncPanoramaVisibility(){try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
+function applyModelShift(){try{const d=main3d.contentDocument;if(!d)return;let st=d.getElementById('081d-model-shift');if(!st){st=d.createElement('style');st.id='081d-model-shift';st.textContent='#viewer>canvas{transform:translateX(12vw)}@media(max-width:700px){#viewer>canvas{transform:translateX(10vw)}}';d.head.appendChild(st)}}catch{}}
+function syncPanoramaVisibility(){applyModelShift();try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
 main3d.addEventListener('load',syncPanoramaVisibility);syncPanoramaVisibility();
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
@@ -103,9 +126,9 @@ info.addEventListener('click',event=>{if(event.target===info)info.close()});
 })();
 </script><aside id="videoPanel" aria-label="Dikey tanıtım videosu">
   <video id="videoPortrait" playsinline preload="metadata" aria-label="081d tanıtım videosu" src="../media/081d.mp4"></video>
-  <button id="videoToggle" type="button" aria-label="Videoyu oynat"><span id="videoToggleIcon" aria-hidden="true">▶</span><span id="videoToggleText">Oynat</span></button>
-  <div id="videoEqualizer" role="img" aria-label="Video oynatma göstergesi"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div id="videoControls"><div class="eq-side eq-left" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><button id="videoToggle" type="button" aria-label="Videoyu oynat"><span id="videoToggleIcon" aria-hidden="true">▶</span></button><div class="eq-side eq-right" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
 </aside>
 <script>
-(()=>{const panel=document.getElementById("videoPanel"),video=document.getElementById("videoPortrait"),button=document.getElementById("videoToggle"),icon=document.getElementById("videoToggleIcon"),text=document.getElementById("videoToggleText");const sync=()=>{const playing=!video.paused&&!video.ended;panel.classList.toggle("is-playing",playing);icon.textContent=playing?"Ⅱ":"▶";text.textContent=playing?"Duraklat":"Oynat";button.setAttribute("aria-label",playing?"Videoyu duraklat":"Videoyu oynat")};button.addEventListener("click",()=>{if(video.paused||video.ended){if(video.ended)video.currentTime=0;video.play().catch(()=>{})}else video.pause()});video.addEventListener("play",sync);video.addEventListener("pause",sync);video.addEventListener("ended",sync);document.getElementById("infoOpen")?.addEventListener("click",()=>video.pause());new MutationObserver(()=>{if(document.body.classList.contains("panorama-active"))video.pause()}).observe(document.body,{attributes:true,attributeFilter:["class"])})();
+(()=>{const panel=document.getElementById("videoPanel"),video=document.getElementById("videoPortrait"),button=document.getElementById("videoToggle"),icon=document.getElementById("videoToggleIcon"),text=document.getElementById("videoToggleText");const sync=()=>{const playing=!video.paused&&!video.ended;panel.classList.toggle("is-playing",playing);icon.textContent=playing?"■":"▶";button.setAttribute("aria-label",playing?"Videoyu durdur":"Videoyu oynat")};button.addEventListener("click",()=>{if(video.paused||video.ended){if(video.ended)video.currentTime=0;video.play().catch(()=>{})}else{video.pause();video.currentTime=0}});video.addEventListener("play",sync);video.addEventListener("pause",sync);video.addEventListener("ended",sync);document.getElementById("infoOpen")?.addEventListener("click",()=>video.pause());new MutationObserver(()=>{if(document.body.classList.contains("panorama-active"))video.pause()}).observe(document.body,{attributes:true,attributeFilter:["class"]})})();
 </script></body></html>
+
