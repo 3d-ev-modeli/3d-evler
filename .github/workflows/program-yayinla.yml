@@ -44,6 +44,9 @@ jobs:
         run: python -m unittest discover -s program/tests -v
       - name: Siteyi hazÄ±rla
         run: python program/tools/prepare_site.py
+      - name: Stage optimized 080d video for cache
+        if: steps.cache-080d-video.outputs.cache-hit != 'true'
+        run: cp _site/program/media/080d.mp4 program/media/080d.mp4
       - name: Cache optimized 080d video
         if: steps.cache-080d-video.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
