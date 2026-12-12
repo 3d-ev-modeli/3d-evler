@@ -59,3 +59,12 @@ Bu düzen 081d paylaşım sayfasında uygulanmış ve onaylanmıştır. Kod: `sh
 Kayan yazı, ilgili Drive bilgi belgesindeki ilan maddelerinin kopyasını kullanır; para birimi/fiyat satırı alınmaz. Kırmızı daire içinde `i` işareti, maddeler arasında `·`, okunaklı Segoe UI ve kesintisiz sağdan sola akış kullanılır. “Fiyat ve Bilgiler” düğmesi 065v'nin kendi Drive/Docs belgesini açar.
 
 Kayan yazı metni Drive belgesi değişince otomatik yenilenmez. Belgedeki fiyat ve diğer güncel bilgiler düğmeden açılan belgede görüntülenir. Kayan yazı metni değişecekse paylaşım HTML'si ayrıca güncellenir.
+
+
+## 12 Aralık 2026 — kalan portföylerde maket ekranı arayüzü
+
+081d/065v örneğinde onaylanan fiyat içermeyen kayan yazı, “Fiyat ve Bilgiler” düğmesi ve 081d ile eşleşen video oynat/durdur simgesi ile hafif video gölgesi şu mevcut paylaşım sayfalarına uygulandı: 064v, 066v, 067v, 068v, 078d ve 080d.
+
+Her portföyün kayan yazısı, kendi Drive bilgi belgesindeki açıklama maddelerinden oluşturuldu; fiyat satırı dışarıda bırakıldı. 064v için doğrulanmış bilgi belgesi bulunmadığından yalnızca mevcut başlık bilgisi kullanıldı. Kayan yazı metni Drive belgesi değiştiğinde kendiliğinden güncellenmez; gerekirse ilgili paylaşım HTML'si ayrıca güncellenmelidir.
+
+Bu değişiklikler paylaşım sayfası arayüzüyle sınırlıdır. GLB, render, maket geometrisi ve ölçüler değiştirilmedi. Video boyutu/konumu mevcut yerinde bırakıldı.
