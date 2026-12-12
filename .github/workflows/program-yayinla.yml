@@ -40,6 +40,10 @@ jobs:
       - name: Install ffmpeg for 080d video processing
         if: steps.cache-080d-video.outputs.cache-hit != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Generate 080d first-frame poster
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then sudo apt-get update -qq && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -hide_banner -loglevel error -ss 0.1 -i program/media/080d.mp4 -frames:v 1 -vf scale=360:-2 -q:v 4 -y program/media/080d-poster.jpg
       - name: AktarÄ±m kodunu kontrol et
         run: python -m unittest discover -s program/tests -v
       - name: Siteyi hazÄ±rla
