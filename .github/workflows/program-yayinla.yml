@@ -15,7 +15,7 @@ permissions:
 jobs:
   test-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     permissions:
       contents: read
       pages: write
@@ -31,12 +31,25 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r program/tools/requirements.txt
-      - name: 080d videoyu sıkıştırma aracı
+      - name: Restore optimized 080d video
+        id: cache-080d-video
+        uses: actions/cache/restore@v4
+        with:
+          path: program/media/080d.mp4
+          key: 080d-video-v1-14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo
+      - name: Install ffmpeg for 080d video processing
+        if: steps.cache-080d-video.outputs.cache-hit != 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
       - name: AktarÄ±m kodunu kontrol et
         run: python -m unittest discover -s program/tests -v
       - name: Siteyi hazÄ±rla
         run: python program/tools/prepare_site.py
+      - name: Cache optimized 080d video
+        if: steps.cache-080d-video.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: program/media/080d.mp4
+          key: 080d-video-v1-14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -46,4 +59,6 @@ jobs:
       - name: Siteyi yayÄ±nla
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1800000
 
