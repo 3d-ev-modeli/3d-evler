@@ -108,13 +108,12 @@ body.panorama-active #videoPanel{display:none!important}
 <script>
 (()=>{
 const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
-const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null,floorPositionObserver=null;
-function positionVideoPanel(){try{const d=main3d.contentDocument,panel=document.getElementById('videoPanel');if(!d||!panel)return;const floors=d.getElementById('floors'),titleEl=d.getElementById('propertyTitle');let top=228;if(floors&&!floors.hidden&&floors.getBoundingClientRect().height>0)top=floors.getBoundingClientRect().bottom+10;else if(titleEl&&!titleEl.hidden&&titleEl.getBoundingClientRect().height>0)top=titleEl.getBoundingClientRect().bottom+34;panel.style.top=Math.round(top)+'px'}catch{}}
-function watchVideoPosition(){try{const d=main3d.contentDocument;if(!d)return;floorPositionObserver?.disconnect();const floors=d.getElementById('floors'),titleEl=d.getElementById('propertyTitle'),obs=new MutationObserver(()=>requestAnimationFrame(positionVideoPanel));floorPositionObserver=obs;for(const el of [floors,titleEl])if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden','style','class'],childList:true,subtree:true});positionVideoPanel()}catch{}}
+const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null;
+function positionVideoPanel(){const panel=document.getElementById('videoPanel'),infoButton=document.getElementById('infoOpen');if(panel&&infoButton)panel.style.top=Math.round(infoButton.getBoundingClientRect().top)+'px'}
 window.addEventListener('resize',positionVideoPanel);
 function applyModelShift(){try{const d=main3d.contentDocument;if(!d)return;let st=d.getElementById('081d-model-shift');if(!st){st=d.createElement('style');st.id='081d-model-shift';st.textContent='#viewer>canvas{transform:translateX(12vw)}@media(max-width:700px){#viewer>canvas{transform:translateX(10vw)}}';d.head.appendChild(st)}}catch{}}
 function syncPanoramaVisibility(){applyModelShift();positionVideoPanel();try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
-main3d.addEventListener('load',()=>{syncPanoramaVisibility();watchVideoPosition()});syncPanoramaVisibility();watchVideoPosition();
+main3d.addEventListener('load',syncPanoramaVisibility);syncPanoramaVisibility();
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
