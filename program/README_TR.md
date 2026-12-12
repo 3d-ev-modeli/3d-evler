@@ -54,6 +54,7 @@ Bu düzen 081d paylaşım sayfasında uygulanmış ve onaylanmıştır. Kod: `sh
 081d'de onaylanan fiyat içermeyen kayan yazı ve “Fiyat ve Bilgiler” düğme adı, ilk kontrol örneği olarak 065v paylaşım sayfasına uygulandı. Diğer beş portföy, 065v örneği kullanıcı tarafından kontrol edilene kadar bekletilir.
 
 - 065v — `share/test-065v-tam-ekran-video.html`
+- 065v video oynat/durdur simgesi ve video gölgesi de 081d ile aynı CSS/SVG değerlerini kullanır.
 
 Kayan yazı, ilgili Drive bilgi belgesindeki ilan maddelerinin kopyasını kullanır; para birimi/fiyat satırı alınmaz. Kırmızı daire içinde `i` işareti, maddeler arasında `·`, okunaklı Segoe UI ve kesintisiz sağdan sola akış kullanılır. “Fiyat ve Bilgiler” düğmesi 065v'nin kendi Drive/Docs belgesini açar.
 
