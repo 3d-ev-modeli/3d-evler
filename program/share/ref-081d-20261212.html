@@ -108,4 +108,4 @@ info.addEventListener('click',event=>{if(event.target===info)info.close()});
 </aside>
 <script>
 (()=>{const panel=document.getElementById("videoPanel"),video=document.getElementById("videoPortrait"),button=document.getElementById("videoToggle"),icon=document.getElementById("videoToggleIcon"),text=document.getElementById("videoToggleText");const sync=()=>{const playing=!video.paused&&!video.ended;panel.classList.toggle("is-playing",playing);icon.textContent=playing?"Ⅱ":"▶";text.textContent=playing?"Duraklat":"Oynat";button.setAttribute("aria-label",playing?"Videoyu duraklat":"Videoyu oynat")};button.addEventListener("click",()=>{if(video.paused||video.ended){if(video.ended)video.currentTime=0;video.play().catch(()=>{})}else video.pause()});video.addEventListener("play",sync);video.addEventListener("pause",sync);video.addEventListener("ended",sync);document.getElementById("infoOpen")?.addEventListener("click",()=>video.pause());new MutationObserver(()=>{if(document.body.classList.contains("panorama-active"))video.pause()}).observe(document.body,{attributes:true,attributeFilter:["class"])})();
-</script>`n</body></html>
+</script></body></html>
