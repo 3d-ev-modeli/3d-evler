@@ -68,28 +68,25 @@ body.panorama-active #videoPanel{display:none!important}
 /* 081d: shift only the model canvas; preserve the app's title, labels and buttons. */
 #main3d{position:fixed;inset:0;width:100%;height:100%;left:0}
 #coverPortrait{display:none!important}
-#videoPanel{position:fixed;z-index:12;left:16vw;top:46.5%;transform:translate(-50%,-50%);width:clamp(150px,18vw,270px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:'Segoe UI',Arial,sans-serif}
-#videoPortrait{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border:0;border-radius:16px;background:#101418;overflow:hidden;clip-path:inset(0 round 16px)}
-#videoControls{width:100%;display:flex;align-items:center;justify-content:center;gap:14px}
-#videoToggle{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-height:42px;padding:0;border:0;border-radius:0;background:transparent;color:#c51b24;font:700 31px/1 Arial,sans-serif;box-shadow:none;cursor:pointer;touch-action:manipulation}
-#videoToggle:hover{background:transparent;color:#9f101a;transform:scale(1.08)}
-.eq-side{height:28px;display:flex;align-items:center;gap:3px;opacity:.48}
-.eq-side span{display:block;width:3px;height:8px;border-radius:99px;background:linear-gradient(180deg,#f0525d 0%,#bd1520 100%);box-shadow:0 0 5px #d7192038;transform-origin:center}
+#videoPanel{position:fixed;z-index:12;left:12px;top:228px;transform:none;width:clamp(86px,8vw,120px);display:flex;flex-direction:column;align-items:center;gap:7px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;font-family:'Segoe UI',Arial,sans-serif}
+#videoPortrait{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;border:0;border-radius:10px;background:#101418;overflow:hidden;clip-path:inset(0 round 10px)}
+#videoControls{display:grid;grid-template-columns:29px 28px 29px;gap:4px;width:94px;height:28px;align-items:center;justify-items:center}
+#videoToggle{grid-column:2;grid-row:1;display:grid;place-items:center;width:28px;height:28px;min-height:28px;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#d51011;font:700 20px/1 Arial,sans-serif;box-shadow:none;cursor:pointer;touch-action:manipulation}
+#videoToggle:hover{background:transparent;color:#b10c0d}
+.eq-side{display:flex;align-items:center;justify-content:center;gap:2px;width:29px;height:28px;pointer-events:none;opacity:.65}
+.eq-side span{display:block;flex:0 0 3px;width:3px;height:4px;border-radius:2px;background:#d51011;transform-origin:center}
 #videoPanel.is-playing .eq-side{opacity:1}
-#videoPanel.is-playing .eq-side span{animation:eqPulse .65s ease-in-out infinite alternate}
-#videoPanel.is-playing .eq-side span:nth-child(2){animation-delay:-.18s}
-#videoPanel.is-playing .eq-side span:nth-child(3){animation-delay:-.32s}
-#videoPanel.is-playing .eq-side span:nth-child(4){animation-delay:-.12s}
-#videoPanel.is-playing .eq-side span:nth-child(5){animation-delay:-.26s}
-.eq-side span:nth-child(1),.eq-side span:nth-child(7){height:7px}
-.eq-side span:nth-child(2),.eq-side span:nth-child(6){height:13px}
-.eq-side span:nth-child(3),.eq-side span:nth-child(5){height:19px}
-.eq-side span:nth-child(4){height:24px}
-@keyframes eqPulse{from{transform:scaleY(.45)}to{transform:scaleY(2.5)}}
+#videoPanel.is-playing .eq-side span{animation:roundEqPulse .72s ease-in-out infinite alternate}
+#videoPanel.is-playing .eq-side span:nth-child(2){animation-delay:-.31s}
+#videoPanel.is-playing .eq-side span:nth-child(3){animation-delay:-.58s}
+#videoPanel.is-playing .eq-side span:nth-child(4){animation-delay:-.16s}
+#videoPanel.is-playing .eq-side span:nth-child(5){animation-delay:-.43s}
+
+@keyframes roundEqPulse{from{height:5px}to{height:19px}}
 body.panorama-active #videoPanel{display:none!important}
-@media(max-width:700px){#videoPanel{left:16vw;top:46%;width:clamp(118px,25vw,180px)}#videoPortrait{border-radius:14px;clip-path:inset(0 round 14px)}#videoControls{gap:8px}#videoToggle{width:40px;height:40px;min-height:40px;flex-basis:40px;font-size:30px}}
-@media(max-height:650px){#videoPanel{width:clamp(125px,20vh,200px);gap:6px}}
-@media(prefers-reduced-motion:reduce){#videoPanel.is-playing .eq-side span{animation:none;transform:scaleY(1.3)}}
+@media(max-width:700px){#videoPanel{left:max(10px,env(safe-area-inset-left));width:clamp(64px,18vw,80px)}#videoPortrait{border-radius:9px;clip-path:inset(0 round 9px)}}
+@media(max-height:650px){#videoPanel{gap:5px}}
+@media(prefers-reduced-motion:reduce){#videoPanel.is-playing .eq-side span{animation:none;height:12px}}
 </style></head><body>
 <iframe id="main3d" title="BEYLİKDÜZÜ · ADNAN KAHVECİ · Kalekent 1 · Satılık 3+1 Daire · 3D sunum" src="../?villa=ref-081d&amp;ui=c710b1b&amp;v=081d-render-r16" allow="autoplay; fullscreen" allowfullscreen></iframe>
 
@@ -106,10 +103,13 @@ body.panorama-active #videoPanel{display:none!important}
 <script>
 (()=>{
 const info=document.getElementById('infoDialog'),viewer=document.getElementById('contentDialog'),frame=document.getElementById('contentFrame'),video=document.getElementById('contentVideo'),title=document.getElementById('contentTitle');
-const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null;
+const main3d=document.getElementById('main3d');let panoramaObserver=null,observedPanorama=null,floorPositionObserver=null;
+function positionVideoPanel(){try{const d=main3d.contentDocument,panel=document.getElementById('videoPanel');if(!d||!panel)return;const floors=d.getElementById('floors'),titleEl=d.getElementById('propertyTitle');let top=228;if(floors&&!floors.hidden&&floors.getBoundingClientRect().height>0)top=floors.getBoundingClientRect().bottom+10;else if(titleEl&&!titleEl.hidden&&titleEl.getBoundingClientRect().height>0)top=titleEl.getBoundingClientRect().bottom+34;panel.style.top=Math.round(top)+'px'}catch{}}
+function watchVideoPosition(){try{const d=main3d.contentDocument;if(!d)return;floorPositionObserver?.disconnect();const floors=d.getElementById('floors'),titleEl=d.getElementById('propertyTitle'),obs=new MutationObserver(()=>requestAnimationFrame(positionVideoPanel));floorPositionObserver=obs;for(const el of [floors,titleEl])if(el)obs.observe(el,{attributes:true,attributeFilter:['hidden','style','class'],childList:true,subtree:true});positionVideoPanel()}catch{}}
+window.addEventListener('resize',positionVideoPanel);
 function applyModelShift(){try{const d=main3d.contentDocument;if(!d)return;let st=d.getElementById('081d-model-shift');if(!st){st=d.createElement('style');st.id='081d-model-shift';st.textContent='#viewer>canvas{transform:translateX(12vw)}@media(max-width:700px){#viewer>canvas{transform:translateX(10vw)}}';d.head.appendChild(st)}}catch{}}
-function syncPanoramaVisibility(){applyModelShift();try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
-main3d.addEventListener('load',syncPanoramaVisibility);syncPanoramaVisibility();
+function syncPanoramaVisibility(){applyModelShift();positionVideoPanel();try{const pano=main3d.contentDocument?.getElementById('panoOverlay');if(!pano)return;if(pano===observedPanorama)return;panoramaObserver?.disconnect();observedPanorama=pano;const sync=()=>document.body.classList.toggle('panorama-active',!pano.hidden);sync();panoramaObserver=new MutationObserver(sync);panoramaObserver.observe(pano,{attributes:true,attributeFilter:['hidden']});}catch{document.body.classList.remove('panorama-active')}}
+main3d.addEventListener('load',()=>{syncPanoramaVisibility();watchVideoPosition()});syncPanoramaVisibility();watchVideoPosition();
 const embed=(raw,kind)=>{let u;try{u=new URL(raw,location.href)}catch{return raw}
 if(kind==='video'&&u.hostname==='drive.google.com'){const id=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get('id');if(id)return 'https://drive.google.com/file/d/'+id+'/preview'}
 if(kind==='detail'&&u.hostname==='docs.google.com'){const id=u.pathname.match(/\/document\/d\/([^/]+)/)?.[1];if(id)return 'https://docs.google.com/document/d/'+id+'/edit?embedded=true'}
@@ -130,7 +130,7 @@ info.addEventListener('click',event=>{if(event.target===info)info.close()});
 })();
 </script><aside id="videoPanel" aria-label="Dikey tanıtım videosu">
   <video id="videoPortrait" playsinline preload="metadata" aria-label="081d tanıtım videosu" src="../media/081d.mp4"></video>
-  <div id="videoControls"><div class="eq-side eq-left" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><button id="videoToggle" type="button" aria-label="Videoyu oynat"><span id="videoToggleIcon" aria-hidden="true">▶</span></button><div class="eq-side eq-right" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+  <div id="videoControls"><div class="eq-side eq-left" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><button id="videoToggle" type="button" aria-label="Videoyu oynat"><span id="videoToggleIcon" aria-hidden="true">▶</span></button><div class="eq-side eq-right" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
 </aside>
 <script>
 (()=>{const panel=document.getElementById("videoPanel"),video=document.getElementById("videoPortrait"),button=document.getElementById("videoToggle"),icon=document.getElementById("videoToggleIcon"),text=document.getElementById("videoToggleText");const sync=()=>{const playing=!video.paused&&!video.ended;panel.classList.toggle("is-playing",playing);icon.textContent=playing?"■":"▶";button.setAttribute("aria-label",playing?"Videoyu durdur":"Videoyu oynat")};button.addEventListener("click",()=>{if(video.paused||video.ended){if(video.ended)video.currentTime=0;video.play().catch(()=>{})}else{video.pause();video.currentTime=0}});video.addEventListener("play",sync);video.addEventListener("pause",sync);video.addEventListener("ended",sync);document.getElementById("infoOpen")?.addEventListener("click",()=>video.pause());new MutationObserver(()=>{if(document.body.classList.contains("panorama-active"))video.pause()}).observe(document.body,{attributes:true,attributeFilter:["class"]})})();
