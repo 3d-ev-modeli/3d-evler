@@ -68,3 +68,18 @@ Kayan yazı metni Drive belgesi değişince otomatik yenilenmez. Belgedeki fiyat
 Her portföyün kayan yazısı, kendi Drive bilgi belgesindeki açıklama maddelerinden oluşturuldu; fiyat satırı dışarıda bırakıldı. 064v için doğrulanmış bilgi belgesi bulunmadığından yalnızca mevcut başlık bilgisi kullanıldı. Kayan yazı metni Drive belgesi değiştiğinde kendiliğinden güncellenmez; gerekirse ilgili paylaşım HTML'si ayrıca güncellenmelidir.
 
 Bu değişiklikler paylaşım sayfası arayüzüyle sınırlıdır. GLB, render, maket geometrisi ve ölçüler değiştirilmedi. Video boyutu/konumu mevcut yerinde bırakıldı.
+
+
+## Yeni portföyler için sabit maket ekranı standardı
+
+Her yeni portföy paylaşım sayfasında 081d'de onaylanan maket ekranı düzeni temel alınır:
+
+- Maket ekranın ortasında ve mevcut ölçeğinde kalır. GLB, render, duvar/zemin, ölçüler, oklar ve 360° yerleşimleri değiştirilmez.
+- Dikey video solda kalır; kat düğmeleri varsa hemen alt hizasından, yoksa başlık altından başlar. “Fiyat ve Bilgiler” düğmesinin üst kenarı video üst kenarıyla hizalanır.
+- Video telefon ekranı gibi hafif yuvarlatılmış köşeli ve hafif gölgeli olur; ilk açılışta siyah görüntü yerine ilk karesi/poster görünür.
+- Oynat işareti tek başına kırmızı üçgendir, çevresinde daire olmaz. Oynarken kırmızı durdur karesi görünür; iki yandaki kırmızı ekolayzer video kontrol alanının içinde kalır.
+- Kırmızı “i” simgeli, okunaklı ve sonsuz sağdan sola kayan bilgi şeridi kullanılır. Maddeler nokta ile ayrılır; fiyat şeride konmaz. Metin yalnızca portföy bilgi belgesinden alınır.
+- “Fiyat ve Bilgiler” düğmesi mevcut Drive/Docs bilgi belgesini açar; değişebilir fiyat burada kalır.
+- Mevcut portföy bağlantısı korunur. Yayından sonra eski bağlantı açılarak başlık, düğme, video/poster ve kayan yazı kontrol edilir.
+
+Bu arayüz standardı yeni portföylerde varsayılan olarak uygulanır. Render veya maket değişikliği ayrı bir iş ve açık talep gerektirir.
