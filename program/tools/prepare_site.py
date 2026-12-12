@@ -191,63 +191,10 @@ print(
     f"{photo_bytes_before} -> {photo_bytes_after} bytes"
 )
 
-# Build the 080d WhatsApp cover from its existing photo. Keep the source photo
-# untouched; match the badge positions, shapes and colors of the 068v cover.
-from PIL import Image, ImageDraw, ImageFont
-
-cover_source = site / "program" / "covers" / "080d-round.jpg"
+# Keep the user-prepared 16:9 WhatsApp cover; do not rebuild it from the old round crop.
 cover_output = site / "program" / "covers" / "080d-cover.jpg"
-if not cover_source.is_file():
-    raise RuntimeError("080d WhatsApp kapağı için kaynak fotoğraf bulunamadı.")
-
-font_candidates = [
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-    "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
-    "DejaVuSans-Bold.ttf",
-]
-font_path = next((candidate for candidate in font_candidates if Path(candidate).is_file()), None)
-
-def badge_font(size):
-    if font_path:
-        return ImageFont.truetype(font_path, size=size)
-    return ImageFont.load_default(size=size)
-
-with Image.open(cover_source) as source_image:
-    image = source_image.convert("RGB")
-    width, height = image.size
-    target_width = round(height * 1200 / 1004)
-    if width > target_width:
-        left = (width - target_width) // 2
-        image = image.crop((left, 0, left + target_width, height))
-    else:
-        target_height = round(width * 1004 / 1200)
-        top = max(0, (height - target_height) // 2)
-        image = image.crop((0, top, width, top + target_height))
-    image = image.resize((1200, 1004), Image.Resampling.LANCZOS)
-
-draw = ImageDraw.Draw(image)
-ref_box = (28, 28, 255, 108)
-draw.rounded_rectangle(ref_box, radius=14, fill=(194, 22, 38))
-draw.text(
-    ((ref_box[0] + ref_box[2]) // 2, (ref_box[1] + ref_box[3]) // 2),
-    "Ref: 080d", font=badge_font(38), fill=(255, 255, 255), anchor="mm",
-)
-
-# 068v reference: orange 3D badge at the upper-right and teal 360° pill below.
-badge_x1, badge_x2 = 1070, 1170
-three_d_box = (badge_x1, 28, badge_x2, 108)
-panorama_box = (badge_x1, 118, badge_x2, 174)
-draw.rounded_rectangle(three_d_box, radius=14, fill=(255, 77, 32))
-draw.rounded_rectangle(panorama_box, radius=28, fill=(7, 151, 157))
-draw.text(
-    ((three_d_box[0] + three_d_box[2]) // 2, (three_d_box[1] + three_d_box[3]) // 2),
-    "3D", font=badge_font(40), fill=(255, 255, 255), anchor="mm",
-)
-draw.text(
-    ((panorama_box[0] + panorama_box[2]) // 2, (panorama_box[1] + panorama_box[3]) // 2),
-    "360°", font=badge_font(27), fill=(255, 255, 255), anchor="mm",
-)
-image.save(cover_output, format="JPEG", quality=84, optimize=True, progressive=True)
-print(f"080d WhatsApp kapağı üretildi: {cover_output.stat().st_size} bytes")
+if not cover_output.is_file():
+    raise RuntimeError("080d WhatsApp kapağı bulunamadı.")
+print(f"080d WhatsApp kapağı korundu: {cover_output.stat().st_size} bytes")
 
 (site / ".nojekyll").touch()

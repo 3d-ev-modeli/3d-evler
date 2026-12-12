@@ -208,7 +208,7 @@
               "direction": [
                 -1,
                 0,
-                -1.8369701987210297E-16
+                -1.8369701987210297e-16
               ],
               "length": 0.04355442632489621,
               "moveAmount": 0.005226531158987545
@@ -516,7 +516,7 @@
         "zemin-kat-iyilestirilmis.glb"
       ],
       "musicUrl": "./audio/065v-38586ceeb5c9.mp3",
-      "coverImage": "./covers/065v-whatsapp.jpg",
+      "coverImage": "./covers/065v-whatsapp-v2.jpg",
       "sharePath": "./share/test-065v-tam-ekran-video.html"
     },
     "ref-066v": {
@@ -684,7 +684,7 @@
         "1-kat.glb",
         "2-kat.glb"
       ],
-      "coverImage": "./covers/066v-cover-v3.jpg",
+      "coverImage": "./covers/066v-cover-v13.jpg",
       "roundImage": "./covers/066v-cover-v3.jpg",
       "musicUrl": "./media/066v-muzik-web.mp3",
       "sharePath": "./share/ref-066v-v4.html"
@@ -800,7 +800,7 @@
             "direction": [
               -1,
               0,
-              -1.8369701987210297E-16
+              -1.8369701987210297e-16
             ],
             "length": 0.09370894137092879,
             "moveAmount": 0.011245072964511455
@@ -1006,7 +1006,7 @@
             "direction": [
               1,
               0,
-              6.123233995736766E-17
+              6.123233995736766e-17
             ],
             "length": 0.08728050647150411,
             "moveAmount": 0.010473660776580492
@@ -1032,7 +1032,7 @@
         "1-kat-isik-islenmis.glb",
         "2-kat-isik-islenmis.glb"
       ],
-      "coverImage": "./covers/067v-a8bb277ed5d0.jpg",
+      "coverImage": "./covers/067v-cover-v2.jpg",
       "sharePath": "./share/ref-067v-a8bb277ed5d0.html"
     },
     "ref-024v": {
@@ -1311,7 +1311,7 @@
         "zemin.glb",
         "1-kat.glb"
       ],
-      "coverImage": "./covers/068v-cover.jpg",
+      "coverImage": "./covers/068v-cover-v2.jpg",
       "sharePath": "./share/ref-068v-20261209.html",
       "presentation": {
         "cameraScale": 0.65,
@@ -1399,7 +1399,7 @@
       "activeFloors": [
         "2. kat_isik_islenmis.glb"
       ],
-      "coverImage": "./covers/080d-round.jpg",
+      "coverImage": "./covers/080d-cover.jpg",
       "roundImage": "./covers/080d-round.jpg",
       "presentation": {
         "cameraScale": 0.65,
@@ -1525,7 +1525,7 @@
               0.3051064320041693
             ],
             "direction": [
-              1.2246467991473532E-16,
+              1.2246467991473532e-16,
               0,
               -1
             ],
@@ -1538,7 +1538,7 @@
       "activeFloors": [
         "1. kat_islenmis.glb"
       ],
-      "coverImage": "./covers/081d-wa-cover-v2.png",
+      "coverImage": "./covers/081d-wa-cover-v3.jpg",
       "roundImage": "./covers/081d-round.jpg",
       "presentation": {
         "cameraScale": 0.65,
