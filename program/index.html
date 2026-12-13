@@ -771,116 +771,147 @@ function add070vGarden(model) {
   model.updateMatrixWorld(true);
   const house = new THREE.Box3();
   const floor = new THREE.Box3();
-  let entrance = null;
   model.traverse(object => {
     if (!object.isMesh) return;
-    if (/^(Wall|Opening|DoorLeaf)$/i.test(object.name)) house.expandByObject(object);
+    if (/^(?:Wall|Opening|DoorLeaf)(?:[._]?\d+)?$/i.test(object.name)) house.expandByObject(object);
     if (/^Floor$/i.test(object.name)) floor.expandByObject(object);
-    if (!entrance && /^DoorLeaf$/i.test(object.name)) entrance = object;
   });
   if (house.isEmpty()) return;
 
-  const boundsSize = house.getSize(new THREE.Vector3());
-  const unit = Math.max(boundsSize.x, boundsSize.z, 0.1);
-  const marginX = unit * 0.19;
-  const marginZ = unit * 0.19;
+  const size = house.getSize(new THREE.Vector3());
+  const center = house.getCenter(new THREE.Vector3());
+  const unit = Math.max(size.x, size.z);
   const groundY = (floor.isEmpty() ? house.min.y : floor.min.y) - unit * 0.012;
   const garden = new THREE.Group();
-  garden.name = "070v_Cumhuriyet_Garden";
-  garden.userData.portfolioGarden = true;
+  garden.name = "070v Cumhuriyet garden";
+  garden.position.set(center.x, groundY, center.z);
+  garden.scale.setScalar(unit);
 
-  const grass = new THREE.MeshStandardMaterial({ color: 0x718b60, roughness: 0.96 });
-  const soil = new THREE.MeshStandardMaterial({ color: 0x574838, roughness: 1 });
-  const edging = new THREE.MeshStandardMaterial({ color: 0xb5ad98, roughness: 0.88 });
-  const stone = new THREE.MeshStandardMaterial({ color: 0xc9c6bd, roughness: 0.9 });
-  const bark = new THREE.MeshStandardMaterial({ color: 0x73563f, roughness: 1 });
-  const leaves = [0x52704b, 0x607e53, 0x6e895a].map(color =>
-    new THREE.MeshStandardMaterial({ color, roughness: 0.96 })
+  const halfX = size.x / (2 * unit);
+  const halfZ = size.z / (2 * unit);
+  const point = (x, z) => new THREE.Vector3(x * halfX, 0, z * halfZ);
+  const random = THREE.MathUtils.seededRandom;
+  // The same irregular layout is kept when the visitor changes floors.
+  let seed = 702026;
+  const vary = (low, high) => THREE.MathUtils.lerp(low, high, random(seed++));
+
+  const controls = [
+    [-1.63, -1.25], [-1.03, -1.58], [-0.22, -1.72], [0.43, -1.48],
+    [1.18, -1.55], [1.66, -0.95], [1.51, -0.25], [1.74, 0.60],
+    [1.51, 1.46], [0.72, 1.70], [0.12, 1.45], [-0.53, 1.78],
+    [-1.32, 1.51], [-1.66, 0.96], [-1.48, 0.27], [-1.75, -0.48]
+  ].map(([x, z]) => point(x + vary(-0.09, 0.09), z + vary(-0.09, 0.09)));
+  const boundary = new THREE.CatmullRomCurve3(controls, true).getPoints(128);
+  const outline = new THREE.Shape(boundary.map(({ x, z }) => new THREE.Vector2(x, -z)));
+  const groundMaterial = (color) => new THREE.MeshStandardMaterial({ color, roughness: 1 });
+  const earth = groundMaterial(0x716151);
+  const lawn = groundMaterial(0x7e9d53);
+  const edge = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(outline, { depth: 0.021, bevelEnabled: false, curveSegments: 1 }),
+    [lawn, earth]
   );
-  const shrubMaterials = [0x5d784b, 0x6d8753, 0x4e6c48].map(color =>
-    new THREE.MeshStandardMaterial({ color, roughness: 0.98 })
-  );
-  const flower = new THREE.MeshStandardMaterial({ color: 0xe9d8c2, roughness: 0.9 });
+  edge.rotation.x = -Math.PI / 2;
+  edge.position.y = -0.021;
+  edge.receiveShadow = true;
+  garden.add(edge);
 
-  const add = (geometry, material, x, y, z, name) => {
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = name;
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    garden.add(mesh);
-    return mesh;
+  const ball = new THREE.IcosahedronGeometry(1, 1);
+  const round = new THREE.SphereGeometry(1, 12, 8);
+  const bark = groundMaterial(0x6b4935);
+  const foliage = [0x486e37, 0x62883f, 0x789a49, 0x547e44].map(groundMaterial);
+  const mesh = (geometry, material, position, scale, parent = garden) => {
+    const object = new THREE.Mesh(geometry, material);
+    object.position.copy(position);
+    object.scale.set(...scale);
+    object.castShadow = true;
+    object.receiveShadow = true;
+    parent.add(object);
+    return object;
   };
-  const addBox = (material, x, y, z, sx, sy, sz, name) =>
-    add(new THREE.BoxGeometry(sx, sy, sz), material, x, y, z, name);
-
-  const cx = (house.min.x + house.max.x) / 2;
-  const cz = (house.min.z + house.max.z) / 2;
-  const plotWidth = boundsSize.x + marginX * 2;
-  const plotDepth = boundsSize.z + marginZ * 2;
-  const lawn = add(new THREE.PlaneGeometry(plotWidth, plotDepth), grass, cx, groundY, cz, "070v_Lawn");
-  lawn.rotation.x = -Math.PI / 2;
-
-  // Low planted borders frame the yard while keeping the house walls and rooms clear.
-  const bedY = groundY + unit * 0.008;
-  const bedDepth = marginZ * 0.58;
-  const bedWidth = marginX * 0.58;
-  addBox(soil, cx, bedY, house.min.z - marginZ * 0.58, plotWidth * 0.9, unit * 0.006, bedDepth, "070v_FarPlanter");
-  addBox(soil, house.min.x - marginX * 0.58, bedY, cz, bedWidth, unit * 0.006, plotDepth * 0.72, "070v_SidePlanter");
-  addBox(edging, cx, bedY + unit * 0.004, house.min.z - marginZ, plotWidth * 0.9, unit * 0.012, unit * 0.018, "070v_PlanterEdge");
-  addBox(edging, house.min.x - marginX, bedY + unit * 0.004, cz, unit * 0.018, unit * 0.012, plotDepth * 0.72, "070v_PlanterEdge");
-
-  const addTree = (x, z, size, index) => {
-    const trunkHeight = size * 0.13;
-    const trunk = add(new THREE.CylinderGeometry(size * 0.018, size * 0.026, trunkHeight, 7), bark,
-      x, groundY + trunkHeight / 2, z, `070v_TreeTrunk_${index}`);
-    trunk.castShadow = true;
-    const crownY = groundY + trunkHeight + size * 0.085;
-    add(new THREE.IcosahedronGeometry(size * 0.09, 1), leaves[index % leaves.length], x, crownY, z, `070v_TreeCrown_${index}`);
-    add(new THREE.IcosahedronGeometry(size * 0.066, 1), leaves[(index + 1) % leaves.length], x - size * 0.052, crownY - size * 0.012, z + size * 0.025, `070v_TreeCrown_${index}a`);
-    add(new THREE.IcosahedronGeometry(size * 0.066, 1), leaves[(index + 2) % leaves.length], x + size * 0.048, crownY + size * 0.014, z - size * 0.028, `070v_TreeCrown_${index}b`);
+  const twig = (from, to, radius) => {
+    const direction = to.clone().sub(from);
+    const branch = mesh(new THREE.CylinderGeometry(radius * 0.50, radius, direction.length(), 7),
+      bark, from.clone().lerp(to, 0.5), [1, 1, 1]);
+    branch.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
   };
-  const addShrubs = (x, z, count, spacing, index) => {
-    for (let i = 0; i < count; i++) {
-      const px = x + (i - (count - 1) / 2) * spacing;
-      const radius = unit * (0.037 + (i % 2) * 0.006);
-      add(new THREE.IcosahedronGeometry(radius, 1), shrubMaterials[(index + i) % shrubMaterials.length],
-        px, groundY + radius * 0.66, z, `070v_Shrub_${index}_${i}`);
-      if (i % 2 === 0) {
-        add(new THREE.SphereGeometry(unit * 0.009, 6, 5), flower,
-          px + radius * 0.48, groundY + radius * 1.2, z - radius * 0.2, `070v_Flower_${index}_${i}`);
+
+  for (const [x, z, height] of [[-1.35, -1.24, 0.34], [1.40, 0.58, 0.31], [-0.66, 1.41, 0.28]]) {
+    const base = point(x, z);
+    const fork = base.clone().add(new THREE.Vector3(0.011, height * 0.54, -0.01));
+    twig(base, fork, 0.018);
+    const startAngle = vary(0, Math.PI * 2);
+    for (let branch = 0; branch < 6; branch++) {
+      const angle = startAngle + branch * Math.PI / 3 + vary(-0.24, 0.24);
+      const spread = branch === 5 ? 0.015 : vary(0.05, 0.10);
+      const tip = base.clone().add(new THREE.Vector3(Math.cos(angle) * spread,
+        height * (branch === 5 ? 0.94 : vary(0.69, 0.85)), Math.sin(angle) * spread));
+      twig(fork, tip, 0.008);
+      for (let leaf = 0; leaf < 4; leaf++) {
+        const crown = tip.clone().add(new THREE.Vector3(vary(-0.032, 0.032),
+          vary(0.004, 0.04), vary(-0.032, 0.032)));
+        const radius = vary(0.031, 0.053);
+        const cluster = mesh(ball, foliage[(branch + leaf) % foliage.length], crown,
+          [radius, radius * 0.82, radius * 0.9]);
+        cluster.rotation.set(vary(0, 2), vary(0, 3), vary(0, 2));
       }
     }
+  }
+
+  const sprig = new THREE.InstancedMesh(ball, groundMaterial(0xffffff), 128);
+  const transforms = new THREE.Object3D();
+  const paint = new THREE.Color();
+  let plantCount = 0;
+  const plant = (x, y, z, scale, color) => {
+    transforms.position.set(x, y, z);
+    transforms.scale.set(...scale);
+    transforms.rotation.set(vary(-0.25, 0.25), vary(0, Math.PI), vary(-0.25, 0.25));
+    transforms.updateMatrix();
+    sprig.setMatrixAt(plantCount, transforms.matrix);
+    sprig.setColorAt(plantCount++, paint.setHex(color));
   };
-
-  // Three modest trees and clipped shrubs give the corner plot a landscaped frame.
-  addTree(house.max.x + marginX * 0.52, house.min.z - marginZ * 0.48, unit, 0);
-  addTree(house.min.x - marginX * 0.48, house.min.z - marginZ * 0.48, unit * 0.88, 1);
-  addTree(house.min.x - marginX * 0.48, house.max.z + marginZ * 0.5, unit * 0.82, 2);
-  addShrubs(cx + boundsSize.x * 0.12, house.min.z - marginZ * 0.6, 5, unit * 0.075, 0);
-  addShrubs(house.min.x - marginX * 0.6, cz - boundsSize.z * 0.08, 4, unit * 0.072, 1);
-
-  if (entrance) {
-    const doorBox = new THREE.Box3().setFromObject(entrance);
-    const door = doorBox.getCenter(new THREE.Vector3());
-    const sideDistances = [
-      { x: -1, z: 0, d: Math.abs(door.x - house.min.x) },
-      { x: 1, z: 0, d: Math.abs(house.max.x - door.x) },
-      { x: 0, z: -1, d: Math.abs(door.z - house.min.z) },
-      { x: 0, z: 1, d: Math.abs(house.max.z - door.z) },
-    ].sort((a, b) => a.d - b.d)[0];
-    const stepCount = 4;
-    const pathLength = marginX * 1.05;
-    for (let i = 0; i < stepCount; i++) {
-      const distance = pathLength * ((i + 1) / stepCount);
-      addBox(stone,
-        door.x + sideDistances.x * distance,
-        groundY + unit * 0.006,
-        door.z + sideDistances.z * distance,
-        unit * 0.075, unit * 0.008, unit * 0.075,
-        `070v_EntryStone_${i + 1}`);
+  const flowerColors = [0xf390a7, 0xc271e2, 0xffc369, 0xffe3ea, 0xe85e6e];
+  for (const [x, z, color] of [[-1.29, 0.38, 0], [-0.06, -1.35, 1], [0.93, -1.29, 2], [1.32, 1.13, 4]]) {
+    const bed = point(x, z);
+    for (let i = 0; i < 8; i++) {
+      const px = bed.x + vary(-0.053, 0.053);
+      const pz = bed.z + vary(-0.038, 0.038);
+      const stem = vary(0.027, 0.054);
+      plant(px, stem * 0.36, pz, [0.014, stem * 0.48, 0.013], 0x507839);
+      plant(px, stem, pz, [0.013, 0.009, 0.012], flowerColors[i % 3 ? color : 3]);
+      plant(px, stem + 0.006, pz, [0.004, 0.004, 0.004], 0xffd469);
     }
   }
+  sprig.count = plantCount;
+  sprig.castShadow = true;
+  garden.add(sprig);
+
+  const cat = new THREE.Group();
+  cat.name = "Garden cat";
+  cat.position.copy(point(0.52, 1.38));
+  cat.rotation.y = -0.65;
+  garden.add(cat);
+  const ginger = groundMaterial(0xc17842);
+  const cream = groundMaterial(0xf4ddbb);
+  const dark = groundMaterial(0x3f2923);
+  const fur = (material, x, y, z, scale) =>
+    mesh(round, material, new THREE.Vector3(x, y, z), scale, cat);
+  fur(ginger, 0, 0.029, 0, [0.024, 0.024, 0.035]);
+  fur(cream, 0, 0.03, 0.024, [0.017, 0.024, 0.015]);
+  fur(ginger, 0, 0.057, 0.024, [0.021, 0.018, 0.019]);
+  for (const side of [-1, 1]) {
+    fur(cream, side * 0.012, 0.009, 0.026, [0.008, 0.009, 0.013]);
+    fur(dark, side * 0.008, 0.059, 0.04, [0.003, 0.003, 0.003]);
+    const ear = mesh(new THREE.ConeGeometry(0.009, 0.023, 3), ginger,
+      new THREE.Vector3(side * 0.013, 0.077, 0.026), [1, 1, 0.65], cat);
+    ear.rotation.z = -side * 0.24;
+  }
+  fur(cream, 0, 0.051, 0.04, [0.011, 0.008, 0.008]);
+  fur(dark, 0, 0.054, 0.047, [0.004, 0.003, 0.003]);
+  const tail = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.025, -0.029), new THREE.Vector3(-0.012, 0.043, -0.058),
+    new THREE.Vector3(-0.027, 0.073, -0.06), new THREE.Vector3(-0.03, 0.083, -0.044)
+  ]);
+  mesh(new THREE.TubeGeometry(tail, 14, 0.005, 7, false), ginger, new THREE.Vector3(), [1, 1, 1], cat);
 
   model.add(garden);
   model.updateMatrixWorld(true);
@@ -1507,7 +1538,7 @@ function showTitle(name, folder = null) {
 
   // Keep district and neighbourhood together on one line.
   const locationText = String(locationValue).replace(/[_\r\n]+/g, " ").replace(/\s+/g, " ").trim();
-  const parts = locationText.split(/\s+[-–—|]\s+/).map(part => part.trim()).filter(Boolean);
+  const parts = locationText.split(/\s+[-–—|·]+\s+/).map(part => part.trim()).filter(Boolean);
   const locationLine = parts.length > 1
     ? parts[0] + " · " + parts.slice(1).join(" ")
     : locationText.replace(/^(\S+)\s+(.+)$/, "$1 · $2");
