@@ -202,7 +202,7 @@ video_output = site / "program" / "media" / "070v.mp4"
 if not video_output.is_file():
     video_source = root / ".070v-source-download.mp4"
     video_tmp = video_output.with_name("070v-optimized.mp4")
-    video_url = "https://drive.google.com/uc?export=download&id=1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z"
+    video_url = "https://drive.google.com/uc?export=download&id=1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z&confirm=t"
     request = urllib.request.Request(video_url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(request, timeout=240) as response:
