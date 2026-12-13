@@ -123,6 +123,13 @@ import urllib.request
 from urllib.parse import urlencode
 from PIL import Image as PILImage
 
+def run_ffmpeg(arguments):
+    executable = shutil.which("ffmpeg")
+    if not executable:
+        import imageio_ffmpeg
+        executable = imageio_ffmpeg.get_ffmpeg_exe()
+    subprocess.run([executable, *arguments], check=True)
+
 video_output = site / "program" / "media" / "080d.mp4"
 if not video_output.is_file():
     video_source = root / ".080d-source-download.mp4"
@@ -142,15 +149,15 @@ if not video_output.is_file():
         source_size = video_source.stat().st_size
         if source_size < 1024 * 1024:
             raise RuntimeError("080d videosu eksik indirildi; yayın durduruldu.")
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(video_source),
+        run_ffmpeg([
+            "-y", "-i", str(video_source),
             "-map", "0:v:0", "-map", "0:a?",
             "-vf", "scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
             "-c:v", "libx264", "-preset", "medium", "-crf", "27",
             "-maxrate", "1800k", "-bufsize", "3600k",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k",
             "-movflags", "+faststart", str(video_tmp),
-        ], check=True)
+        ])
         if not video_tmp.is_file() or video_tmp.stat().st_size >= source_size:
             raise RuntimeError("080d videosu küçültülemedi; yayın durduruldu.")
         with video_tmp.open("rb") as optimized:
@@ -174,8 +181,17 @@ cover_source = site / "program" / "covers" / "080d-round.jpg"
 if not cover_source.is_file():
     raise RuntimeError("080d WhatsApp kapağı için kaynak fotoğraf bulunamadı.")
 photo_paths.append(cover_source)
+photo_cache = root / ".media-cache" / "080d"
+photo_cache.mkdir(parents=True, exist_ok=True)
 photo_bytes_before = sum(path.stat().st_size for path in photo_paths)
+restored_photos = 0
+processed_photos = 0
 for photo_path in photo_paths:
+    cached_photo = photo_cache / photo_path.name
+    if cached_photo.is_file():
+        shutil.copy2(cached_photo, photo_path)
+        restored_photos += 1
+        continue
     is_panorama = photo_path.name.startswith("360-fotograf-")
     with PILImage.open(photo_path) as photo:
         photo = photo.convert("RGB")
@@ -187,10 +203,13 @@ for photo_path in photo_paths:
             photo_path, format="JPEG", quality=84,
             optimize=True, progressive=True, subsampling=1,
         )
+    shutil.copy2(photo_path, cached_photo)
+    processed_photos += 1
 photo_bytes_after = sum(path.stat().st_size for path in photo_paths)
 print(
     f"080d photos ({len(photo_paths)}): "
-    f"{photo_bytes_before} -> {photo_bytes_after} bytes"
+    f"{photo_bytes_before} -> {photo_bytes_after} bytes "
+    f"({restored_photos} önbellekten, {processed_photos} yeni işlendi)"
 )
 
 # Keep the user-prepared 16:9 WhatsApp cover; do not rebuild it from the old round crop.
@@ -222,14 +241,14 @@ if not video_output.is_file():
         source_size = video_source.stat().st_size
         if source_size < 1024 * 1024:
             raise RuntimeError("070v videosu eksik indirildi; yayın durduruldu.")
-        subprocess.run([
-            "ffmpeg", "-y", "-i", str(video_source),
+        run_ffmpeg([
+            "-y", "-i", str(video_source),
             "-map", "0:v:0", "-map", "0:a?",
             "-vf", "scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
             "-c:v", "libx264", "-preset", "medium", "-crf", "27",
             "-maxrate", "1800k", "-bufsize", "3600k", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(video_tmp),
-        ], check=True)
+        ])
         if not video_tmp.is_file() or video_tmp.stat().st_size >= source_size:
             raise RuntimeError("070v videosu küçültülemedi; yayın durduruldu.")
         with video_tmp.open("rb") as optimized:
@@ -247,10 +266,10 @@ if not video_output.is_file():
 
 poster = video_output.with_name("070v-poster.jpg")
 if not poster.is_file():
-    subprocess.run([
-        "ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", "0.1", "-i", str(video_output),
+    run_ffmpeg([
+        "-hide_banner", "-loglevel", "error", "-ss", "0.1", "-i", str(video_output),
         "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", "-y", str(poster),
-    ], check=True)
+    ])
 if not poster.is_file() or poster.stat().st_size == 0:
     raise RuntimeError("070v video ilk kare görseli oluşturulamadı.")
 print(f"070v video ilk kare görseli hazır: {poster.stat().st_size} bytes")

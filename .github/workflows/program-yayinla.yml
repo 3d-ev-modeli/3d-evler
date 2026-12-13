@@ -31,17 +31,26 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r program/tools/requirements.txt
+      - name: Install bundled FFmpeg
+        run: python -m pip install imageio-ffmpeg
       - name: Restore optimized 080d video
         id: cache-080d-video
         uses: actions/cache/restore@v4
         with:
           path: program/media/080d.mp4
           key: 080d-video-v1-14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo
-      - name: Install ffmpeg for 080d video processing
-        if: steps.cache-080d-video.outputs.cache-hit != 'true'
-        run: |
-          python -m pip install imageio-ffmpeg
-          python -c "import imageio_ffmpeg, pathlib; print(pathlib.Path(imageio_ffmpeg.get_ffmpeg_exe()).parent)" >> "$GITHUB_PATH"
+      - name: Restore optimized 080d photos
+        id: cache-080d-photos
+        uses: actions/cache/restore@v4
+        with:
+          path: .media-cache/080d
+          key: 080d-photos-v1-${{ hashFiles('program/ref-080d/360-fotograf-*.jpg', 'program/covers/080d-round.jpg') }}
+      - name: Restore 080d video poster
+        id: cache-080d-poster
+        uses: actions/cache/restore@v4
+        with:
+          path: program/media/080d-poster.jpg
+          key: 080d-poster-v1-14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo
       - name: Restore optimized 070v video
         id: cache-070v-video
         uses: actions/cache/restore@v4
@@ -49,16 +58,26 @@ jobs:
           path: program/media/070v.mp4
           key: 070v-video-v1-1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z
       - name: Generate 080d first-frame poster
-        run: |
-          python -m pip install imageio-ffmpeg
-          python -c "import imageio_ffmpeg, pathlib; print(pathlib.Path(imageio_ffmpeg.get_ffmpeg_exe()).parent)" >> "$GITHUB_PATH"
-          python -c "import imageio_ffmpeg, subprocess; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'error', '-ss', '0.1', '-i', 'program/media/080d.mp4', '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '4', '-y', 'program/media/080d-poster.jpg'], check=True)"
+        if: steps.cache-080d-poster.outputs.cache-hit != 'true'
+        run: python -c "import imageio_ffmpeg, subprocess; subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-hide_banner', '-loglevel', 'error', '-ss', '0.1', '-i', 'program/media/080d.mp4', '-frames:v', '1', '-vf', 'scale=360:-2', '-q:v', '4', '-y', 'program/media/080d-poster.jpg'], check=True)"
       - name: AktarÄ±m kodunu kontrol et
         run: python -m unittest discover -s program/tests -v
       - name: Siteyi hazÄ±rla
         env:
           GOOGLE_DRIVE_API_KEY: ${{ secrets.GOOGLE_DRIVE_API_KEY }}
         run: python program/tools/prepare_site.py
+      - name: Cache 080d optimized photos
+        if: steps.cache-080d-photos.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .media-cache/080d
+          key: 080d-photos-v1-${{ hashFiles('program/ref-080d/360-fotograf-*.jpg', 'program/covers/080d-round.jpg') }}
+      - name: Cache 080d video poster
+        if: steps.cache-080d-poster.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: program/media/080d-poster.jpg
+          key: 080d-poster-v1-14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo
       - name: Stage optimized 070v video for cache
         if: steps.cache-070v-video.outputs.cache-hit != 'true'
         run: cp _site/program/media/070v.mp4 program/media/070v.mp4
