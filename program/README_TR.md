@@ -92,3 +92,14 @@ Maket raporunda yalnızca maketin başarılı açılışları sayılır ve portf
 Dört WhatsApp katalog yönlendirmesi ayrıca `kaynak=pdf` olarak sayım gönderir: daire yeşil/mavi ve villa yeşil/mavi. Bu sayım, PDF dosyası Drive’da açılmadan önce katalog bağlantısının açılışını gösterir.
 
 Sayımın yeni ziyaretlerde başlaması için bu sürümün yayımlanmış olması gerekir. Silinmiş eski rapor dışa aktarımları sayaç verisini geri getirmez; rapor ekranı/çıktısı ayrıca oluşturulup erişimi doğrulanmalıdır. Rapor düzenini kayıtlar geldikten sonra netleştireceğiz.
+
+## Raporlama düzeltmesi - 13 Aralık 2026
+
+- Katalog paylaşım sayfaları `/katalog?tur=daire|villa&renk=yesil|mavi` servisine yönlenir. Kayıt tamamlandıktan sonra aynı Drive dosyası açılır. Eski katalog POST istekleri de kabul edilir.
+- Yeni doğrulanmış sayaç `/rapor?v=2` ile okunur (aynı Bearer yetkisi). Eski `/rapor` geçmiş ham kayıtlar içindir; yeni raporla birleştirilmez.
+- Maket: yalnızca başarılı model yükleme olayı; kat değişimi ve düğmeler dahil değildir. Her yeniden sayfa açılışı sayılır, 10 saniyelik sunucu engeli yoktur.
+- PDF portföy bağlantıları renk taşır. Aynı anonim tarayıcı, portföy ve renk için ilk tıklamadan itibaren 5 dakika tek etkileşim sayılır. Diğer renk veya portföy ayrı sayılır. Anonim kod sunucu alanında HttpOnly cookie ile tutulur; kişi kimliği/IP veritabanına yazılmaz.
+- Renk taşımayan eski PDF kopyaları yalnızca `pdf_eski/ham_tiklama` olarak tutulur. İndirilmiş eski PDF'nin kendisini açmak ölçülemez; katalog paylaşım bağlantısından giriş ölçülür.
+- Gün sınırları Europe/Istanbul 00.00'dır. Yeni ölçümün başlangıcı v2 metadata içindedir. Yayın öncesi veri geriye dönük üretilemez.
+- Worker kaynak yedeği: `program/tools/report_worker.mjs`. Cloudflare `portfoy-rapor`, mevcut `DB` ve `RAPOR_ANAHTARI` bağları korunur; eski `istatistik` tablosu değiştirilmez.
+- 13 Aralık canlı doğrulama girişleri test trafiğidir; organik ziyaret olarak yorumlanmamalıdır.
