@@ -1,5 +1,6 @@
 """Make a Pages artifact without exposing tests, tools, backups or git internals."""
 from pathlib import Path
+import os
 import shutil
 
 root = Path.cwd()
@@ -119,6 +120,7 @@ shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
 # Download and compress the 080d MP4 before adding it to Pages.
 import subprocess
 import urllib.request
+from urllib.parse import urlencode
 from PIL import Image as PILImage
 
 video_output = site / "program" / "media" / "080d.mp4"
@@ -202,7 +204,12 @@ video_output = site / "program" / "media" / "070v.mp4"
 if not video_output.is_file():
     video_source = root / ".070v-source-download.mp4"
     video_tmp = video_output.with_name("070v-optimized.mp4")
-    video_url = "https://drive.google.com/uc?export=download&id=1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z&confirm=t"
+    drive_api_key = os.environ.get("GOOGLE_DRIVE_API_KEY", "")
+    if not drive_api_key:
+        raise RuntimeError("070v videosu indirilemedi; Drive API anahtarı eksik.")
+    video_url = "https://www.googleapis.com/drive/v3/files/1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z?" + urlencode({
+        "alt": "media", "key": drive_api_key,
+    })
     request = urllib.request.Request(video_url, headers={"User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(request, timeout=240) as response:
