@@ -10,7 +10,7 @@
 - Fiyat veya ek açıklama maketin üzerine basılmaz. Kat seçicileri, modelde bulunan katları göstermeye devam eder.
 - Modelde mobilya bulunabilir. Oda adları gösterilmez.
 - Işık, gölge ve doku kalitesi 078d’de onaylanan GLB/render sonucunu izler.
-- Villa portföyleri birden fazla kat içerir. Zemin kat modeli bahçe, çiçekler ve çevre düzeniyle birlikte hazırlanır; zemin kat 078d’deki bahçe ve zemin kurallarını izler.
+- Villa portföyleri birden fazla kat içerir. Zemin kat modeli bahçe, çiçekler ve çevre düzeniyle birlikte hazırlanır; yeni bahçelerin ağaç ve bitki stili için 070v referans alınır.
 - Model çevresindeki gereksiz yönlendirme yazıları, kapak fotoğrafı, konum, video, galeri ve eski işlem düğmeleri eklenmez.
 - 360 fotoğrafları ve giriş/kat okları kullanıcı tarafından yerleştirilir; bu işaretlerin konumları korunur.
 
@@ -71,7 +71,8 @@
 - 068v’de kullanıcı tarafından onaylanan `soft-sun-plaster-v1` profili yeni modern portföy aktarımlarında başlangıç görünüşü olarak uygulanır. Mevcut portföy kayıtlarına geriye dönük eklenmez.
 - Güneş/gölge değerleri: current lighting, gerçek zamanlı gölge açık, hemisphere 1.25, key 2.0, fill 0.35, shadow intensity 0.45, shadow radius 4. Bu radius 068v’de beğenilen gölgeleri bir miktar daha yumuşatır.
 - Sıva yüzey değerleri: `PaintedPlaster017` için malzeme rengi 1.05, normal haritası 3, doku kontrastı 1.7, bump 0.03. Malzeme adı yeni GLB’de farklıysa profil kendiliğinden başka materyali tahmin edip değiştirmez; duvar materyali eşleştirilip görsel olarak doğrulanır.
-- Villa bahçesinde çim alanının dış sınırında 068v’deki gibi zemine hacim veren, devamlı ve ölçülü bir kenar/kalınlık modellenir. 068v GLB’sinde bu, ayrı `068v_Garden_Edge_Mesh` ve `068v_Garden_Lawn_Mesh` nesneleriyle hazırlanmıştır. Yeni portföylerde sınır bütün açılardan kontrol edilir; çim düz bir levha gibi bırakılmaz ve rastgele çiçek/ağaç eklenmez. Bu geometri kaynak bahçe modelinde hazırlanır; görüntüleyici eksik bahçe geometrisini uydurmaz.
+- Yeni bahçelerde 070v’de onaylanan stil kullanılır. Dallı ağaçlar, farklı yeşil tonlarında yaprak kümeleri ve birkaç renkte çiçek grubu yerleştirilir. Çim kenarı kıvrımlı, asimetrik ve hafif kalın olur. Bahçenin sınırı portföy referansına göre çeşitlenir ve her açılışta aynı kalır.
+- Yeni peyzaj hazırlanacak zemin kat için `config/portfolios.json` dosyasındaki portföyün `presentation.gardenPreset` değerini `natural-garden-v1` yap. GLB’de hazır peyzaj varsa bu stili o peyzaja uygula ve görüntüleyicide ikinci bir bahçe oluşturma. Kediyi yalnızca o portföy için istendiğinde `presentation.gardenCat: true` ile ekle.
 - Maket üzerindeki 360° logo rozeti görünür ölçüsünün %80’ine indirilir (%20 küçük); tıklama alanı küçültülmez. Bu ayar WhatsApp kapak görselindeki 360° logosunu değiştirmez.
 - Bu profil ışık/gölge ve görünür yüzey karakterini standardize eder; yeni GLB’nin malzeme/UV düzeni değişirse her kat ayrı incelenir. Yeni profili kullanmak eski paylaşımları veya onaylı portföyleri kendiliğinden güncellemez.
 

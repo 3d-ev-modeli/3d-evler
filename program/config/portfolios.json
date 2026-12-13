@@ -1732,7 +1732,8 @@
       "presentation": {
         "cameraScale": 0.65,
         "preset": "soft-sun-plaster-v1",
-        "gardenPreset": "070v-corner-garden-v1"
+        "gardenPreset": "070v-corner-garden-v1",
+        "gardenCat": true
       }
     }
   }

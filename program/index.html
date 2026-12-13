@@ -767,7 +767,7 @@ function getPortfolioConfig(folder, name) {
   return { ...base, ...floor };
 }
 
-function add070vGarden(model) {
+function addNaturalGarden(model, ref, { gardenCat = false } = {}) {
   model.updateMatrixWorld(true);
   const house = new THREE.Box3();
   const floor = new THREE.Box3();
@@ -783,7 +783,7 @@ function add070vGarden(model) {
   const unit = Math.max(size.x, size.z);
   const groundY = (floor.isEmpty() ? house.min.y : floor.min.y) - unit * 0.012;
   const garden = new THREE.Group();
-  garden.name = "070v Cumhuriyet garden";
+  garden.name = "Natural garden";
   garden.position.set(center.x, groundY, center.z);
   garden.scale.setScalar(unit);
 
@@ -792,7 +792,7 @@ function add070vGarden(model) {
   const point = (x, z) => new THREE.Vector3(x * halfX, 0, z * halfZ);
   const random = THREE.MathUtils.seededRandom;
   // The same irregular layout is kept when the visitor changes floors.
-  let seed = 702026;
+  let seed = (Number.parseInt(ref, 10) || 70) * 10000 + 2026;
   const vary = (low, high) => THREE.MathUtils.lerp(low, high, random(seed++));
 
   const controls = [
@@ -885,9 +885,16 @@ function add070vGarden(model) {
   sprig.castShadow = true;
   garden.add(sprig);
 
+  if (gardenCat) addGardenCat(garden, point(0.52, 1.38), mesh, round, groundMaterial);
+
+  model.add(garden);
+  model.updateMatrixWorld(true);
+}
+
+function addGardenCat(garden, position, mesh, round, groundMaterial) {
   const cat = new THREE.Group();
   cat.name = "Garden cat";
-  cat.position.copy(point(0.52, 1.38));
+  cat.position.copy(position);
   cat.rotation.y = -0.65;
   garden.add(cat);
   const ginger = groundMaterial(0xc17842);
@@ -912,9 +919,6 @@ function add070vGarden(model) {
     new THREE.Vector3(-0.027, 0.073, -0.06), new THREE.Vector3(-0.03, 0.083, -0.044)
   ]);
   mesh(new THREE.TubeGeometry(tail, 14, 0.005, 7, false), ginger, new THREE.Vector3(), [1, 1, 1], cat);
-
-  model.add(garden);
-  model.updateMatrixWorld(true);
 }
 
 const viewer = document.getElementById("viewer");
@@ -2667,8 +2671,10 @@ obj.renderOrder = 10;
 
       const brightGroundPresentation = folder === "ref-024v" && floorRank(name) === 1;
       const presentation = resolvePresentation(getPortfolioConfig(folder, name));
-      if (folder === "ref-070v" && floorRank(name) === 1 && presentation.gardenPreset === "070v-corner-garden-v1") {
-        add070vGarden(model);
+      const naturalGarden = presentation.gardenPreset === "natural-garden-v1" ||
+        presentation.gardenPreset === "070v-corner-garden-v1";
+      if (floorRank(name) === 1 && naturalGarden) {
+        addNaturalGarden(model, folder?.replace(/^ref-/, ""), presentation);
       }
       activePresentation = presentation;
       const portfolioBounds = new THREE.Box3().setFromObject(model);

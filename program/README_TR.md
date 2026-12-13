@@ -5,7 +5,7 @@ Yeni portföyler için görsel ve etkileşim standardı [REFERANS_078D.md](REFER
 ## Portföy maket sayfası
 
 - Ana sayfa GLB modeli, modelde bulunan katları, kullanıcı yerleştirdiği 360 fotoğrafları ve okları gösterir.
-- Villalarda birden fazla kat bulunur. Zemin kat GLB’si 078d referansındaki bahçe, çiçek ve zemin düzenini taşır; kat seçimi görünür kalır.
+- Villalarda birden fazla kat bulunur. Bahçeli portföylerde zemin kat peyzajı 070v’nin ağaç ve bitki standardını izler. Kat seçimi görünür kalır.
 - Dubleks dairelerde daire1.glb ve daire2.glb, 1. Kat ve 2. Kat olarak görünür; bahçe/zemin kat zorunluluğu yoktur.
 - Sayfaya fiyat, PDF/katalog, harita, drone, normal fotoğraf galerisi veya video düğmesi eklenmez.
 - Bilgi düğmesi iki seçenek açar: Tanıtım Videosu ve Fiyat ve Bilgiler.
