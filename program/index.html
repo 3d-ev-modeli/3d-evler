@@ -1860,7 +1860,10 @@ function setupModelFeatures(folder, name, size) {
     button.className = "panorama-button";
     button.type = "button";
     button.textContent = "360° · " + (pano.title || `Oda ${index + 1}`);
-    button.addEventListener("click", () => openPanorama(pano));
+    button.addEventListener("click", () => {
+      portfolioReport("foto_360");
+      openPanorama(pano);
+    });
     panoramaButtons.appendChild(button);
 
     if (Array.isArray(pano.position) && pano.position.length === 3) {
@@ -1929,6 +1932,7 @@ function handlePanoramaMarkerClick(event) {
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(panoramaMarkers, false);
   if (hits.length && hits[0].object.userData.panorama) {
+    portfolioReport("foto_360");
     openPanorama(hits[0].object.userData.panorama);
   }
 }
@@ -2812,6 +2816,7 @@ async function openVilla(folder) {
 
         button.onclick = () => {
           if (button.classList.contains("active")) return;
+          portfolioReport("kat_secimi_" + floorRank(model.name));
           floors.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           button.classList.add("active");
           openModel(folder, model.name);
