@@ -87,7 +87,7 @@ Bu arayüz standardı yeni portföylerde varsayılan olarak uygulanır. Render v
 
 ## Portföy ve PDF tıklama sayacı
 
-Maket görüntülenmesi ve ana etkileşimler mevcut Cloudflare Worker sayacına gönderilir. Kaydedilen eylemler: portföy görüntülenmesi, video, bilgiler, fotoğraf galerisi, 360° oda noktası, konum, drone ve kat seçimi. Olaylar portföy referansı ve eylem adıyla ayrılır.
+Maket raporunda yalnızca maketin başarılı açılışları sayılır ve portföy referansına göre ayrılır. Düğme ve maket içi etkileşimler bu rapora dahil edilmez. Aynı sayfa oturumunda kat değiştirmek tek giriş sayılır; portföyü yeniden açmak yeni giriş oluşturur.
 
 Dört WhatsApp katalog yönlendirmesi ayrıca `kaynak=pdf` olarak sayım gönderir: daire yeşil/mavi ve villa yeşil/mavi. Bu sayım, PDF dosyası Drive’da açılmadan önce katalog bağlantısının açılışını gösterir.
 
