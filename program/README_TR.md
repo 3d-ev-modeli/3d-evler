@@ -83,3 +83,12 @@ Her yeni portföy paylaşım sayfasında 081d'de onaylanan maket ekranı düzeni
 - Mevcut portföy bağlantısı korunur. Yayından sonra eski bağlantı açılarak başlık, düğme, video/poster ve kayan yazı kontrol edilir.
 
 Bu arayüz standardı yeni portföylerde varsayılan olarak uygulanır. Render veya maket değişikliği ayrı bir iş ve açık talep gerektirir.
+
+
+## Portföy ve PDF tıklama sayacı
+
+Maket görüntülenmesi ve ana etkileşimler mevcut Cloudflare Worker sayacına gönderilir. Kaydedilen eylemler: portföy görüntülenmesi, video, bilgiler, fotoğraf galerisi, 360° oda noktası, konum, drone ve kat seçimi. Olaylar portföy referansı ve eylem adıyla ayrılır.
+
+Dört WhatsApp katalog yönlendirmesi ayrıca `kaynak=pdf` olarak sayım gönderir: daire yeşil/mavi ve villa yeşil/mavi. Bu sayım, PDF dosyası Drive’da açılmadan önce katalog bağlantısının açılışını gösterir.
+
+Sayımın yeni ziyaretlerde başlaması için bu sürümün yayımlanmış olması gerekir. Silinmiş eski rapor dışa aktarımları sayaç verisini geri getirmez; rapor ekranı/çıktısı ayrıca oluşturulup erişimi doğrulanmalıdır. Rapor düzenini kayıtlar geldikten sonra netleştireceğiz.
