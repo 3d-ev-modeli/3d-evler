@@ -1545,6 +1545,194 @@
         "preset": "soft-sun-plaster-v1"
       },
       "sharePath": "./share/ref-081d-20261212-v2.html"
+    },
+    "ref-070v": {
+      "ref": "070v",
+      "location": "SİLİVRİ · MİMAR SİNAN",
+      "details": "Satılık Sıfır 4+2 İkiz Villa",
+      "floors": {
+        "bodrum.glb": {
+          "panoramaPhotos": [],
+          "panoramas": [],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "zemin.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "070v-zemin-01",
+              "sourceName": "IMG_20261211_165435_00_022.jpg",
+              "title": "zemin · 360° Fotoğraf 1",
+              "url": "./360/070v/zemin/070v-zemin-01.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-01-thumb.jpg"
+            },
+            {
+              "id": "070v-zemin-02",
+              "sourceName": "IMG_20261211_171019_00_028.jpg",
+              "title": "zemin · 360° Fotoğraf 2",
+              "url": "./360/070v/zemin/070v-zemin-02.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-02-thumb.jpg"
+            },
+            {
+              "id": "070v-zemin-03",
+              "sourceName": "IMG_20261211_170532_00_027.jpg",
+              "title": "zemin · 360° Fotoğraf 3",
+              "url": "./360/070v/zemin/070v-zemin-03.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-03-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "070v-zemin-01",
+              "title": "zemin · 360° Fotoğraf 1",
+              "url": "./360/070v/zemin/070v-zemin-01.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-01-thumb.jpg",
+              "position": [
+                -0.231085532458845,
+                -1.1102230246251565e-16,
+                -0.3395148275536591
+              ]
+            },
+            {
+              "driveFileId": "070v-zemin-02",
+              "title": "zemin · 360° Fotoğraf 2",
+              "url": "./360/070v/zemin/070v-zemin-02.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-02-thumb.jpg",
+              "position": [
+                -0.2566637735118748,
+                0,
+                0.22877647965339104
+              ]
+            },
+            {
+              "driveFileId": "070v-zemin-03",
+              "title": "zemin · 360° Fotoğraf 3",
+              "url": "./360/070v/zemin/070v-zemin-03.jpg",
+              "thumbnailUrl": "./360/070v/zemin/070v-zemin-03-thumb.jpg",
+              "position": [
+                -0.05394726688665651,
+                0.01500005457406958,
+                0.004685953609016093
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              0.055360660773273465,
+              0.010000007789053349,
+              0.19495057393711446
+            ],
+            "direction": [
+              1.2246467991473532e-16,
+              0,
+              -1
+            ],
+            "length": 0.06177994119823457,
+            "moveAmount": 0.007413592943788148
+          },
+          "stairArrows": []
+        },
+        "1-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "070v-1-kat-01",
+              "sourceName": "IMG_20261211_165847_00_025.jpg",
+              "title": "1-kat · 360° Fotoğraf 1",
+              "url": "./360/070v/1-kat/070v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-01-thumb.jpg"
+            },
+            {
+              "id": "070v-1-kat-02",
+              "sourceName": "IMG_20261211_165817_00_023.jpg",
+              "title": "1-kat · 360° Fotoğraf 2",
+              "url": "./360/070v/1-kat/070v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-02-thumb.jpg"
+            },
+            {
+              "id": "070v-1-kat-03",
+              "sourceName": "IMG_20261211_165832_00_024.jpg",
+              "title": "1-kat · 360° Fotoğraf 3",
+              "url": "./360/070v/1-kat/070v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-03-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "070v-1-kat-01",
+              "title": "1-kat · 360° Fotoğraf 1",
+              "url": "./360/070v/1-kat/070v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-01-thumb.jpg",
+              "position": [
+                -0.04850075422606537,
+                0.014981295206995088,
+                0.10437668580996844
+              ]
+            },
+            {
+              "driveFileId": "070v-1-kat-02",
+              "title": "1-kat · 360° Fotoğraf 2",
+              "url": "./360/070v/1-kat/070v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-02-thumb.jpg",
+              "position": [
+                -0.07173434720747646,
+                0.014981308053612235,
+                -0.05794813543902563
+              ]
+            },
+            {
+              "driveFileId": "070v-1-kat-03",
+              "title": "1-kat · 360° Fotoğraf 3",
+              "url": "./360/070v/1-kat/070v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/070v/1-kat/070v-1-kat-03-thumb.jpg",
+              "position": [
+                0.11766710716643661,
+                0.014981305324515219,
+                -0.09247286023128039
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        },
+        "2-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "070v-2-kat-01",
+              "sourceName": "IMG_20261211_165911_00_026.jpg",
+              "title": "2-kat · 360° Fotoğraf 1",
+              "url": "./360/070v/2-kat/070v-2-kat-01.jpg",
+              "thumbnailUrl": "./360/070v/2-kat/070v-2-kat-01-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "070v-2-kat-01",
+              "title": "2-kat · 360° Fotoğraf 1",
+              "url": "./360/070v/2-kat/070v-2-kat-01.jpg",
+              "thumbnailUrl": "./360/070v/2-kat/070v-2-kat-01-thumb.jpg",
+              "position": [
+                -0.06921632264487076,
+                0.014988819712054593,
+                -0.002225614460921399
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "activeFloors": [
+        "bodrum.glb",
+        "zemin.glb",
+        "1-kat.glb",
+        "2-kat.glb"
+      ],
+      "coverImage": "./covers/070v-wa-cover.jpg",
+      "sharePath": "./share/ref-070v-20261213.html",
+      "presentation": {
+        "cameraScale": 0.65,
+        "preset": "soft-sun-plaster-v1"
+      }
     }
   }
 }

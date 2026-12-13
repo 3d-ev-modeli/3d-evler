@@ -197,4 +197,55 @@ if not cover_output.is_file():
     raise RuntimeError("080d WhatsApp kapağı bulunamadı.")
 print(f"080d WhatsApp kapağı korundu: {cover_output.stat().st_size} bytes")
 
+# Download and optimize the 070v intro video for the public portfolio page.
+video_output = site / "program" / "media" / "070v.mp4"
+if not video_output.is_file():
+    video_source = root / ".070v-source-download.mp4"
+    video_tmp = video_output.with_name("070v-optimized.mp4")
+    video_url = "https://drive.google.com/uc?export=download&id=1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z"
+    request = urllib.request.Request(video_url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=240) as response:
+            header = response.read(16)
+            if len(header) < 12 or header[4:8] != b"ftyp":
+                raise RuntimeError("070v Drive videosu geçerli MP4 olarak alınamadı.")
+            with video_source.open("wb") as output_file:
+                output_file.write(header)
+                shutil.copyfileobj(response, output_file)
+        source_size = video_source.stat().st_size
+        if source_size < 1024 * 1024:
+            raise RuntimeError("070v videosu eksik indirildi; yayın durduruldu.")
+        subprocess.run([
+            "ffmpeg", "-y", "-i", str(video_source),
+            "-map", "0:v:0", "-map", "0:a?",
+            "-vf", "scale=w='min(1280,iw)':h='min(1280,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "27",
+            "-maxrate", "1800k", "-bufsize", "3600k", "-pix_fmt", "yuv420p",
+            "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(video_tmp),
+        ], check=True)
+        if not video_tmp.is_file() or video_tmp.stat().st_size >= source_size:
+            raise RuntimeError("070v videosu küçültülemedi; yayın durduruldu.")
+        with video_tmp.open("rb") as optimized:
+            header = optimized.read(16)
+        if len(header) < 12 or header[4:8] != b"ftyp":
+            raise RuntimeError("070v sıkıştırılmış videosu geçerli MP4 değil.")
+        video_tmp.replace(video_output)
+        print(f"070v video: {source_size} -> {video_output.stat().st_size} bytes")
+    except Exception:
+        video_source.unlink(missing_ok=True)
+        video_tmp.unlink(missing_ok=True)
+        raise
+    finally:
+        video_source.unlink(missing_ok=True)
+
+poster = video_output.with_name("070v-poster.jpg")
+if not poster.is_file():
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", "0.1", "-i", str(video_output),
+        "-frames:v", "1", "-vf", "scale=360:-2", "-q:v", "4", "-y", str(poster),
+    ], check=True)
+if not poster.is_file() or poster.stat().st_size == 0:
+    raise RuntimeError("070v video ilk kare görseli oluşturulamadı.")
+print(f"070v video ilk kare görseli hazır: {poster.stat().st_size} bytes")
+
 (site / ".nojekyll").touch()

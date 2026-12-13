@@ -11,7 +11,8 @@
     "067v": "https://drive.google.com/file/d/1V7W8x02HmoIiiFz6-C8Ok-72g_akFLOk/view?usp=drivesdk",
     "30v": "https://drive.google.com/file/d/1H7fhVs74GIyiP1yb673nfSrmj1k1Omdp/view?usp=drivesdk",
     "68v": "https://drive.google.com/file/d/1JtGX1vl7WW_VD0cebG5uPMQqnB3z6xmd/view?usp=drivesdk",
-    "80d": "https://drive.google.com/file/d/14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo/view?usp=drivesdk"
+    "80d": "https://drive.google.com/file/d/14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo/view?usp=drivesdk",
+    "70v": "https://drive.google.com/file/d/1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z/view?usp=drivesdk"
   },
   "details": {
     "64v": "https://docs.google.com/document/d/1WWefJboRM6tkrKWuyvLwcX1EUDfahv3d2TRPgqemZKc/edit?usp=sharing",
@@ -24,7 +25,8 @@
     "067v": "https://docs.google.com/document/d/1tfDBcqFW13PHxG7ZpwVE0JQ5gtrCdWASFGsl2Aqe2sg/edit?usp=drivesdk",
     "30v": "https://docs.google.com/document/d/17EBLGN815MrwhrO02DUpB7kbv2yY9qLE/edit?usp=drivesdk",
     "68v": "https://docs.google.com/document/d/1v9bvQiInLKwBLk6J6bHybfQT3mZKXvbrHDu-y9qVGt0/edit?usp=drivesdk",
-    "80d": "https://docs.google.com/document/d/1qLOtpX6B4LyxuOdpQPn2ROcJYY7U3vpsWZ1K8sb6wH4/edit?usp=drivesdk"
+    "80d": "https://docs.google.com/document/d/1qLOtpX6B4LyxuOdpQPn2ROcJYY7U3vpsWZ1K8sb6wH4/edit?usp=drivesdk",
+    "70v": "https://docs.google.com/document/d/1U_APG972CruQoW87VyFZbUkwMQfblqXaYXiALV-V-D8/edit?usp=drivesdk"
   },
   "locations": {
     "65v": "https://www.google.com/maps/search/?api=1&query=40.97852021808175%2C28.601236083225125",
@@ -38,13 +40,14 @@
     "066v-test": "./media/ref-066v-intro.mp4",
     "67v": "./media/ref-067v-intro.mp4",
     "78d": "./media/ref-078d-intro.mp4",
-    "68v": "./media/68v-7fac58567b1fd6e4.mp4"
+    "68v": "./media/68v-7fac58567b1fd6e4.mp4",
+    "70v": "./media/070v.mp4"
   },
   "photos": {},
   "drones": {},
   "statuses": {
-    "999d": "İptal",
-    "999v": "İptal",
-    "64v": "İptal"
+    "999d": "\u0130ptal",
+    "999v": "\u0130ptal",
+    "64v": "\u0130ptal"
   }
 }
