@@ -900,7 +900,6 @@ locationButton.addEventListener("click", () => {
   if (!activeLocation || tourClosed) return;
   const mapTarget = locationEmbedTarget(activeLocation);
   if (!mapTarget) return;
-  portfolioReport("konum");
   closePanorama();
   ++musicRequest;
   backgroundMusic.pause();
@@ -914,7 +913,6 @@ const droneButton = document.getElementById("droneOpenButton");
 let activeDrone = null;
 droneButton.addEventListener("click", () => {
   if (!activeDrone || tourClosed) return;
-  portfolioReport("drone");
   closePanorama();
   ++musicRequest;
   backgroundMusic.pause();
@@ -1085,7 +1083,6 @@ let activePhotos = null;
 
 photosButton.addEventListener("click", () => {
     if (!activePhotos || tourClosed) return;
-  portfolioReport("fotograflar");
     closePanorama();
     ++musicRequest;
     backgroundMusic.pause();
@@ -1170,7 +1167,6 @@ function applyVideo(folder, name) {
 
 detailButton.addEventListener("click", () => {
   if (!activeDetail || tourClosed) return;
-  portfolioReport("bilgiler");
   closePanorama();
   ++musicRequest;
   backgroundMusic.pause();
@@ -1209,7 +1205,6 @@ function openVideo() {
     ? localTarget
     : sharedVideoUrl ? {kind:"iframe", url:sharedVideoUrl, source:sharedVideoUrl} : localTarget;
   if (!target || tourClosed) return;
-  portfolioReport("video");
   closePanorama();
   ++musicRequest;
   musicNeedsGesture = false;
@@ -1861,7 +1856,6 @@ function setupModelFeatures(folder, name, size) {
     button.type = "button";
     button.textContent = "360° · " + (pano.title || `Oda ${index + 1}`);
     button.addEventListener("click", () => {
-      portfolioReport("foto_360");
       openPanorama(pano);
     });
     panoramaButtons.appendChild(button);
@@ -1932,7 +1926,6 @@ function handlePanoramaMarkerClick(event) {
   raycaster.setFromCamera(pointer, camera);
   const hits = raycaster.intersectObjects(panoramaMarkers, false);
   if (hits.length && hits[0].object.userData.panorama) {
-    portfolioReport("foto_360");
     openPanorama(hits[0].object.userData.panorama);
   }
 }
@@ -2816,7 +2809,6 @@ async function openVilla(folder) {
 
         button.onclick = () => {
           if (button.classList.contains("active")) return;
-          portfolioReport("kat_secimi_" + floorRank(model.name));
           floors.querySelectorAll("button").forEach(b => b.classList.remove("active"));
           button.classList.add("active");
           openModel(folder, model.name);
