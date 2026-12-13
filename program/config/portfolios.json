@@ -1548,7 +1548,7 @@
     },
     "ref-070v": {
       "ref": "070v",
-      "location": "SİLİVRİ · MİMAR SİNAN",
+      "location": "SİLİVRİ · CUMHURİYET",
       "details": "Satılık Sıfır 4+2 İkiz Villa",
       "floors": {
         "bodrum.glb": {
@@ -1731,7 +1731,8 @@
       "sharePath": "./share/ref-070v-20261213.html",
       "presentation": {
         "cameraScale": 0.65,
-        "preset": "soft-sun-plaster-v1"
+        "preset": "soft-sun-plaster-v1",
+        "gardenPreset": "070v-corner-garden-v1"
       }
     }
   }

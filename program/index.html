@@ -767,6 +767,125 @@ function getPortfolioConfig(folder, name) {
   return { ...base, ...floor };
 }
 
+function add070vGarden(model) {
+  model.updateMatrixWorld(true);
+  const house = new THREE.Box3();
+  const floor = new THREE.Box3();
+  let entrance = null;
+  model.traverse(object => {
+    if (!object.isMesh) return;
+    if (/^(Wall|Opening|DoorLeaf)$/i.test(object.name)) house.expandByObject(object);
+    if (/^Floor$/i.test(object.name)) floor.expandByObject(object);
+    if (!entrance && /^DoorLeaf$/i.test(object.name)) entrance = object;
+  });
+  if (house.isEmpty()) return;
+
+  const boundsSize = house.getSize(new THREE.Vector3());
+  const unit = Math.max(boundsSize.x, boundsSize.z, 0.1);
+  const marginX = unit * 0.19;
+  const marginZ = unit * 0.19;
+  const groundY = (floor.isEmpty() ? house.min.y : floor.min.y) - unit * 0.012;
+  const garden = new THREE.Group();
+  garden.name = "070v_Cumhuriyet_Garden";
+  garden.userData.portfolioGarden = true;
+
+  const grass = new THREE.MeshStandardMaterial({ color: 0x718b60, roughness: 0.96 });
+  const soil = new THREE.MeshStandardMaterial({ color: 0x574838, roughness: 1 });
+  const edging = new THREE.MeshStandardMaterial({ color: 0xb5ad98, roughness: 0.88 });
+  const stone = new THREE.MeshStandardMaterial({ color: 0xc9c6bd, roughness: 0.9 });
+  const bark = new THREE.MeshStandardMaterial({ color: 0x73563f, roughness: 1 });
+  const leaves = [0x52704b, 0x607e53, 0x6e895a].map(color =>
+    new THREE.MeshStandardMaterial({ color, roughness: 0.96 })
+  );
+  const shrubMaterials = [0x5d784b, 0x6d8753, 0x4e6c48].map(color =>
+    new THREE.MeshStandardMaterial({ color, roughness: 0.98 })
+  );
+  const flower = new THREE.MeshStandardMaterial({ color: 0xe9d8c2, roughness: 0.9 });
+
+  const add = (geometry, material, x, y, z, name) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.position.set(x, y, z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    garden.add(mesh);
+    return mesh;
+  };
+  const addBox = (material, x, y, z, sx, sy, sz, name) =>
+    add(new THREE.BoxGeometry(sx, sy, sz), material, x, y, z, name);
+
+  const cx = (house.min.x + house.max.x) / 2;
+  const cz = (house.min.z + house.max.z) / 2;
+  const plotWidth = boundsSize.x + marginX * 2;
+  const plotDepth = boundsSize.z + marginZ * 2;
+  const lawn = add(new THREE.PlaneGeometry(plotWidth, plotDepth), grass, cx, groundY, cz, "070v_Lawn");
+  lawn.rotation.x = -Math.PI / 2;
+
+  // Low planted borders frame the yard while keeping the house walls and rooms clear.
+  const bedY = groundY + unit * 0.008;
+  const bedDepth = marginZ * 0.58;
+  const bedWidth = marginX * 0.58;
+  addBox(soil, cx, bedY, house.min.z - marginZ * 0.58, plotWidth * 0.9, unit * 0.006, bedDepth, "070v_FarPlanter");
+  addBox(soil, house.min.x - marginX * 0.58, bedY, cz, bedWidth, unit * 0.006, plotDepth * 0.72, "070v_SidePlanter");
+  addBox(edging, cx, bedY + unit * 0.004, house.min.z - marginZ, plotWidth * 0.9, unit * 0.012, unit * 0.018, "070v_PlanterEdge");
+  addBox(edging, house.min.x - marginX, bedY + unit * 0.004, cz, unit * 0.018, unit * 0.012, plotDepth * 0.72, "070v_PlanterEdge");
+
+  const addTree = (x, z, size, index) => {
+    const trunkHeight = size * 0.13;
+    const trunk = add(new THREE.CylinderGeometry(size * 0.018, size * 0.026, trunkHeight, 7), bark,
+      x, groundY + trunkHeight / 2, z, `070v_TreeTrunk_${index}`);
+    trunk.castShadow = true;
+    const crownY = groundY + trunkHeight + size * 0.085;
+    add(new THREE.IcosahedronGeometry(size * 0.09, 1), leaves[index % leaves.length], x, crownY, z, `070v_TreeCrown_${index}`);
+    add(new THREE.IcosahedronGeometry(size * 0.066, 1), leaves[(index + 1) % leaves.length], x - size * 0.052, crownY - size * 0.012, z + size * 0.025, `070v_TreeCrown_${index}a`);
+    add(new THREE.IcosahedronGeometry(size * 0.066, 1), leaves[(index + 2) % leaves.length], x + size * 0.048, crownY + size * 0.014, z - size * 0.028, `070v_TreeCrown_${index}b`);
+  };
+  const addShrubs = (x, z, count, spacing, index) => {
+    for (let i = 0; i < count; i++) {
+      const px = x + (i - (count - 1) / 2) * spacing;
+      const radius = unit * (0.037 + (i % 2) * 0.006);
+      add(new THREE.IcosahedronGeometry(radius, 1), shrubMaterials[(index + i) % shrubMaterials.length],
+        px, groundY + radius * 0.66, z, `070v_Shrub_${index}_${i}`);
+      if (i % 2 === 0) {
+        add(new THREE.SphereGeometry(unit * 0.009, 6, 5), flower,
+          px + radius * 0.48, groundY + radius * 1.2, z - radius * 0.2, `070v_Flower_${index}_${i}`);
+      }
+    }
+  };
+
+  // Three modest trees and clipped shrubs give the corner plot a landscaped frame.
+  addTree(house.max.x + marginX * 0.52, house.min.z - marginZ * 0.48, unit, 0);
+  addTree(house.min.x - marginX * 0.48, house.min.z - marginZ * 0.48, unit * 0.88, 1);
+  addTree(house.min.x - marginX * 0.48, house.max.z + marginZ * 0.5, unit * 0.82, 2);
+  addShrubs(cx + boundsSize.x * 0.12, house.min.z - marginZ * 0.6, 5, unit * 0.075, 0);
+  addShrubs(house.min.x - marginX * 0.6, cz - boundsSize.z * 0.08, 4, unit * 0.072, 1);
+
+  if (entrance) {
+    const doorBox = new THREE.Box3().setFromObject(entrance);
+    const door = doorBox.getCenter(new THREE.Vector3());
+    const sideDistances = [
+      { x: -1, z: 0, d: Math.abs(door.x - house.min.x) },
+      { x: 1, z: 0, d: Math.abs(house.max.x - door.x) },
+      { x: 0, z: -1, d: Math.abs(door.z - house.min.z) },
+      { x: 0, z: 1, d: Math.abs(house.max.z - door.z) },
+    ].sort((a, b) => a.d - b.d)[0];
+    const stepCount = 4;
+    const pathLength = marginX * 1.05;
+    for (let i = 0; i < stepCount; i++) {
+      const distance = pathLength * ((i + 1) / stepCount);
+      addBox(stone,
+        door.x + sideDistances.x * distance,
+        groundY + unit * 0.006,
+        door.z + sideDistances.z * distance,
+        unit * 0.075, unit * 0.008, unit * 0.075,
+        `070v_EntryStone_${i + 1}`);
+    }
+  }
+
+  model.add(garden);
+  model.updateMatrixWorld(true);
+}
+
 const viewer = document.getElementById("viewer");
 const tour = document.getElementById("tour");
 const panel = document.getElementById("panel");
@@ -2517,6 +2636,9 @@ obj.renderOrder = 10;
 
       const brightGroundPresentation = folder === "ref-024v" && floorRank(name) === 1;
       const presentation = resolvePresentation(getPortfolioConfig(folder, name));
+      if (folder === "ref-070v" && floorRank(name) === 1 && presentation.gardenPreset === "070v-corner-garden-v1") {
+        add070vGarden(model);
+      }
       activePresentation = presentation;
       const portfolioBounds = new THREE.Box3().setFromObject(model);
       const portfolioCenter = portfolioBounds.getCenter(new THREE.Vector3());
