@@ -1,7 +1,7 @@
 const VERSION = '2026-12-13-v2';
 const CATALOGS = {
-  "villa_yesil": "https://drive.google.com/file/d/1AFgwQhG2lzTSjDoLFv91mfcWMlpw5fSW/view?usp=drivesdk",
-  "villa_mavi": "https://drive.google.com/file/d/19e6ks1QWlAvazVvYa19pXkv1rsG7FDOB/view?usp=drivesdk",
+  "villa_yesil": "https://drive.google.com/file/d/1OYSTe2xPhCDhqceYgX4a-LHa8b7ecWDz/view?usp=drivesdk",
+  "villa_mavi": "https://drive.google.com/file/d/1DC_GyGerOt17JNnqK-ZrN8tXrqITlYeR/view?usp=drivesdk",
   "daire_yesil": "https://drive.google.com/file/d/13jZVIhSqbBtFTsfwquo-QQuyqZSHbo0a/view?usp=drivesdk",
   "daire_mavi": "https://drive.google.com/file/d/1CwmNinwJBsANO_s2plNR06IdP9ADsGLP/view?usp=drivesdk"
 };
