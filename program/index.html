@@ -2671,6 +2671,8 @@ obj.renderOrder = 10;
 
       const brightGroundPresentation = folder === "ref-024v" && floorRank(name) === 1;
       const presentation = resolvePresentation(getPortfolioConfig(folder, name));
+      const placementBounds = presentation.placementBasis === "model"
+        ? new THREE.Box3().setFromObject(model) : null;
       const naturalGarden = presentation.gardenPreset === "natural-garden-v1" ||
         presentation.gardenPreset === "070v-corner-garden-v1";
       if (floorRank(name) === 1 && naturalGarden) {
@@ -2795,6 +2797,11 @@ obj.renderOrder = 10;
       }
       applyPlatformStyle(folder, name);
       setupModelFeatures(folder, name, size);
+      if (placementBounds) {
+        const placementCenter = placementBounds.getCenter(new THREE.Vector3());
+        featureGroup.position.set(placementCenter.x - center.x,
+          placementBounds.min.y - portfolioBounds.min.y, placementCenter.z - center.z);
+      }
       currentModel = model;
       modelHasLights = false;
       model.traverse(object => {
