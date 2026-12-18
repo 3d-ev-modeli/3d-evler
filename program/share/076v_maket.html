@@ -1087,7 +1087,7 @@ let activeDetail = null;
 function detailTarget(value) {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password) return null;
+    if ((url.protocol !== "https:" && url.protocol !== "file:") || url.username || url.password) return null;
     const match = url.hostname === "docs.google.com" && url.pathname.match(/^\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
     if (match) return "https://docs.google.com/" + match[1] + "/d/" + match[2] + "/preview";
     return drivePreviewTarget(value) || url.href;
@@ -1358,7 +1358,7 @@ function openVideo() {
   stopPortraitVideo();
   const localTarget = videoTarget(activeVideoUrl);
   let localHostedVideo = false;
-  try { localHostedVideo = /\/program\/media\/[\w-]+\.mp4$/i.test(new URL(activeVideoUrl, location.href).pathname); } catch {}
+  try { localHostedVideo = /\/media\/[\w-]+\.mp4$/i.test(new URL(activeVideoUrl, location.href).pathname); } catch {}
   // Prefer the site's own MP4 for portfolios with a hosted copy. The shared
   // media route can embed Drive's player, whose controls cover the video and
   // whose iOS preview can render as a black screen.
