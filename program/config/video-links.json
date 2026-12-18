@@ -14,7 +14,8 @@
     "80d": "https://drive.google.com/file/d/14hf6E1zHoy7jFbSYh0YoaB97uQhfySQo/view?usp=drivesdk",
     "70v": "https://drive.google.com/file/d/1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z/view?usp=drivesdk",
     "71v": "https://drive.google.com/file/d/15Yvdcp1Rs2tKJUugtbjr-UJPA3TqIuPG/view?usp=drivesdk",
-    "72v": "https://drive.google.com/file/d/1cQVtoIyn6dTqoSjYXrmc42CLs86iql7O/view?usp=drivesdk"
+    "72v": "https://drive.google.com/file/d/1cQVtoIyn6dTqoSjYXrmc42CLs86iql7O/view?usp=drivesdk",
+    "74v": "https://drive.google.com/file/d/1oXRm_wmv-TiNG_McdrCQ69GeFyqak4te/view?usp=drivesdk"
   },
   "details": {
     "64v": "https://docs.google.com/document/d/1WWefJboRM6tkrKWuyvLwcX1EUDfahv3d2TRPgqemZKc/edit?usp=sharing",
@@ -30,7 +31,8 @@
     "80d": "https://docs.google.com/document/d/1qLOtpX6B4LyxuOdpQPn2ROcJYY7U3vpsWZ1K8sb6wH4/edit?usp=drivesdk",
     "70v": "https://docs.google.com/document/d/1U_APG972CruQoW87VyFZbUkwMQfblqXaYXiALV-V-D8/edit?usp=drivesdk",
     "71v": "https://docs.google.com/document/d/1Rdz6xe5-vOjoIlXwDjq73gAbl7YqdY_vm17YIe80SPM/edit?usp=drivesdk",
-    "72v": "https://docs.google.com/document/d/1PygQjnJQ39UTqhZYfkWMfxSmmB9UpInGcriSTtSxutA/edit?usp=drivesdk"
+    "72v": "https://docs.google.com/document/d/1PygQjnJQ39UTqhZYfkWMfxSmmB9UpInGcriSTtSxutA/edit?usp=drivesdk",
+    "74v": "https://docs.google.com/document/d/1B91YpFjiq2AnYcAasvatxsaK3Z-tn7kawEG7bzrTWKs/edit?usp=drivesdk"
   },
   "locations": {
     "65v": "https://www.google.com/maps/search/?api=1&query=40.97852021808175%2C28.601236083225125",
@@ -47,7 +49,8 @@
     "68v": "./media/68v-7fac58567b1fd6e4.mp4",
     "70v": "./media/070v.mp4",
     "71v": "./media/071v.mp4",
-    "72v": "./media/072v.mp4"
+    "72v": "./media/072v.mp4",
+    "74v": "./media/074v.mp4"
   },
   "photos": {},
   "drones": {},

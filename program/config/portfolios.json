@@ -2180,6 +2180,181 @@
       },
       "sharePath": "./share/ref-072v-20261216.html",
       "coverImage": "./covers/072v-wa-cover.jpg"
+    },
+    "ref-074v": {
+      "ref": "074v",
+      "location": "Silivri - Mimar Sinan",
+      "details": "Satılık 4+1 Sıfır Müstakil Villa",
+      "activeFloors": [
+        "zemin.glb",
+        "1-kat.glb"
+      ],
+      "floors": {
+        "zemin.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "074v-zemin-01",
+              "sourceName": "IMG_20261218_111111_00_001.jpg",
+              "title": "Zemin · 360° Fotoğraf 1",
+              "url": "./360/074v/zemin/074v-zemin-01.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-01-thumb.jpg"
+            },
+            {
+              "id": "074v-zemin-02",
+              "sourceName": "IMG_20261218_111128_00_002.jpg",
+              "title": "Zemin · 360° Fotoğraf 2",
+              "url": "./360/074v/zemin/074v-zemin-02.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-02-thumb.jpg"
+            },
+            {
+              "id": "074v-zemin-03",
+              "sourceName": "IMG_20261218_111320_00_006.jpg",
+              "title": "Zemin · 360° Fotoğraf 3",
+              "url": "./360/074v/zemin/074v-zemin-03.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-03-thumb.jpg"
+            },
+            {
+              "id": "074v-zemin-04",
+              "sourceName": "IMG_20261218_111353_00_007.jpg",
+              "title": "Zemin · 360° Fotoğraf 4",
+              "url": "./360/074v/zemin/074v-zemin-04.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-04-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "074v-zemin-01",
+              "title": "Zemin · 360° Fotoğraf 1",
+              "url": "./360/074v/zemin/074v-zemin-01.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-01-thumb.jpg",
+              "position": [
+                0.09615804247240177,
+                0.016114223646308906,
+                0.11090005585962683
+              ]
+            },
+            {
+              "driveFileId": "074v-zemin-02",
+              "title": "Zemin · 360° Fotoğraf 2",
+              "url": "./360/074v/zemin/074v-zemin-02.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-02-thumb.jpg",
+              "position": [
+                0.06462850693403341,
+                0.01610671248747141,
+                -0.0825079869071832
+              ]
+            },
+            {
+              "driveFileId": "074v-zemin-03",
+              "title": "Zemin · 360° Fotoğraf 3",
+              "url": "./360/074v/zemin/074v-zemin-03.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-03-thumb.jpg",
+              "position": [
+                0.3020177906448044,
+                0.010000012440078462,
+                0.22323285935623383
+              ]
+            },
+            {
+              "driveFileId": "074v-zemin-04",
+              "title": "Zemin · 360° Fotoğraf 4",
+              "url": "./360/074v/zemin/074v-zemin-04.jpg",
+              "thumbnailUrl": "./360/074v/zemin/074v-zemin-04-thumb.jpg",
+              "position": [
+                -0.3208594587338274,
+                0.010000015158923702,
+                0.21139275835294596
+              ]
+            }
+          ],
+          "entranceArrow": {
+            "position": [
+              -0.06941132361128463,
+              0.010000006417821344,
+              0.2494587480341688
+            ],
+            "direction": [
+              1.2246467991473532e-16,
+              0,
+              -1
+            ],
+            "length": 0.09105387385088241,
+            "moveAmount": 0.010926464862105889
+          },
+          "stairArrows": []
+        },
+        "1-kat.glb": {
+          "panoramaPhotos": [
+            {
+              "id": "074v-1-kat-01",
+              "sourceName": "IMG_20261218_111154_00_003.jpg",
+              "title": "1. Kat · 360° Fotoğraf 1",
+              "url": "./360/074v/1-kat/074v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-01-thumb.jpg"
+            },
+            {
+              "id": "074v-1-kat-02",
+              "sourceName": "IMG_20261218_111208_00_004.jpg",
+              "title": "1. Kat · 360° Fotoğraf 2",
+              "url": "./360/074v/1-kat/074v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-02-thumb.jpg"
+            },
+            {
+              "id": "074v-1-kat-03",
+              "sourceName": "IMG_20261218_111223_00_005.jpg",
+              "title": "1. Kat · 360° Fotoğraf 3",
+              "url": "./360/074v/1-kat/074v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-03-thumb.jpg"
+            }
+          ],
+          "panoramas": [
+            {
+              "driveFileId": "074v-1-kat-01",
+              "title": "1. Kat · 360° Fotoğraf 1",
+              "url": "./360/074v/1-kat/074v-1-kat-01.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-01-thumb.jpg",
+              "position": [
+                0.060065526640060485,
+                0.017251432973764413,
+                -0.04115387738439578
+              ]
+            },
+            {
+              "driveFileId": "074v-1-kat-02",
+              "title": "1. Kat · 360° Fotoğraf 2",
+              "url": "./360/074v/1-kat/074v-1-kat-02.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-02-thumb.jpg",
+              "position": [
+                0.06780094149741264,
+                0.01725515781645054,
+                0.16067495053736436
+              ]
+            },
+            {
+              "driveFileId": "074v-1-kat-03",
+              "title": "1. Kat · 360° Fotoğraf 3",
+              "url": "./360/074v/1-kat/074v-1-kat-03.jpg",
+              "thumbnailUrl": "./360/074v/1-kat/074v-1-kat-03-thumb.jpg",
+              "position": [
+                -0.1848964734663575,
+                0.017258927205998382,
+                0.09217313261190194
+              ]
+            }
+          ],
+          "entranceArrow": null,
+          "stairArrows": []
+        }
+      },
+      "presentation": {
+        "preset": "soft-sun-plaster-v1",
+        "gardenPreset": "natural-garden-v1",
+        "cameraScale": 0.65,
+        "placementBasis": "model"
+      },
+      "displayTitle": "Satılık 4+1 Sıfır Müstakil Villa",
+      "sharePath": "./share/ref-074v-20261218.html",
+      "coverImage": "./covers/074v-wa-cover.jpg"
     }
   }
 }
