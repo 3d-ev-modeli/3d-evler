@@ -1,10 +1,10 @@
 {
   "ref": "066v",
-  "amount": 11175000,
+  "amount": 11200000,
   "currency": "TRY",
   "source": "Desktop/portfoy katalog/portfoyler.xlsx",
   "sheet": "Villalar",
   "record": "No=66; Foto=villa66",
   "sourceCell": "D67",
-  "updatedAt": "2026-12-25T21:00:20Z"
+  "updatedAt": "2026-12-25T22:54:54Z"
 }
