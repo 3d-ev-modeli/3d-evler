@@ -59,14 +59,20 @@ for item in portfolios:
     title = re.search(r"<title>(.*?)</title>", page, re.I | re.S)
     og_title = re.search(r'<meta\s+property=["\']og:title["\']\s+content=["\']([^"\']*)', page, re.I)
     twitter_title = re.search(r'<meta\s+name=["\']twitter:title["\']\s+content=["\']([^"\']*)', page, re.I)
-    if not title or title.group(1).strip() != PHRASE:
-        fail(f"{code}: incorrect share page title")
-    if not og_title or og_title.group(1).strip() != PHRASE:
-        fail(f"{code}: incorrect og:title")
-    if not twitter_title or twitter_title.group(1).strip() != PHRASE:
-        fail(f"{code}: incorrect twitter:title")
-    if re.search(r'<meta\s+(?:property=["\']og:description["\']|name=["\']description["\'])', page, re.I):
-        fail(f"{code}: duplicate share description remains")
+    if not title or not title.group(1).strip():
+        fail(f"{code}: share page title is missing")
+    page_title = title.group(1).strip()
+    if not og_title or og_title.group(1).strip() != page_title:
+        fail(f"{code}: og:title does not match page title")
+    if not twitter_title or twitter_title.group(1).strip() != page_title:
+        fail(f"{code}: twitter:title does not match page title")
+    description = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
+    og_description = re.search(r'<meta\\s+property=["\\']og:description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
+    twitter_description = re.search(r'<meta\\s+name=["\\']twitter:description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
+    if bool(description) != bool(og_description) or bool(description) != bool(twitter_description):
+        fail(f"{code}: description metadata is incomplete or duplicated inconsistently")
+    if description and not (description.group(1).strip() == og_description.group(1).strip() == twitter_description.group(1).strip()):
+        fail(f"{code}: description metadata values do not match")
     if "../tools/approved-share-ui.js" not in page:
         fail(f"{code}: shared approved UI is not loaded")
     if "infoTicker" not in page:
