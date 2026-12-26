@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "source": "portfoy katalog/portfoyler.xlsx",
+  "source": "C:\\Users\\msi\\Desktop\\portfoy katalog\\portfoyler.xlsx",
+  "sourceModified": "2026-12-26T01:54:44+03:00",
   "prices": {
     "024V": 21000000,
     "065V": 23500000,
@@ -15,6 +16,20 @@
     "076V": 31500000,
     "080D": 260000,
     "081D": 14000000
+  },
+  "currencies": {
+    "024V": "TRY",
+    "065V": "TRY",
+    "066V": "TRY",
+    "067V": "TRY",
+    "068V": "TRY",
+    "070V": "TRY",
+    "071V": "TRY",
+    "072V": "TRY",
+    "074V": "TRY",
+    "075V": "TRY",
+    "076V": "TRY",
+    "080D": "USD",
+    "081D": "TRY"
   }
 }
-
