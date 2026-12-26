@@ -1,5 +1,104 @@
-Get-Content: 
-Line |
-  16 |  Get-Content .\active_portfolio_release_gate.py -Raw
-     |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     | Cannot find path 'C:\Users\msi\Documents\Codex\2026-12-03\referenced-chatgpt-conversation-this-is-an\active_portfolio_release_gate.py' because it does not exist.
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+MANIFEST_PATH = ROOT / "program/config/active-portfolios.json"
+PRICES_PATH = ROOT / "program/config/portfolio-prices.json"
+VIEWER_PATH = ROOT / "program/index.html"
+SHARE_UI_PATH = ROOT / "program/tools/approved-share-ui.js"
+CONFIG_PATH = ROOT / "program/config/portfolios.json"
+
+
+def fail(message):
+    print("FAIL: " + message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+prices = json.loads(PRICES_PATH.read_text(encoding="utf-8"))
+viewer = VIEWER_PATH.read_text(encoding="utf-8")
+share_ui = SHARE_UI_PATH.read_text(encoding="utf-8")
+config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+
+portfolios = manifest.get("portfolios", [])
+codes = [item.get("code") for item in portfolios]
+if len(codes) != 13 or len(set(codes)) != len(codes):
+    fail(f"expected 13 unique active portfolios, found {len(codes)}")
+if set(prices.get("prices", {})) != set(codes):
+    fail("price keys do not match active portfolio codes")
+if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" not in viewer:
+    fail("shared viewer floor selection is missing the approved red underline")
+if "Ref:" in viewer or "replace(/^\\s*Ref" not in share_ui:
+    fail("shared viewer code badge must omit the Ref prefix")
+if "panorama-o-transparent.png" not in share_ui or "portfolio-video-expand" not in share_ui:
+    fail("shared approved shell lacks the O mark or video expand control")
+
+for item in portfolios:
+    code = item["code"]
+    path = ROOT / item["sharePath"]
+    if not path.is_file():
+        fail(f"{code}: share page missing: {item['sharePath']}")
+    page = path.read_text(encoding="utf-8")
+    title = re.search(r"<title>(.*?)</title>", page, re.I | re.S)
+    og_title = re.search(r'<meta\s+property=["\']og:title["\']\s+content=["\']([^"\']*)', page, re.I)
+    twitter_title = re.search(r'<meta\s+name=["\']twitter:title["\']\s+content=["\']([^"\']*)', page, re.I)
+    expected_title = str(item.get("shareTitle", "")).strip()
+    expected_description = str(item.get("shareDescription", "")).strip()
+    if not expected_title or not expected_description:
+        fail(f"{code}: detail-derived title/description is missing")
+    if not title or html.unescape(title.group(1).strip()) != expected_title:
+        fail(f"{code}: page title does not match its detail source")
+    if not og_title or html.unescape(og_title.group(1).strip()) != expected_title:
+        fail(f"{code}: og:title does not match its detail source")
+    if not twitter_title or html.unescape(twitter_title.group(1).strip()) != expected_title:
+        fail(f"{code}: twitter:title does not match its detail source")
+    descriptions = re.findall(r'<meta\s+(?:property=["\']og:description["\']|name=["\'](?:twitter:description|description)["\'])\s+content=["\']([^"\']*)', page, re.I)
+    if len(descriptions) != 3 or any(html.unescape(value).strip() != expected_description for value in descriptions):
+        fail(f"{code}: share descriptions do not match their detail source")
+    if "../tools/approved-share-ui.js" not in page:
+        fail(f"{code}: current share UI script is not loaded")
+    if "infoTicker" not in page:
+        fail(f"{code}: existing ticker is missing")
+    if int(prices["prices"].get(code, 0)) <= 0:
+        fail(f"{code}: invalid current price")
+    currency = prices.get("currencies", {}).get(code)
+    if currency not in {"TRY", "USD"}:
+        fail(f"{code}: invalid price currency")
+    if code == "080D" and (int(prices["prices"].get(code, 0)) != 260000 or currency != "USD"):
+        fail("080D must remain 260,000 USD")
+
+    image = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)', page, re.I)
+    if not image:
+        fail(f"{code}: og:image is missing")
+    image_url = image.group(1).split("?", 1)[0]
+    for meta in ("og:image:secure_url",):
+        found = re.search(rf'<meta\s+property=["\']{re.escape(meta)}["\']\s+content=["\']([^"\']+)', page, re.I)
+        if not found or found.group(1).split("?", 1)[0] != image_url:
+            fail(f"{code}: {meta} does not match og:image")
+    cover_path = ROOT / "program/covers" / image_url.rsplit("/", 1)[-1]
+    if not cover_path.is_file():
+        fail(f"{code}: cover asset missing: {cover_path.name}")
+    with Image.open(cover_path) as cover:
+        # 066V is the approved pilot: preserve its current source cover byte-for-byte.
+        # All other generated covers use the current 16:9 template.
+        if code != "066V" and cover.size != (1200, 675):
+            fail(f"{code}: cover is {cover.size}, expected 1200x675")
+
+    key = "ref-" + code.lower()
+    if code == "076V":
+        floors = list((ROOT / "program/share/ref-076v").glob("*.glb"))
+    else:
+        record = (config.get("villas") or {}).get(key)
+        if not record:
+            fail(f"{code}: viewer config record is missing")
+        floors = [name for name in (record.get("floors") or {}) if str(name).lower().endswith(".glb")]
+    if not floors:
+        fail(f"{code}: no floor GLBs registered")
+
+print(f"PASS: {len(portfolios)} active portfolio pages, detail metadata, prices/currencies, covers, shared UI and floor records")
+
