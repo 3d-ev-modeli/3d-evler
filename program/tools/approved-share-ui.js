@@ -3,7 +3,6 @@
   const match = location.pathname.match(/(\d{3})\s*([vd])/i);
   if (!match) return;
   const code = `${match[1]}${match[2].toUpperCase()}`;
-  const phrase = "3D ve 360° interaktif gayrimenkul sunumu";
   const style = document.createElement("style");
   style.textContent = `
     #portfolioPriceBadge{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border:1px solid #111;border-radius:6px;background:#FEDA24;color:#111;font:700 clamp(15px,1.35vw,19px)/1.1 'Segoe UI',Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.13)}
@@ -22,9 +21,6 @@
   `;
   document.head.appendChild(style);
 
-  document.title = phrase;
-  document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(meta => meta.content = phrase);
-  document.querySelectorAll('meta[property="og:description"],meta[name="description"]').forEach(meta => meta.remove());
   document.querySelectorAll("#infoOpen,#infoDialog").forEach(node => node.remove());
 
   document.querySelectorAll("#infoTicker .infoTickerIcon").forEach(icon => {
