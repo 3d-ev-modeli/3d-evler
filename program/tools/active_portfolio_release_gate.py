@@ -155,7 +155,12 @@ for item in portfolios:
             if not str(floor_name).lower().endswith(".glb") or not isinstance(floor_record, dict):
                 fail(f"{code}: invalid floor record {floor_name}")
             if not (floor_record.get("driveModelId") or floor_record.get("url")):
-                fail(f"{code}: floor model source missing for {floor_name}")
+                # The viewer resolves portfolio-local GLBs as ./<folder>/<floor>.glb.
+                # Check that exact runtime location instead of assuming they live
+                # under program/share; this preserves each portfolio's real source path.
+                local_model = ROOT / "program" / key / floor_name
+                if not local_model.is_file():
+                    fail(f"{code}: floor model source missing at runtime path {local_model.relative_to(ROOT)}")
     if not floors:
         fail(f"{code}: no floor GLBs registered")
 
