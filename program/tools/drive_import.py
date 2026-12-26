@@ -151,61 +151,113 @@ def vector(value, label):
     return value
 
 
-def cover(image, ref, title, font_path, has_3d=True, has_360=True):
-    # Fit without cropping: preserve the villa, garden and foreground.
-    image.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-    width, height = image.size
-    scale = width / 1200
-    band = max(72, round(104 * scale))
-    result = Image.new("RGB", (width, height + band), "#ffe800")
-    result.paste(image, (0, 0))
-    draw = ImageDraw.Draw(result)
-    # 078d WhatsApp cover standard: bold Ref badge and centered 3D/360° marks.
-    badge_font = ImageFont.truetype(font_path, max(24, round(44 * scale)))
-    # Keep the yellow-band caption comfortably readable in WhatsApp previews.
-    title_size = max(24, round(40 * scale))
-    title_font = ImageFont.truetype(font_path, title_size)
-    while draw.textlength(title, font=title_font) > width - 48 and title_size > 16:
-        title_size -= 1
-        title_font = ImageFont.truetype(font_path, title_size)
-    badge = f"Ref: {ref}"
-    badge_width = draw.textlength(badge, font=badge_font) + 42 * scale
-    x, y = max(14, round(28 * scale)), max(14, round(28 * scale))
-    badge_height = max(52, round(78 * scale))
-    draw.rounded_rectangle((x, y, x + badge_width, y + badge_height), radius=9, fill="#c51b24")
-    bb = draw.textbbox((0, 0), badge, font=badge_font)
-    tx = x + (badge_width - (bb[2] - bb[0])) / 2 - bb[0]
-    ty = y + (badge_height - (bb[3] - bb[1])) / 2 - bb[1]
-    draw.text((tx, ty), badge, font=badge_font, fill="white")
-    tag_font = badge_font
-    tag_width = draw.textlength("3D", font=tag_font) + 38 * scale
-    tag_height = badge_height
-    logo_font = ImageFont.truetype(font_path, max(20, round(31 * scale)))
-    logo_width = max(round(tag_width * 1.10), draw.textlength("360°", font=logo_font) + 26.4 * scale)
-    badge_center = width - x - max(tag_width, logo_width) / 2
-    tag_x = badge_center - tag_width / 2
-    if has_3d:
-        draw.rounded_rectangle((tag_x, y, tag_x + tag_width, y + tag_height), radius=9, fill="#ff4f1f")
-        draw.text((tag_x + tag_width / 2, y + tag_height / 2), "3D", font=tag_font, anchor="mm", fill="white", stroke_width=max(1, round(scale)), stroke_fill="white")
-    logo_height = max(40, round(59.4 * scale))
-    logo_right = badge_center + logo_width / 2
-    logo_top = y + tag_height + 12 * scale
-    if not has_3d:
-        logo_top = y
-    if has_360:
-        draw.rounded_rectangle((logo_right - logo_width, logo_top, logo_right, logo_top + logo_height),
-                               radius=round(logo_height / 2), fill="#078fa9", outline="white", width=max(1, round(2 * scale)))
-        draw.text((logo_right - logo_width / 2, logo_top + logo_height / 2), "360°",
-                  font=logo_font, anchor="mm", fill="white")
-    draw.text((x, height + band / 2), title, font=title_font, anchor="lm", fill="#292929")
-    output = io.BytesIO()
-    for quality in (82, 74, 65, 55):
-        output.seek(0)
-        output.truncate()
-        result.save(output, "JPEG", quality=quality, optimize=True)
-        if output.tell() <= 300_000:
+def read_portfolio_price(ref):
+    """Read the current listing price from the user's sole Excel source without editing it."""
+    from openpyxl import load_workbook
+    source = Path.home() / "Desktop" / "portfoy katalog" / "portfoyler.xlsx"
+    lock = source.with_name("~$" + source.name)
+    if not source.is_file():
+        raise ImportError_(f"Fiyat kaynağı bulunamadı: {source}")
+    if lock.exists():
+        raise ImportError_("Excel hâlâ açık; kaydedip kapatın ve yeniden deneyin.")
+    before = source.stat()
+    kind = ref[-1:].lower()
+    sheet_name = "Villalar" if kind == "v" else "Daireler" if kind == "d" else None
+    if not sheet_name:
+        raise ImportError_("Fiyat için portföy türü doğrulanamadı.")
+    workbook = load_workbook(source, read_only=True, data_only=True)
+    try:
+        if sheet_name not in workbook.sheetnames:
+            raise ImportError_(f"{sheet_name} sekmesi bulunamadı.")
+        ws = workbook[sheet_name]
+        rows = ws.iter_rows(values_only=True)
+        header = next(rows, None)
+        labels = [str(value).strip() if value is not None else "" for value in (header or ())]
+        if "No" not in labels or "Fiyat" not in labels:
+            raise ImportError_(f"{sheet_name} sekmesinde No/Fiyat sütunları bulunamadı.")
+        no_i, price_i = labels.index("No"), labels.index("Fiyat")
+        found = []
+        for row_number, row in enumerate(rows, start=2):
+            raw_no = row[no_i] if len(row) > no_i else None
+            try:
+                matches = int(raw_no) == int(re.match(r"^(\d+)", ref).group(1))
+            except (TypeError, ValueError, AttributeError):
+                matches = False
+            if matches:
+                found.append((row_number, row))
+        if len(found) != 1:
+            raise ImportError_(f"{sheet_name} içinde {ref.upper()} için tekil No/Fiyat kaydı doğrulanamadı.")
+        row_number, row = found[0]
+        amount = row[price_i] if len(row) > price_i else None
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)) or int(amount) != amount or amount <= 0:
+            raise ImportError_(f"{sheet_name}!Fiyat hücresi geçerli değil; kapak üretilmedi.")
+        amount = int(amount)
+    finally:
+        workbook.close()
+    after = source.stat()
+    if lock.exists() or (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise ImportError_("Excel okuma sırasında değişti veya yeniden açıldı; kapak üretilmedi.")
+    return amount
+
+
+def cover(image, ref, title, font_path, has_3d=True, has_360=True, price=None):
+    if isinstance(price, bool) or not isinstance(price, int) or price <= 0:
+        raise ImportError_("Kapak için doğrulanmış Excel fiyatı gerekli.")
+    image = ImageOps.fit(image.convert("RGB"), (1200, 675), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
+    draw = ImageDraw.Draw(image)
+    windir = Path(os.environ.get("WINDIR", r"C:\Windows"))
+    badge_font_path = windir / "Fonts" / "arialbd.ttf"
+    narrow_font_path = windir / "Fonts" / "ARIALNB.TTF"
+    if not badge_font_path.is_file() or not narrow_font_path.is_file():
+        raise ImportError_("Arial Bold ve Arial Narrow Bold fontları bulunamadı; kapak üretilmedi.")
+    code = str(ref).upper()
+    badge_font = ImageFont.truetype(str(badge_font_path), 39)
+    bbox = draw.textbbox((0, 0), code, font=badge_font)
+    badge_width, badge_height = bbox[2] - bbox[0] + 32, bbox[3] - bbox[1] + 22
+    bx, by = 38, 34
+    draw.rounded_rectangle((bx, by, bx + badge_width, by + badge_height), radius=9, fill="#C51B24")
+    draw.text((bx + badge_width / 2, by + badge_height / 2 - 1), code, font=badge_font, fill="#FFFFFF", anchor="mm")
+
+    band_y = 575
+    draw.rectangle((0, band_y, 1200, 675), fill="#FEDA24")
+    logo_path = Path(__file__).resolve().parents[1] / "media" / "panorama-o-transparent.png"
+    if not logo_path.is_file():
+        raise ImportError_("Onaylı Panorama O varlığı bulunamadı; kapak üretilmedi.")
+    logo = Image.open(logo_path).convert("RGBA")
+    bounds = logo.getchannel("A").getbbox()
+    if bounds:
+        logo = logo.crop(bounds)
+    logo_h = 65
+    logo_w = round(logo.width * logo_h / logo.height)
+    logo = logo.resize((logo_w, logo_h), Image.Resampling.LANCZOS)
+    canvas = image.convert("RGBA")
+    canvas.alpha_composite(logo, (38, band_y + (100 - logo_h) // 2))
+    draw = ImageDraw.Draw(canvas)
+
+    price_text = f"{price:,}".replace(",", ".") + " TL"
+    price_font = ImageFont.truetype(str(badge_font_path), 32)
+    price_box = draw.textbbox((0, 0), price_text, font=price_font)
+    price_width, price_height = price_box[2] - price_box[0] + 32, 60
+    price_x, price_y = 1200 - 38 - price_width, band_y + 20
+    draw.rounded_rectangle((price_x, price_y, price_x + price_width, price_y + price_height), radius=8, fill="#C51B24")
+    draw.text((price_x + price_width / 2, price_y + price_height / 2 - 1), price_text, font=price_font, fill="#FFFFFF", anchor="mm")
+
+    caption = re.sub(r"\s*[-–—|/]\s*", " · ", str(title)).strip()
+    caption = re.sub(r"\s*·\s*", " · ", caption)
+    text_x, text_right = 38 + logo_w + 19, price_x - 24
+    text_max_width = text_right - text_x
+    minimum_size, size = 20, 36
+    while size >= minimum_size:
+        caption_font = ImageFont.truetype(str(narrow_font_path), size)
+        if draw.textlength(caption, font=caption_font) <= text_max_width:
             break
-    return output.getvalue(), result.size
+        size -= 1
+    else:
+        raise ImportError_("Kapak bilgi metni okunaklı minimum boyutta bile sığmıyor; kapak üretilmedi.")
+    draw.text((text_x, band_y + 50), caption, font=caption_font, fill="#111111", anchor="lm")
+    result = io.BytesIO()
+    canvas.convert("RGB").save(result, "JPEG", quality=91, optimize=True, progressive=True)
+    return result.getvalue(), (1200, 675)
 
 
 def share_page(base_url, ref, title, image_url, dimensions, revision, video_url="", detail_url="", title_separator="|"):
@@ -221,16 +273,16 @@ def share_page(base_url, ref, title, image_url, dimensions, revision, video_url=
     info_hidden = " hidden" if not actions else ""
     return f'''<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ref: {esc(ref)} {esc(title_separator)} {esc(title)}</title>
+<title>{description}</title>
 <link rel="canonical" href="{esc(share_url)}">
-<meta name="description" content="{esc(description)}">
+<meta name="twitter:title" content="{esc(description)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{esc(share_url)}">
-<meta property="og:title" content="Ref: {esc(ref)} {esc(title_separator)} {esc(title)}">
-<meta property="og:description" content="{esc(description)}">
+<meta property="og:title" content="{esc(description)}">
+
 <meta property="og:image" content="{esc(image_url)}"><meta property="og:image:secure_url" content="{esc(image_url)}">
 <meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="{dimensions[0]}"><meta property="og:image:height" content="{dimensions[1]}">
 <meta property="og:image:alt" content="{esc(title)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ref: {esc(ref)} {esc(title_separator)} {esc(title)}"><meta name="twitter:image" content="{esc(image_url)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{esc(image_url)}">
 <style>
 *{{box-sizing:border-box}}
 body{{margin:0;overflow:hidden;background:#fff;font-family:'Segoe UI',Arial,sans-serif}}
@@ -298,7 +350,7 @@ viewer.addEventListener('cancel',event=>{{event.preventDefault();returnToInfo()}
 viewer.addEventListener('click',event=>{{if(event.target===viewer)returnToInfo()}});
 info.addEventListener('click',event=>{{if(event.target===info)info.close()}});
 }})();
-</script></body></html>
+</script><script src="../tools/approved-share-ui.js" defer></script></body></html>
 '''
 
 def prepare(drive, folder, config, ref="", location="", details="", base_url="", font_path="", catalog_links=None):
@@ -396,6 +448,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     record["activeFloors"] = list(model_names.values())
     # Preserve the previous floor metadata for marker recovery and legacy
     # exports; activeFloors, not the archived metadata, controls selection.
+    price = read_portfolio_price(ref)
     cover_item = None
     cover_folder = choose(
         legacy_children,
@@ -426,7 +479,7 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     if modern and not cover_item:
         raise ImportError_("WhatsApp kapağı için whatsapp kapak/ klasörüne bir fotoğraf koyun.")
     if cover_item:
-        cover_data, dimensions = cover(image_bytes(drive.download(cover_item, 30 * 1024 * 1024)), ref, display, font_path)
+        cover_data, dimensions = cover(image_bytes(drive.download(cover_item, 30 * 1024 * 1024)), ref, display, font_path, price=price)
         digest = hashlib.sha256(cover_data).hexdigest()[:12]
         image_path = f"covers/{ref}-{digest}.jpg"
         pending["program/" + image_path] = cover_data
@@ -561,6 +614,31 @@ def prepare(drive, folder, config, ref="", location="", details="", base_url="",
     unplaced = sum(len({p["id"] for p in f.get("panoramaPhotos", [])} - {p.get("driveFileId") for p in f.get("panoramas", [])}) for f in floors.values())
     villas[folder_name] = record
     pending["program/config/portfolios.json"] = (json.dumps(config, ensure_ascii=False, indent=2) + "\n").encode()
+    price_config_path = Path(__file__).resolve().parents[1] / "config" / "portfolio-prices.json"
+    price_config = json.loads(price_config_path.read_text(encoding="utf-8")) if price_config_path.is_file() else {"schemaVersion": 1, "prices": {}}
+    price_config.setdefault("prices", {})[ref.upper()] = price
+    pending["program/config/portfolio-prices.json"] = (json.dumps(price_config, ensure_ascii=False, indent=2) + "\n").encode()
+    active_path = Path(__file__).resolve().parents[1] / "config" / "active-portfolios.json"
+    active_manifest = json.loads(active_path.read_text(encoding="utf-8")) if active_path.is_file() else {"schemaVersion": 1, "portfolios": []}
+    active_items = active_manifest.setdefault("portfolios", [])
+    active_entry = next((item for item in active_items if str(item.get("code", "")).upper() == ref.upper()), None)
+    entry_data = {
+        "code": ref.upper(),
+        "sheet": "Villalar" if ref.lower().endswith("v") else "Daireler",
+        "no": int(re.match(r"^(\d+)", ref).group(1)),
+        "sharePath": "program/" + record.get("sharePath", "").removeprefix("./"),
+        "caption": display,
+        "coverSource": cover_item.get("name", "") if cover_item else "",
+    }
+    if active_entry is None:
+        active_items.append(entry_data)
+    else:
+        # Keep the existing public path stable when re-importing a live listing.
+        old_share_path = active_entry.get("sharePath")
+        active_entry.update(entry_data)
+        if old_share_path:
+            active_entry["sharePath"] = old_share_path
+    pending["program/config/active-portfolios.json"] = (json.dumps(active_manifest, ensure_ascii=False, indent=2) + "\n").encode()
     summary = {"ref": ref, "models": len(models), "photos360": imported_photos, "unplaced": unplaced, "warnings": warnings,
                "viewer": base_url + "/program/?villa=" + folder_name,
                "share": base_url + "/program/" + record.get("sharePath", "./").removeprefix("./"),

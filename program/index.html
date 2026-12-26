@@ -84,26 +84,44 @@ canvas {
 }
 
 #propertyTitle .ref {
-  font-size: 11px;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #c51b24;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .ref {
   display: inline-block;
   background: #c51b24;
   color: #ffffff;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 700;
   text-shadow: none;
   width: fit-content;
 }
 
 #propertyTitle .ref {
-  display: inline-block;
-  margin: 0 auto 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #c51b24;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
   white-space: nowrap;
-  width: auto;
 }
 
 #floors {
@@ -187,8 +205,12 @@ button, .open {
 }
 
 .floor-button.active {
-  background: #444444;
-  color: #ffffff;
+  background: transparent;
+  color: #111111;
+  font-weight: 700;
+  border-bottom: 3px solid #c51b24;
+  border-radius: 0;
+  box-shadow: none;
 }
 .floor-button { box-shadow:0 2px 4px rgba(0,0,0,.16); }
 
@@ -1536,7 +1558,7 @@ function showTitle(name, folder = null) {
   if (refValue) {
     const ref = document.createElement("div");
     ref.className = "ref";
-    ref.textContent = "Ref: " + String(refValue).replace(/^Ref\s*:?\s*/i, "");
+    ref.textContent = String(refValue).replace(/^Ref\s*:?\s*/i, "").toUpperCase();
     propertyTitle.appendChild(ref);
   }
 
@@ -3029,7 +3051,7 @@ function createItem(name, type, count) {
     ref.className = "ref";
 
     ref.textContent =
-      "Ref: " + refMatch[1] + " ";
+      ref.textContent = refMatch[1].toUpperCase();
 
     title.appendChild(ref);
 

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "source": "portfoy katalog/portfoyler.xlsx",
+  "portfolios": [
+    {"code":"024V","sheet":"Villalar","no":24,"sharePath":"program/share/ref-024v-20261208-v2.html","caption":"Beylikdüzü · Dereağzı · 5+1 Satılık Villa","coverSource":"Villa/024v/whatsapp kapak/Geniş Bahçeli Taş Ev.png"},
+    {"code":"065V","sheet":"Villalar","no":65,"sharePath":"program/share/test-065v-tam-ekran-video.html","caption":"Beylikdüzü · Gürpınar · 5+2 Satılık Villa","coverSource":"Villa/065v/whatsapp kapak/Pembe Ev ve Yeşil Bahçe.png"},
+    {"code":"066V","sheet":"Villalar","no":66,"sharePath":"program/share/ref-066v-v4.html","caption":"Silivri · Selimpaşa · 3+2 Satılık Villa","coverSource":"Villa/066v/whatsapp kapak/Modern Bina ve Yeşil Peyzaj.png"},
+    {"code":"067V","sheet":"Villalar","no":67,"sharePath":"program/share/ref-067v-a8bb277ed5d0.html","caption":"Silivri · Selimpaşa · 5+2 Satılık Villa","coverSource":"Villa/067v/whatsapp kapak/IMG_0142.jpg"},
+    {"code":"068V","sheet":"Villalar","no":68,"sharePath":"program/share/ref-068v-20261209.html","caption":"Büyükçekmece · Güzelce · Panorama Villaları · 5+1 Satılık Villa","coverSource":"Villa/068v/whatsapp kapak/IMG_0581.jpg"},
+    {"code":"070V","sheet":"Villalar","no":70,"sharePath":"program/share/ref-070v-20261213.html","caption":"Silivri · Cumhuriyet · 4+2 Satılık Villa","coverSource":"Villa/070v/whatsapp kapak/IMG_0729.jpg"},
+    {"code":"071V","sheet":"Villalar","no":71,"sharePath":"program/share/ref-071v-20261215.html","caption":"Silivri · Cumhuriyet · 5+1 Satılık Villa","coverSource":"Villa/071v/whatsapp kapak/Modern Villalar ve Turkuaz Havuz.png"},
+    {"code":"072V","sheet":"Villalar","no":72,"sharePath":"program/share/ref-072v-20261216.html","caption":"Silivri · Cumhuriyet · 6+3 Satılık Villa","coverSource":"Villa/072v/whatsapp kapak/Doğal Gökyüzüyle Havadan Villa Manzarası.png"},
+    {"code":"074V","sheet":"Villalar","no":74,"sharePath":"program/share/ref-074v-20261218.html","caption":"Silivri · Mimar Sinan · 4+1 Satılık Villa","coverSource":"Villa/074v/whatsapp kapak/kapak.png"},
+    {"code":"075V","sheet":"Villalar","no":75,"sharePath":"program/share/ref-075v-20261221.html","caption":"Silivri · Sancaktepe · 6+2 Satılık Villa","coverSource":"Villa/075v/whatsapp kapak/Bulutlu gökyüzüyle aydınlık villa cephesi.png"},
+    {"code":"076V","sheet":"Villalar","no":76,"sharePath":"program/share/ref-076v-20261219.html","caption":"Silivri · Selimpaşa · Karca Solar Park · 7+1 Satılık Villa","coverSource":"Villa/076v/whatsapp kapak/kapak.png"},
+    {"code":"080D","sheet":"Daireler","no":80,"sharePath":"program/share/ref-080d-20261210.html","caption":"Beylikdüzü · Adnan Kahveci · Kalekent 2 · 3+1 Satılık Daire","coverSource":"Daire/080d/whatsapp kapak/images_upscale_upscale.jpg"},
+    {"code":"081D","sheet":"Daireler","no":81,"sharePath":"program/share/ref-081d-20261212-v2.html","caption":"Beylikdüzü · Adnan Kahveci · Kalekent 1 · 3+1 Satılık Daire","coverSource":"Daire/081d/whatsapp kapak/daire81.png"}
+  ]
+}
+
