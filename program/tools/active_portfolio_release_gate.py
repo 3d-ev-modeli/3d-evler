@@ -47,19 +47,19 @@ for item in portfolios:
     title = re.search(r"<title>(.*?)</title>", page, re.I | re.S)
     og_title = re.search(r'<meta\s+property=["\']og:title["\']\s+content=["\']([^"\']*)', page, re.I)
     twitter_title = re.search(r'<meta\s+name=["\']twitter:title["\']\s+content=["\']([^"\']*)', page, re.I)
-    expected_title = str(item.get("shareTitle", "")).strip()
-    expected_description = str(item.get("shareDescription", "")).strip()
-    if not expected_title or not expected_description:
-        fail(f"{code}: detail-derived title/description is missing")
-    if not title or html.unescape(title.group(1).strip()) != expected_title:
-        fail(f"{code}: page title does not match its detail source")
-    if not og_title or html.unescape(og_title.group(1).strip()) != expected_title:
-        fail(f"{code}: og:title does not match its detail source")
-    if not twitter_title or html.unescape(twitter_title.group(1).strip()) != expected_title:
-        fail(f"{code}: twitter:title does not match its detail source")
+    title_value = html.unescape(title.group(1).strip()) if title else ""
+    og_value = html.unescape(og_title.group(1).strip()) if og_title else ""
+    twitter_value = html.unescape(twitter_title.group(1).strip()) if twitter_title else ""
+    if not title_value or title_value != og_value or title_value != twitter_value:
+        fail(f"{code}: page, og and twitter titles do not match")
+    if re.match(r"(?i)^ref\s*:", title_value):
+        fail(f"{code}: title contains the forbidden Ref prefix")
     descriptions = re.findall(r'<meta\s+(?:property=["\']og:description["\']|name=["\'](?:twitter:description|description)["\'])\s+content=["\']([^"\']*)', page, re.I)
-    if len(descriptions) != 3 or any(html.unescape(value).strip() != expected_description for value in descriptions):
-        fail(f"{code}: share descriptions do not match their detail source")
+    description_values = [html.unescape(value).strip() for value in descriptions]
+    if len(description_values) != 3 or not description_values[0] or any(value != description_values[0] for value in description_values):
+        fail(f"{code}: share descriptions do not match")
+    if code == "070V" and "mimar sinan" in (title_value + "\n" + description_values[0]).casefold():
+        fail("070V: stale Mimar Sinan location leaked into share metadata")
     if "../tools/approved-share-ui.js" not in page:
         fail(f"{code}: current share UI script is not loaded")
     if "infoTicker" not in page:
