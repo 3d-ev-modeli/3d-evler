@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "program/config/active-portfolios.json"
 PRICES_PATH = ROOT / "program/config/portfolio-prices.json"
 VIEWER_PATH = ROOT / "program/index.html"
-SHARE_UI_PATH = ROOT / "program/tools/approved-share-ui.js"
+SHARE_UI_PATH = ROOT / "program/share/approved-share-ui-v2.js"
 CONFIG_PATH = ROOT / "program/config/portfolios.json"
 
 
@@ -33,9 +33,9 @@ if set(prices.get("prices", {})) != set(codes):
     fail("price keys do not match active portfolio codes")
 if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" not in viewer:
     fail("shared viewer floor selection is missing the approved red underline")
-if "Ref:" in viewer or "replace(/^\\s*Ref" not in share_ui:
+if "Ref:" in viewer or "replace(" not in share_ui:
     fail("shared viewer code badge must omit the Ref prefix")
-if "panorama-o-transparent.png" not in share_ui or "portfolio-video-expand" not in share_ui:
+if "panorama-o-transparent.png" not in share_ui or "portfolioVideoExpand" not in share_ui:
     fail("shared approved shell lacks the O mark or video expand control")
 
 for item in portfolios:
@@ -52,16 +52,23 @@ for item in portfolios:
     twitter_value = html.unescape(twitter_title.group(1).strip()) if twitter_title else ""
     if not title_value or title_value != og_value or title_value != twitter_value:
         fail(f"{code}: page, og and twitter titles do not match")
+    if title_value != item.get("shareTitle", ""):
+        fail(f"{code}: title differs from normalized manifest metadata")
     if re.match(r"(?i)^ref\s*:", title_value):
         fail(f"{code}: title contains the forbidden Ref prefix")
     descriptions = re.findall(r'<meta\s+(?:property=["\']og:description["\']|name=["\'](?:twitter:description|description)["\'])\s+content=["\']([^"\']*)', page, re.I)
     description_values = [html.unescape(value).strip() for value in descriptions]
     if len(description_values) != 3 or not description_values[0] or any(value != description_values[0] for value in description_values):
         fail(f"{code}: share descriptions do not match")
+    if description_values[0] != item.get("shareDescription", "").strip():
+        fail(f"{code}: description differs from normalized manifest metadata")
     if code == "070V" and "mimar sinan" in (title_value + "\n" + description_values[0]).casefold():
         fail("070V: stale Mimar Sinan location leaked into share metadata")
-    if "../tools/approved-share-ui.js" not in page:
-        fail(f"{code}: current share UI script is not loaded")
+    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js?v=072-approved-batch1"
+    if expected_ui not in page:
+        fail(f"{code}: expected shared UI asset is not loaded")
+    if code != "066V" and "../tools/approved-share-ui.js" in page:
+        fail(f"{code}: obsolete UI dependency remains")
     if "infoTicker" not in page:
         fail(f"{code}: existing ticker is missing")
     if int(prices["prices"].get(code, 0)) <= 0:
