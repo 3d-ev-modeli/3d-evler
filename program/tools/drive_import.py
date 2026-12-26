@@ -201,6 +201,8 @@ def read_portfolio_price(ref):
 
 
 def cover(image, ref, title, font_path, has_3d=True, has_360=True, price=None):
+    if price is None:
+        price = read_portfolio_price(ref)
     if isinstance(price, bool) or not isinstance(price, int) or price <= 0:
         raise ImportError_("Kapak için doğrulanmış Excel fiyatı gerekli.")
     image = ImageOps.fit(image.convert("RGB"), (1200, 675), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
