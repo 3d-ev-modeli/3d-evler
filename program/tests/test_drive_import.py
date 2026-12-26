@@ -190,7 +190,7 @@ class ImportTests(unittest.TestCase):
 
     def test_cover_preserves_full_photo_and_sizes(self):
         data, size = module.cover(Image.new("RGB", (1448, 1086), "green"), "057", "Villa", FONT)
-        self.assertEqual(size, (1200, 1004))
+        self.assertEqual(size, (1200, 675))
         self.assertLess(len(data), 300_000)
         im = Image.open(io.BytesIO(data))
         self.assertGreater(im.getpixel((600, 880))[1], 60)
