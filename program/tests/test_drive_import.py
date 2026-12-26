@@ -193,7 +193,7 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(size, (1200, 675))
         self.assertLess(len(data), 300_000)
         im = Image.open(io.BytesIO(data))
-        self.assertGreater(im.getpixel((600, 880))[1], 60)
+        self.assertGreater(im.getpixel((600, 550))[1], 60)
 
     def test_cover_generation_is_deterministic(self):
         photo = Image.new("RGB", (1200, 800), "green")
