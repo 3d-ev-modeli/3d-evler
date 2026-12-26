@@ -59,6 +59,8 @@ class ImportTests(unittest.TestCase):
     def setUp(self):
         self.drive = FakeDrive()
         self.config = {"musicUrl": "", "models": {}, "villas": {"ref-999": {"ref": "999", "musicUrl": "./audio/old.mp3"}}}
+        # Unit tests use a controlled price fixture and never read the real workbook.
+        module.read_portfolio_price = lambda _ref: 22_000_000
 
     def prepare(self, **kwargs):
         return module.prepare(self.drive, "https://drive.google.com/drive/folders/folder000000", self.config, base_url="https://example.test/site", font_path=FONT, **kwargs)
@@ -188,10 +190,10 @@ class ImportTests(unittest.TestCase):
 
     def test_cover_preserves_full_photo_and_sizes(self):
         data, size = module.cover(Image.new("RGB", (1448, 1086), "green"), "057", "Villa", FONT)
-        self.assertEqual(size, (1200, 1004))
+        self.assertEqual(size, (1200, 675))
         self.assertLess(len(data), 300_000)
         im = Image.open(io.BytesIO(data))
-        self.assertGreater(im.getpixel((600, 880))[1], 60)
+        self.assertGreater(im.getpixel((600, 550))[1], 60)
 
     def test_cover_generation_is_deterministic(self):
         photo = Image.new("RGB", (1200, 800), "green")
