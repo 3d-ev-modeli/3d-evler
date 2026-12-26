@@ -33,3 +33,12 @@
 - Masaüstü `Fiyatları Güncelle.lnk` hâlâ 066V'ye özel `Fiyatlari_Guncelle_066v.pyw` dosyasını çalıştırıyor. Bu yüzden toplu fiyat/kapak aktarımı tamamlanmış sayılmaz.
 - Gerçek tüm medya/model yüklemeleri ve 360° noktaları, telefon testleri ve güncel kısayolun toplu güvenli işleyişi tamamlanmadı. Bu kontroller bitene kadar canlı yayına birleştirme yapılmaz.
 - Durum: 13 aktif kayıt; bu geçişte 0 toplu güncellendi, 0 kontrolü tamamlandı, 13 kontrol/yayın bekliyor.
+
+
+## 27.12.2026 — PR #14 geçişin son durumu
+
+- 066V pilotu, onaylı fiyat/Drive metaverisi ve WhatsApp taze kartıyla geçti. Kullanıcı 066V’yi onayladı; yeni WhatsApp gönderimi veya onayı istenmeyecek.
+- PR #14 dalındaki 13 portföy statik kapısı Portfolio validation CI 51928166267 ile geçti. Kapı manifest, fiyat/para birimi (080D: 260.000 USD), HTML meta eşleşmesi, kapak dosyası ve GLB kat kayıtlarını denetliyor.
+- Ham dal CDN önizlemesi ortak betik isteğini istemci tarafından engellediğinden aday arayüzü göstermedi. Bu önizleme hatası canlı Pages uygulamasının işlevi hakkında kanıt sayılmaz.
+- Canlı müşteri URL'leri, ana dal, fiyat Excel'i, Drive belgeleri ve özgün medya bu geçişte değiştirilmedi. Henüz başka portföy yayımlanmadı.
+- Tam uçtan uca yayın kapısı açık: 12 diğer aktif müşteri sayfasında desktop/mobil, gerçek GLB kat yükleme, 360, video ve birleşik Excel+Drive güncelleme aracı doğrulanmadı. Bunlar gerçek güvenli aday önizlemede geçmeden o portföy yayımlanmayacak; PR #14 draft kalacak.
