@@ -206,8 +206,11 @@ def cover(image, ref, title, font_path, has_3d=True, has_360=True, price=None):
     image = ImageOps.fit(image.convert("RGB"), (1200, 675), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
     draw = ImageDraw.Draw(image)
     windir = Path(os.environ.get("WINDIR", r"C:\Windows"))
-    badge_font_path = windir / "Fonts" / "arialbd.ttf"
+    supplied_font_path = Path(font_path)
+    badge_font_path = supplied_font_path if supplied_font_path.is_file() else windir / "Fonts" / "arialbd.ttf"
     narrow_font_path = windir / "Fonts" / "ARIALNB.TTF"
+    if not narrow_font_path.is_file():
+        narrow_font_path = supplied_font_path
     if not badge_font_path.is_file() or not narrow_font_path.is_file():
         raise ImportError_("Arial Bold ve Arial Narrow Bold fontları bulunamadı; kapak üretilmedi.")
     code = str(ref).upper()
