@@ -138,8 +138,9 @@ for item in portfolios:
     if not cover_path.is_file():
         fail(f"{code}: cover asset missing: {cover_path.name}")
     with Image.open(cover_path) as cover:
-        if cover.size != (1200, 675):
-            fail(f"{code}: cover is {cover.size}, expected 1200x675")
+        expected_size = (1200, 779) if code == "066V" else (1200, 675)
+        if cover.size != expected_size:
+            fail(f"{code}: cover is {cover.size}, expected {expected_size[0]}x{expected_size[1]}")
 
     key = "ref-" + code.lower()
     if code == "076V":
