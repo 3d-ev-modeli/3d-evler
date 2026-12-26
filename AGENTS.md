@@ -10,3 +10,12 @@
 8. Kapı herhangi bir portföyde veya ortak şablonda başarısızsa canlıya alma; ilgili portföyü yayınlama ve çalışan sürümü koru.
 9. Mevcut desktop `Fiyatları Güncelle.lnk` yalnız 066V scriptine bağlıdır; toplu fiyat aracı olarak çalıştırma veya kapsamını doğrulanmadan değiştirme.
 10. PROJE_KARARLARI.md'deki güncel karar ve durum kaydını yeni üretimlerde zorunlu referans al; eski kararlar yalnız geçmiş kayıt olarak kalır.
+
+
+## 27.12.2026 güncel geçiş sonucu
+
+- 066V onaylı WhatsApp başlık/açıklama ve fiyat/Drive aktarımı korunur. Kullanıcı artık 066V için başka WhatsApp mesajı gönderilmesini istemiyor; yeniden gönderim yapılmaz.
+- PR #14 dalındaki paylaşılan arayüz, 13 aktif portföy manifesti, fiyat/metaveri ve kapak kontrolleri yenilendi. Portfolio validation CI 51928166267 başarılıdır (13 benzersiz kayıt, meta/fiyat/kapak/GLB kayıt kapısı).
+- Dal önizlemesinde raw.githack.com ortak UI script isteğini istemci tarafında engelledi; bu yüzden bu sunucudaki görünüm eski düğmeyi gösterdi ve aday uygulamanın gerçek Pages davranışı olarak kabul edilmedi. Main/Pages'e merge veya canlı dağıtım yapılmadı.
+- Bu CI gerçek müşteri URL'sinde GLB indirme/yükleme, 360 etkileşimi, video, mobil görünüm veya branch sürümünün işlevini kanıtlamaz. Çoklu Excel+Drive masaüstü güncelleme kısayolu da henüz doğrulanmış değildir. Herhangi bir aktif portföyü canlıya almadan önce gerçek ve güvenli branch önizlemesinde bu kontroller gerekir; başarısız/kanıtsız portföy yayımlanmaz.
+- Kaynak Excel'in 080D değeri 260000 USD'dir. PR dalındaki fiyat/kapağı 260.000 USD olarak düzeltildi; diğer fiyatlar kendi TRY para biriminde kaldı. Kaynak Excel salt okunur kalır.
