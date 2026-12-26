@@ -66,9 +66,9 @@ for item in portfolios:
         fail(f"{code}: og:title does not match page title")
     if not twitter_title or twitter_title.group(1).strip() != page_title:
         fail(f"{code}: twitter:title does not match page title")
-    description = re.search(r'<meta\\s+name=["\\']description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
-    og_description = re.search(r'<meta\\s+property=["\\']og:description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
-    twitter_description = re.search(r'<meta\\s+name=["\\']twitter:description["\\']\\s+content=["\\']([^"\\']*)', page, re.I)
+    description = re.search(r'<meta\s+name=["\']description["\']\s+content=["\']([^"\']*)', page, re.I)
+    og_description = re.search(r'<meta\s+property=["\']og:description["\']\s+content=["\']([^"\']*)', page, re.I)
+    twitter_description = re.search(r'<meta\s+name=["\']twitter:description["\']\s+content=["\']([^"\']*)', page, re.I)
     if bool(description) != bool(og_description) or bool(description) != bool(twitter_description):
         fail(f"{code}: description metadata is incomplete or duplicated inconsistently")
     if description and not (description.group(1).strip() == og_description.group(1).strip() == twitter_description.group(1).strip()):
