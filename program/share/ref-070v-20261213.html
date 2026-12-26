@@ -131,8 +131,8 @@ body.panorama-active #modelVideoPanel{display:none!important}
 @media(max-height:650px){#modelVideoPanel{gap:5px}}
 @media(prefers-reduced-motion:reduce){#modelVideoPanel.is-playing .model-eq span{animation:none;height:12px}}
  #coverPortrait{display:none!important}
-</style><aside id="modelVideoPanel" aria-label="Dikey tanıtım videosu">
-<video id="modelVideo" playsinline webkit-playsinline preload="metadata" poster="../covers/070v-wa-cover.jpg" aria-label="Portföy tanıtım videosu" src="https://drive.usercontent.google.com/download?id=1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z&amp;export=download&amp;confirm=t"></video>
+</style><aside id="modelVideoPanel" class="drive-preview-mode" aria-label="Dikey tanıtım videosu">
+<video id="modelVideo" playsinline webkit-playsinline preload="none" poster="../covers/070v-wa-cover.jpg" aria-label="Portföy tanıtım videosu"></video><iframe id="modelVideoDrivePreview" title="070V tanıtım videosu" src="https://drive.google.com/file/d/1tbflz4kV9wD_y-g1PjXsIXSfwoTXXu_Z/preview" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 <div id="modelVideoControls"><div class="model-eq model-eq-left" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><button id="modelVideoToggle" type="button" aria-label="Videoyu oynat"><span id="modelVideoToggleIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#c51b24" d="M6 3v18l15-9z"></path></svg></span></button><div class="model-eq model-eq-right" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
 </aside>
 <script>
