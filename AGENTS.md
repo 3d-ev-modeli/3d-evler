@@ -1,0 +1,12 @@
+# Üretim ve yayın talimatları
+
+1. Yeni portföylerde 075V tabanlı güncel GLB/peyzaj/mobilya seçimi/titreşim düzeltme sistemini koru. 066V eski üretim şablonunu kopyalama; yalnız en son onaylı arayüz/kapak kararlarını taşı.
+2. Her portföyün kendi varlıklarını, verisini ve müşteri URL'sini koru. `Ref:` yazma; kodu kompakt kırmızı-beyaz rozet olarak göster.
+3. Seçili kat kalın siyah ve kırmızı alt çizgili olmalı; her gerçek kat test edilmeden hazır sayılmaz. Tek katlı daireye kaynakta yoksa düğme uydurma.
+4. Fiyatı yalnız `C:\Users\msi\Desktop\portfoy katalog\portfoyler.xlsx` kaynağından salt okunur al. Dosya açıkken, fiyat/portföy satırı belirsizken veya kaynağa erişilemezken hiçbir fiyat/kapağı yazma.
+5. Fiyatları sürekli yoklama. Kullanıcının tek manuel komutuyla yalnız aktif ve değişen fiyatları maket ile WhatsApp kapağına aynı Excel hücresinden uygula. Değişiklik yoksa 0 yaz; hata olursa eski değeri koru.
+6. Taslak/önizleme ve canlı aynı sürümü kullanmalı. Ayrı dekoratif HTML'yi işleyen maket gibi gösterme.
+7. Yayından önce rollback noktası ve otomatik yayın kapısı şarttır: kod rozeti, seçili kat görünümü/yükleme, gerçek fiyat, kapak ve OG/Twitter metaverisi, sarı kayan şerit/O, video büyüt-küçült, 360° ve telefon/masaüstü kontrolü.
+8. Kapı herhangi bir portföyde veya ortak şablonda başarısızsa canlıya alma; ilgili portföyü yayınlama ve çalışan sürümü koru.
+9. Mevcut desktop `Fiyatları Güncelle.lnk` yalnız 066V scriptine bağlıdır; toplu fiyat aracı olarak çalıştırma veya kapsamını doğrulanmadan değiştirme.
+10. PROJE_KARARLARI.md'deki güncel karar ve durum kaydını yeni üretimlerde zorunlu referans al; eski kararlar yalnız geçmiş kayıt olarak kalır.
