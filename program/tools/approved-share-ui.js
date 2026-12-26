@@ -37,7 +37,7 @@
     icon.appendChild(image);
   });
 
-  const formatPrice = value => `${new Intl.NumberFormat("tr-TR").format(value)} TL`;
+  const formatPrice = (value, currency) => `${new Intl.NumberFormat("tr-TR").format(value)} ${currency === "USD" ? "USD" : "TL"}`;
   const existingPriceValue = document.querySelector("#livePriceValue");
   const existingPriceBadge = existingPriceValue?.closest("#livePriceBadge");
   if (existingPriceBadge) existingPriceBadge.style.visibility = "hidden";
@@ -45,10 +45,11 @@
     .then(response => { if (!response.ok) throw new Error("price source unavailable"); return response.json(); })
     .then(data => {
       const item = data?.prices?.[code];
-      if (!Number.isSafeInteger(item) || item <= 0) throw new Error("price missing or invalid");
+      const currency = data?.currencies?.[code];
+      if (!Number.isSafeInteger(item) || item <= 0 || !["TRY", "USD"].includes(currency)) throw new Error("price missing or invalid");
       const existing = document.querySelector("#livePriceValue");
       if (existing) {
-        existing.textContent = formatPrice(item);
+        existing.textContent = formatPrice(item, currency);
         const badge = existing.closest("#livePriceBadge");
         if (badge) badge.style.visibility = "";
       }
@@ -60,7 +61,7 @@
           badge.setAttribute("aria-label", `${code} fiyatı`);
           document.body.appendChild(badge);
         }
-        badge.textContent = formatPrice(item);
+        badge.textContent = formatPrice(item, currency);
       }
     })
     .catch(() => { /* Fail closed: do not invent or overwrite a visible price. */ });
