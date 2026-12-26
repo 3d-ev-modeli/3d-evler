@@ -59,6 +59,8 @@ class ImportTests(unittest.TestCase):
     def setUp(self):
         self.drive = FakeDrive()
         self.config = {"musicUrl": "", "models": {}, "villas": {"ref-999": {"ref": "999", "musicUrl": "./audio/old.mp3"}}}
+        # Unit tests use a controlled price fixture and never read the real workbook.
+        module.read_portfolio_price = lambda _ref: 22_000_000
 
     def prepare(self, **kwargs):
         return module.prepare(self.drive, "https://drive.google.com/drive/folders/folder000000", self.config, base_url="https://example.test/site", font_path=FONT, **kwargs)
