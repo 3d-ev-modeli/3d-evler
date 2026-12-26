@@ -3,6 +3,7 @@
   const match = location.pathname.match(/(\d{3})\s*([vd])/i);
   if (!match) return;
   const code = `${match[1]}${match[2].toUpperCase()}`;
+  const phrase = "3D ve 360° interaktif gayrimenkul sunumu";
   const style = document.createElement("style");
   style.textContent = `
     #portfolioPriceBadge{position:fixed;z-index:25;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:7px 12px;border:1px solid #111;border-radius:6px;background:#FEDA24;color:#111;font:700 clamp(15px,1.35vw,19px)/1.1 'Segoe UI',Arial,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.13)}
@@ -21,6 +22,9 @@
   `;
   document.head.appendChild(style);
 
+  document.title = phrase;
+  document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(meta => meta.content = phrase);
+  document.querySelectorAll('meta[property="og:description"],meta[name="description"]').forEach(meta => meta.remove());
   document.querySelectorAll("#infoOpen,#infoDialog").forEach(node => node.remove());
 
   document.querySelectorAll("#infoTicker .infoTickerIcon").forEach(icon => {
@@ -33,16 +37,18 @@
     icon.appendChild(image);
   });
 
-  const formatPrice = (value, currency) => `${new Intl.NumberFormat("tr-TR").format(value)} ${currency === "USD" ? "USD" : "TL"}`;
+  const formatPrice = value => `${new Intl.NumberFormat("tr-TR").format(value)} TL`;
+  const existingPriceValue = document.querySelector("#livePriceValue");
+  const existingPriceBadge = existingPriceValue?.closest("#livePriceBadge");
+  if (existingPriceBadge) existingPriceBadge.style.visibility = "hidden";
   fetch(`../config/portfolio-prices.json?v=${Date.now()}`, { cache: "no-store" })
     .then(response => { if (!response.ok) throw new Error("price source unavailable"); return response.json(); })
     .then(data => {
       const item = data?.prices?.[code];
-      const currency = data?.currencies?.[code];
-      if (!Number.isSafeInteger(item) || item <= 0 || !["TRY", "USD"].includes(currency)) throw new Error("price missing or invalid");
+      if (!Number.isSafeInteger(item) || item <= 0) throw new Error("price missing or invalid");
       const existing = document.querySelector("#livePriceValue");
       if (existing) {
-        existing.textContent = formatPrice(item, currency);
+        existing.textContent = formatPrice(item);
         const badge = existing.closest("#livePriceBadge");
         if (badge) badge.style.visibility = "";
       }
@@ -54,7 +60,7 @@
           badge.setAttribute("aria-label", `${code} fiyatı`);
           document.body.appendChild(badge);
         }
-        badge.textContent = formatPrice(item, currency);
+        badge.textContent = formatPrice(item);
       }
     })
     .catch(() => { /* Fail closed: do not invent or overwrite a visible price. */ });
@@ -63,11 +69,13 @@
   const fixViewer = () => {
     try {
       const doc = iframe?.contentDocument;
-      if (!doc) return;
+      if (!doc || doc.readyState !== "complete") return;
       doc.querySelectorAll("#propertyTitle .ref").forEach(node => {
         node.textContent = node.textContent.replace(/^\s*Ref\s*:?\s*/i, "").trim().toUpperCase();
       });
-      doc.querySelectorAll("#portfolioInfoButton,#infoOpen,#infoDialog").forEach(node => node.remove());
+      const infoButton = doc.querySelector("#portfolioInfoButton");
+      if (infoButton) { infoButton.hidden = true; infoButton.setAttribute("aria-hidden", "true"); }
+      doc.querySelectorAll("#infoOpen,#infoDialog").forEach(node => node.remove());
     } catch { /* same-origin view may still be loading */ }
   };
   iframe?.addEventListener("load", fixViewer);
@@ -110,3 +118,4 @@
   }, true);
   document.addEventListener("keydown", event => { if (event.key === "Escape" && expanded) setExpanded(false); });
 })();
+
