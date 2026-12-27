@@ -29,6 +29,14 @@ viewer = VIEWER_PATH.read_text(encoding="utf-8")
 share_ui = SHARE_UI_PATH.read_text(encoding="utf-8")
 config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
 
+base_ref = "origin/main" if os.getenv("GITHUB_EVENT_NAME") == "pull_request" else "HEAD^"
+try:
+    base_prices = json.loads(subprocess.check_output(
+        ["git", "show", f"{base_ref}:program/config/portfolio-prices.json"],
+        cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8"))
+except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+    fail(f"cannot read baseline price manifest from {base_ref}: {exc}")
+
 portfolios = manifest.get("portfolios", [])
 codes = [item.get("code") for item in portfolios]
 if len(codes) != 13 or len(set(codes)) != len(codes):
@@ -93,6 +101,12 @@ for item in portfolios:
         fail(f"{code}: invalid price currency")
     if code == "080D" and (int(prices["prices"].get(code, 0)) != 260000 or currency != "USD"):
         fail("080D must remain 260,000 USD")
+    old_amount = int(base_prices.get("prices", {}).get(code, 0))
+    old_currency = base_prices.get("currencies", {}).get(code)
+    price_changed = (old_amount != int(prices["prices"].get(code, 0))
+                     or old_currency != currency)
+    if old_amount <= 0 or old_currency not in {"TRY", "USD"}:
+        fail(f"{code}: baseline price/currency is missing or invalid")
 
     image = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)', page, re.I)
     if not image:
@@ -123,7 +137,6 @@ for item in portfolios:
     except ValueError as exc:
         fail(str(exc))
 
-    base_ref = "origin/main" if os.getenv("GITHUB_EVENT_NAME") == "pull_request" else "HEAD^"
     try:
         old_page = subprocess.check_output(["git", "show", f"{base_ref}:{item['sharePath']}"], cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
         iframe_re = r'<iframe\b[^>]*\bsrc=["\']([^"\']+)'
@@ -138,8 +151,16 @@ for item in portfolios:
         old_bytes = subprocess.check_output(["git", "show", f"{base_ref}:program/covers/{old_name}"], cwd=ROOT, stderr=subprocess.DEVNULL)
         current_name = image_url.rsplit("/", 1)[-1]
         if current_name != old_name:
-            report = compare_preserved_regions(old_bytes, cover_path.read_bytes(), code)
-            print(f"PASS: {code} cover preservation {report}")
+            if price_changed:
+                report = compare_preserved_regions(
+                    old_bytes, cover_path.read_bytes(), code,
+                    allow_price_text_update=True)
+                print(f"PASS: {code} verified-price text-only cover update {report}")
+            else:
+                report = compare_preserved_regions(old_bytes, cover_path.read_bytes(), code)
+                print(f"PASS: {code} cover preservation {report}")
+        elif price_changed:
+            fail(f"{code}: validated price changed but its cover image was not regenerated")
     except subprocess.CalledProcessError as exc:
         fail(f"{code}: cannot compare current cover against {base_ref}: {exc}")
 

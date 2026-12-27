@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from cover_protection import badge_state, compare_preserved_regions, verify_badges, verify_location_label, verify_panorama_o_asset
-from approved_cover_renderer import cover_location, render_approved_cover
+from approved_cover_renderer import _band_top, _price_box_bounds, cover_location, render_approved_cover
 
 
 def sample(code="024V", with_360=True, with_3d=True):
@@ -77,7 +77,70 @@ class CoverProtectionTests(unittest.TestCase):
         report = compare_preserved_regions(before, out.getvalue(), "024V")
         self.assertEqual(report["size"], (1200, 675))
 
-    def test_price_change_is_rejected(self):
+    def test_verified_price_text_change_passes_without_changing_box(self):
+        def with_price(label):
+            image = Image.open(BytesIO(sample())).convert("RGB")
+            draw = ImageDraw.Draw(image)
+            draw.text((1030, 622), label, fill="#ffffff", anchor="mm")
+            out = BytesIO()
+            image.save(out, "JPEG", quality=100, subsampling=0)
+            return out.getvalue()
+
+        before = with_price("31.500.000 TL")
+        after = with_price("31.400.000 TL")
+        report = compare_preserved_regions(
+            before, after, "076V", allow_price_text_update=True)
+        self.assertTrue(report["price_text_only"])
+        self.assertEqual(report["badges"], (True, True))
+
+    def test_price_only_mode_rejects_price_box_geometry_or_fill_changes(self):
+        before = Image.open(BytesIO(sample())).convert("RGB")
+        draw = ImageDraw.Draw(before)
+        draw.text((1030, 622), "31.500.000 TL", fill="#ffffff", anchor="mm")
+        moved = before.copy()
+        draw_moved = ImageDraw.Draw(moved)
+        draw_moved.rectangle((900, 590, 1160, 655), fill="#feda24")
+        draw_moved.rectangle((910, 590, 1170, 655), fill="#c51b24")
+        draw_moved.text((1040, 622), "31.400.000 TL", fill="#ffffff", anchor="mm")
+        moved_bytes = BytesIO()
+        moved.save(moved_bytes, "JPEG", quality=100, subsampling=0)
+        before_bytes = BytesIO()
+        before.save(before_bytes, "JPEG", quality=100, subsampling=0)
+        with self.assertRaises(ValueError):
+            compare_preserved_regions(
+                before_bytes.getvalue(), moved_bytes.getvalue(), "076V",
+                allow_price_text_update=True)
+
+        recolored = before.copy()
+        ImageDraw.Draw(recolored).rounded_rectangle(
+            (900, 590, 1160, 655), radius=8, fill="#b80f1e")
+        ImageDraw.Draw(recolored).text((1030, 622), "31.400.000 TL",
+                                       fill="#ffffff", anchor="mm")
+        recolored_bytes = BytesIO()
+        recolored.save(recolored_bytes, "JPEG", quality=100, subsampling=0)
+        with self.assertRaises(ValueError):
+            compare_preserved_regions(
+                before_bytes.getvalue(), recolored_bytes.getvalue(), "076V",
+                allow_price_text_update=True)
+
+    def test_price_only_mode_rejects_photo_change(self):
+        before = Image.open(BytesIO(sample())).convert("RGB")
+        ImageDraw.Draw(before).text((1030, 622), "31.500.000 TL",
+                                    fill="#ffffff", anchor="mm")
+        after = before.copy()
+        ImageDraw.Draw(after).rectangle((200, 180, 450, 380), fill="#ffffff")
+        ImageDraw.Draw(after).rectangle((910, 600, 1150, 645), fill="#c51b24")
+        ImageDraw.Draw(after).text((1030, 622), "31.400.000 TL",
+                                   fill="#ffffff", anchor="mm")
+        old_bytes, new_bytes = BytesIO(), BytesIO()
+        before.save(old_bytes, "JPEG", quality=100, subsampling=0)
+        after.save(new_bytes, "JPEG", quality=100, subsampling=0)
+        with self.assertRaises(ValueError):
+            compare_preserved_regions(
+                old_bytes.getvalue(), new_bytes.getvalue(), "076V",
+                allow_price_text_update=True)
+
+    def test_price_change_is_rejected_without_verified_price_allowance(self):
         before = sample()
         with Image.open(BytesIO(before)) as source:
             image = source.convert("RGB")
@@ -102,8 +165,15 @@ class CoverProtectionTests(unittest.TestCase):
         after, metrics = render_approved_cover(
             before, "080D", "Beylikdüzü · Adnan Kahveci · Kalekent 2 · 3+1 Satılık Daire",
             260000, "USD", update_price=True)
-        report = compare_preserved_regions(before, after, "080D", allow_strip_update=True)
+        report = compare_preserved_regions(before, after, "080D", allow_price_text_update=True)
+        before_image = Image.open(BytesIO(before)).convert("RGB")
+        after_image = Image.open(BytesIO(after)).convert("RGB")
         self.assertEqual(metrics["price_text"], "260.000 USD")
+        self.assertEqual(metrics["price_box"], _price_box_bounds(
+            before_image, _band_top(before_image)))
+        self.assertEqual(metrics["price_box"], _price_box_bounds(
+            after_image, _band_top(after_image)))
+        self.assertTrue(report["price_text_only"])
         self.assertEqual(report["badges"], (True, True))
 
     def test_067v_updates_do_not_invent_360_badge(self):
