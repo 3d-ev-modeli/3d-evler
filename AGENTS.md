@@ -8,8 +8,20 @@
 6. Taslak/önizleme ve canlı aynı sürümü kullanmalı. Ayrı dekoratif HTML'yi işleyen maket gibi gösterme.
 7. Yayından önce rollback noktası ve otomatik yayın kapısı şarttır: kod rozeti, seçili kat görünümü/yükleme, gerçek fiyat, kapak ve OG/Twitter metaverisi, sarı kayan şerit/O, video büyüt-küçült, 360° ve telefon/masaüstü kontrolü.
 8. Kapı herhangi bir portföyde veya ortak şablonda başarısızsa canlıya alma; ilgili portföyü yayınlama ve çalışan sürümü koru.
-9. Mevcut desktop `Fiyatları Güncelle.lnk` yalnız 066V scriptine bağlıdır; toplu fiyat aracı olarak çalıştırma veya kapsamını doğrulanmadan değiştirme.
-10. PROJE_KARARLARI.md'deki güncel karar ve durum kaydını yeni üretimlerde zorunlu referans al; eski kararlar yalnız geçmiş kayıt olarak kalır.
+9. Kullanıcı tek manuel güncelleme komutunu çalıştırır; güncel masaüstü wrapper ve çoklu updater tüm aktif manifest eşleşmelerini kullanır, Excel/Drive'a yazmaz ve sıfır değişiklikte PR/yayın yapmaz. Eski 066V-only script kısayolu güncel değildir.
+10. Repo içindeki `PROJE_KARARLARI.md` bu deponun güncel karar/standart kaynağıdır. Eski bölümdeki çelişkili kararlar `superseded/historical` olarak okunur; güncel bölüm önceliklidir.
+
+
+## Current accepted state — 2026-12-27 (supersedes earlier transitional notes)
+
+- The root repository `PROJE_KARARLARI.md` is the canonical source for current repository standards. The local Codex work log may hold detailed evidence, but must mirror current accepted/rejected decisions and must not conflict with this file.
+- The accepted 13 customer portfolios remain unchanged for the root-cause review. No model, GLB, 360/video source, cover, price, Excel/Drive source, or customer route may be changed as part of regression-gate work.
+- Current WhatsApp standard is the natural customer link card with current Drive detail text. White composite information images and titleless metadata variants are cancelled. WhatsApp client-render limits are not controllable via metadata; do not claim rendering acceptance without that client evidence.
+- Current cover strip standard is the approved 068V-based layout: original Panorama O at left, location + optional site in readable regular-width text, current price at right. Keep each cover's photo, code, supported badges, price/currency and route. 067V has no verified 360 source. 080D currently reads 260,000 USD; do not convert currency or freeze a legitimate source-derived amount change forever.
+- The existing 13 ticker-logo appearance has a temporary accepted outer-red-trace exception. Do not edit those active pages in this regression task. New output must use the approved Nunito O asset and reject detached or connected outer-red traces.
+- PR #49's separate 068V information-drum test route was rejected and cancelled. Do not develop, apply, or roll it out. The noindex route is isolated from all customer links and remains only as historical test output unless a later cleanup request is made.
+- PR #14 transitional notes below are historical and superseded by PR #15 and later accepted releases; their draft/pending language is not the current release status.
+- The current root-cause regression branch is test/docs-only and must remain unmerged until its checks finish. It must never trigger GitHub Pages deployment or change customer paths.
 
 
 ## 27.12.2026 güncel geçiş sonucu
