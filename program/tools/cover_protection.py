@@ -150,6 +150,25 @@ def verify_panorama_o_asset(image_bytes: bytes) -> None:
         raise ValueError(f"Panorama O asset has red pixels outside its center dot: {bounds}")
 
 
+def _price_box_fill_signature(image: Image.Image, bounds: tuple[int, int, int, int]) -> list[tuple[int, int, int]]:
+    """Sample unaffected red fill near each edge, away from the price glyphs."""
+    left, top, right, bottom = bounds
+    width = right - left
+    height = bottom - top
+    points = [
+        (left + round(width * fraction), top + 4)
+        for fraction in (0.25, 0.5, 0.75)
+    ] + [
+        (left + round(width * fraction), bottom - 5)
+        for fraction in (0.25, 0.5, 0.75)
+    ] + [
+        (left + 4, top + round(height * 0.5)),
+        (right - 5, top + round(height * 0.5)),
+    ]
+    pixels = image.convert("RGB").load()
+    return [pixels[x, y] for x, y in points]
+
+
 def _region_stats(before: Image.Image, after: Image.Image, box: tuple[int, int, int, int]) -> tuple[float, float]:
     a = before.crop(box).convert("RGB")
     b = after.crop(box).convert("RGB")
@@ -187,6 +206,11 @@ def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str
         new_box = _price_box_bounds(new)
         if any(abs(a - b) > 2 for a, b in zip(old_box, new_box)):
             raise ValueError(f"{code}: price box geometry changed {old_box} -> {new_box}")
+        old_fill = _price_box_fill_signature(old, old_box)
+        new_fill = _price_box_fill_signature(new, new_box)
+        if any(max(abs(a - b) for a, b in zip(old_pixel, new_pixel)) > 8
+               for old_pixel, new_pixel in zip(old_fill, new_fill)):
+            raise ValueError(f"{code}: price box red fill changed")
         # Mask only the interior where the white price glyphs are drawn.
         # The 8px inset retains the red fill and rounded outline as protected.
         x0, y0, x1, y1 = old_box
