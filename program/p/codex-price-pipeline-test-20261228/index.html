@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TEST ONLY - Synthetic price pipeline</title>
+<style>
+:root{font-family:system-ui,Segoe UI,Arial,sans-serif;color:#142033;background:#f4f6f8}
+body{max-width:760px;margin:40px auto;padding:0 20px}
+main{background:white;border:2px solid #d51f2b;border-radius:18px;padding:28px;box-shadow:0 12px 32px #0001}
+h1{color:#b31520;margin:0 0 8px} .badge{display:inline-block;background:#c51b24;color:white;font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:6px}
+table{width:100%;border-collapse:collapse;margin:20px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid #d8dee5}
+.pass{color:#167345;font-weight:700}.note{color:#475569}
+</style>
+</head>
+<body><main>
+<div class="badge">TEST ONLY - SYNTHETIC DATA</div>
+<h1>Temporary price pipeline verification</h1>
+<p>This isolated page verifies the real PR, CI, and GitHub Pages deployment path. It is not a customer page and does not read or change Excel, Drive, portfolio manifests, customer prices, or customer routes.</p>
+<table>
+<thead><tr><th>Synthetic record</th><th>Before</th><th>Test result</th></tr></thead>
+<tbody>
+<tr><td>TSTV (fictional)</td><td>21,000,000 TRY</td><td>21,175,000 TRY</td></tr>
+<tr><td>TSTD (fictional)</td><td>260,000 USD</td><td class="pass">Unchanged</td></tr>
+</tbody>
+</table>
+<p class="pass">The local isolated selection harness selected only TSTV and prepared only its synthetic price, cover, and matching share-page outputs. This public test page is a separate deployment artifact.</p>
+<p class="note">Temporary public test route. Remove after the deployment check.</p>
+</main></body></html>
