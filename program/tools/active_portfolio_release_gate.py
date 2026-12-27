@@ -1,10 +1,13 @@
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 from PIL import Image
+from cover_protection import compare_preserved_regions, verify_badges
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "program/config/active-portfolios.json"
@@ -87,18 +90,43 @@ for item in portfolios:
     if not image:
         fail(f"{code}: og:image is missing")
     image_url = image.group(1).split("?", 1)[0]
-    for meta in ("og:image:secure_url",):
-        found = re.search(rf'<meta\s+property=["\']{re.escape(meta)}["\']\s+content=["\']([^"\']+)', page, re.I)
+    for meta in ("og:image:secure_url", "twitter:image"):
+        attr = "property" if meta.startswith("og:") else "name"
+        found = re.search(rf'<meta\s+{attr}=["\']{re.escape(meta)}["\']\s+content=["\']([^"\']+)', page, re.I)
         if not found or found.group(1).split("?", 1)[0] != image_url:
             fail(f"{code}: {meta} does not match og:image")
     cover_path = ROOT / "program/covers" / image_url.rsplit("/", 1)[-1]
     if not cover_path.is_file():
         fail(f"{code}: cover asset missing: {cover_path.name}")
     with Image.open(cover_path) as cover:
-        # 066V is the approved pilot: preserve its current source cover byte-for-byte.
-        # All other generated covers use the current 16:9 template.
+        # 066V retains its approved original 1200x779 crop. The other current
+        # branded covers use the 1200x675 16:9 template.
         if code != "066V" and cover.size != (1200, 675):
             fail(f"{code}: cover is {cover.size}, expected 1200x675")
+    try:
+        verify_badges(cover_path.read_bytes(), code)
+    except ValueError as exc:
+        fail(str(exc))
+
+    base_ref = "origin/main" if os.getenv("GITHUB_EVENT_NAME") == "pull_request" else "HEAD^"
+    try:
+        old_page = subprocess.check_output(["git", "show", f"{base_ref}:{item['sharePath']}"], cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8")
+        iframe_re = r'<iframe\b[^>]*\bsrc=["\']([^"\']+)'
+        old_iframe = re.search(iframe_re, old_page, re.I)
+        new_iframe = re.search(iframe_re, page, re.I)
+        if not old_iframe or not new_iframe or old_iframe.group(1) != new_iframe.group(1):
+            fail(f"{code}: customer viewer/iframe URL changed")
+        old_image_match = re.search(r'<meta\s+property=["\']og:image["\']\s+content=["\']([^"\']+)', old_page, re.I)
+        if not old_image_match:
+            fail(f"{code}: base cover metadata is missing")
+        old_name = old_image_match.group(1).split("?", 1)[0].rsplit("/", 1)[-1]
+        old_bytes = subprocess.check_output(["git", "show", f"{base_ref}:program/covers/{old_name}"], cwd=ROOT, stderr=subprocess.DEVNULL)
+        current_name = image_url.rsplit("/", 1)[-1]
+        if current_name != old_name:
+            report = compare_preserved_regions(old_bytes, cover_path.read_bytes(), code)
+            print(f"PASS: {code} cover preservation {report}")
+    except subprocess.CalledProcessError as exc:
+        fail(f"{code}: cannot compare current cover against {base_ref}: {exc}")
 
     key = "ref-" + code.lower()
     if code == "076V":
