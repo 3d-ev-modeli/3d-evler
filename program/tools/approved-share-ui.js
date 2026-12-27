@@ -68,7 +68,8 @@
   const fixViewer = () => {
     try {
       const doc = iframe?.contentDocument;
-      if (!doc) return;\n      if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", fixViewer, { once: true }); return; }
+      if (!doc) return;
+      if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", fixViewer, { once: true }); return; }
       doc.querySelectorAll("#propertyTitle .ref").forEach(node => {
         node.textContent = node.textContent.replace(/^\s*Ref\s*:?\s*/i, "").trim().toUpperCase();
       });
