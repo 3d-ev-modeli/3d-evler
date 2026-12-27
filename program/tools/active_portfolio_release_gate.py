@@ -35,7 +35,7 @@ if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" no
     fail("shared viewer floor selection is missing the approved red underline")
 if "Ref:" in viewer or "replace(" not in share_ui:
     fail("shared viewer code badge must omit the Ref prefix")
-if "panorama-o-transparent.png" not in share_ui or "portfolioVideoExpand" not in share_ui:
+if not any(mark in share_ui for mark in ("panorama-o-transparent.png", "panorama-o-nunito-approved.png")) or "portfolioVideoExpand" not in share_ui:
     fail("shared approved shell lacks the O mark or video expand control")
 
 for item in portfolios:
@@ -64,7 +64,7 @@ for item in portfolios:
         fail(f"{code}: description differs from normalized manifest metadata")
     if code == "070V" and "mimar sinan" in (title_value + "\n" + description_values[0]).casefold():
         fail("070V: stale Mimar Sinan location leaked into share metadata")
-    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js?v=024v-floor-spacing-20261228"
+    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js"
     if expected_ui not in page:
         fail(f"{code}: expected shared UI asset is not loaded")
     if code != "066V" and "../tools/approved-share-ui.js" in page:

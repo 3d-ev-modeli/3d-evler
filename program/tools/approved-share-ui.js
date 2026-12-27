@@ -31,7 +31,7 @@
     if (icon.querySelector("img")) return;
     icon.replaceChildren();
     const image = document.createElement("img");
-    image.src = "../media/panorama-o-transparent.png";
+    image.src = "../media/panorama-o-nunito-approved.png";
     image.alt = "";
     image.setAttribute("aria-hidden", "true");
     icon.appendChild(image);
