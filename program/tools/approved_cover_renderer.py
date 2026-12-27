@@ -82,6 +82,26 @@ def _price_box(image: Image.Image, band_top: int) -> tuple[int, int, int]:
     return left, right, y
 
 
+def _price_box_bounds(image: Image.Image, band_top: int) -> tuple[int, int, int, int]:
+    """Find the existing red box silhouette without relying on its price glyphs."""
+    pixels = image.convert("RGB").load()
+    xs: list[int] = []
+    ys: list[int] = []
+    width, height = image.size
+    for y in range(band_top + 2, height):
+        for x in range(round(width * 0.65), width):
+            r, g, b = pixels[x, y]
+            if r > 135 and g < 120 and b < 145:
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        raise ValueError("Current red price box not found on the yellow strip")
+    bounds = (min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+    if bounds[2] - bounds[0] < 120 or bounds[3] - bounds[1] < 24:
+        raise ValueError(f"Current red price box bounds are implausible: {bounds}")
+    return bounds
+
+
 def _fmt_price(value: int, currency: str) -> str:
     if currency not in {"TRY", "USD"}:
         raise ValueError(f"Unsupported currency {currency!r}")
@@ -99,12 +119,11 @@ def render_approved_cover(
     approved_068_cover: bytes | None = None,
     add_3d_badge: bool = False,
 ) -> tuple[bytes, dict]:
-    """Render location strip and optionally price onto the existing cover.
+    """Render an approved strip update on the existing branded cover.
 
-    With ``update_price=False`` the published price artwork is left intact; it
-    is intended for a typography-only batch. Price updates redraw only the
-    already-established yellow strip, leaving photo, code, logo and badges
-    unchanged.
+    A price-only update preserves the existing red box geometry, fill and
+    position, repainting only its inset text area. It does not redraw the
+    yellow banner, location label, photo, code, logo or badges.
     """
     if not re.fullmatch(r"\d{3}[VD]", code):
         raise ValueError(f"Invalid portfolio code: {code!r}")
@@ -113,53 +132,56 @@ def render_approved_cover(
     width, height = image.size
     band_y = _band_top(image)
     band_h = height - band_y
-    price_left, price_right, price_mid_y = _price_box(image, band_y)
-    # Use the approved 068V layout consistently. Keep the existing O logo and
-    # red price box outside the painted location-text area.
-    text_left = 129
-    # Older 066V banner had its label start at x≈100. Clear that entire legacy
-    # text area while leaving the original O (ending before x=96) untouched.
-    # Draw the replacement at the shared 068V-aligned x=129 start.
-    clear_text_left = 96 if code == "066V" else text_left
-    right_edge = price_right if update_price else price_left - 12
+    price_box = _price_box_bounds(image, band_y)
+    price_left, price_top, price_right, price_bottom = price_box
     draw = ImageDraw.Draw(image)
-    draw.rectangle((clear_text_left, band_y, right_edge, height - 1), fill=YELLOW)
 
     price_text = None
+    font_size = 36
+    text_px = None
+    text_available_px = None
     if update_price:
         if amount is None or amount <= 0 or currency not in {"TRY", "USD"}:
             raise ValueError("A valid amount and currency are required to update the price")
         price_text = _fmt_price(amount, currency)
-        price_font_size = 32
+        box_w = price_right - price_left
+        box_h = price_bottom - price_top
+        price_font_size = min(32, box_h - 18)
         while price_font_size >= 20:
             price_font = _font(FONT_BOLD, price_font_size, bold=True)
-            if draw.textlength(price_text, font=price_font) + 32 <= right_edge - text_left - 80:
+            if (draw.textlength(price_text, font=price_font) + 32 <= box_w
+                    and price_font.getbbox(price_text)[3] - price_font.getbbox(price_text)[1] <= box_h - 16):
                 break
             price_font_size -= 1
         else:
-            raise ValueError(f"{code}: price cannot fit on the approved cover strip")
-        box_h = max(52, min(66, round(band_h * 0.60)))
-        box_w = round(draw.textlength(price_text, font=price_font)) + 32
-        box_left = right_edge - box_w
-        y0 = round(price_mid_y - box_h / 2)
-        y1 = y0 + box_h
-        draw.rounded_rectangle((box_left, y0, right_edge - 1, y1), radius=8, fill=RED)
-        draw.text(((box_left + right_edge - 1) / 2, (y0 + y1) / 2 - 1), price_text,
-                  font=price_font, fill="white", anchor="mm")
-        text_right = box_left - 20
+            raise ValueError(f"{code}: price cannot fit inside the existing red price box")
+        # Clear only old glyphs in the safe interior; retain the exact source
+        # edge, rounded corners, fill, dimensions and placement.
+        draw.rectangle((price_left + 8, price_top + 8, price_right - 8, price_bottom - 8), fill=RED)
+        draw.text(((price_left + price_right - 1) / 2, (price_top + price_bottom - 1) / 2 - 1),
+                  price_text, font=price_font, fill="white", anchor="mm")
+        font_size = price_font_size
+        text_px = round(draw.textlength(price_text, font=price_font))
+        text_available_px = box_w - 32
     else:
+        text_left = 129
+        # Older 066V banner had its label start at x≈100. Clear that entire legacy
+        # text area while leaving the original O (ending before x=96) untouched.
+        clear_text_left = 96 if code == "066V" else text_left
+        right_edge = price_left - 12
+        draw.rectangle((clear_text_left, band_y, right_edge, height - 1), fill=YELLOW)
         text_right = right_edge
-
-    font_size = 36
-    while font_size >= 28:
-        location_font = _font(FONT_REGULAR, font_size)
-        if draw.textlength(location, font=location_font) <= text_right - text_left - 6:
-            break
-        font_size -= 1
-    else:
-        raise ValueError(f"{code}: location/site label does not fit at readable minimum")
-    draw.text((text_left + 2, band_y + band_h / 2), location, font=location_font,
-              fill="#111111", anchor="lm")
+        while font_size >= 28:
+            location_font = _font(FONT_REGULAR, font_size)
+            if draw.textlength(location, font=location_font) <= text_right - text_left - 6:
+                break
+            font_size -= 1
+        else:
+            raise ValueError(f"{code}: location/site label does not fit at readable minimum")
+        draw.text((text_left + 2, band_y + band_h / 2), location, font=location_font,
+                  fill="#111111", anchor="lm")
+        text_px = round(draw.textlength(location, font=location_font))
+        text_available_px = text_right - text_left - 6
 
     badge_added = False
     if add_3d_badge:
@@ -168,8 +190,6 @@ def render_approved_cover(
         ref = Image.open(BytesIO(approved_068_cover)).convert("RGBA")
         if ref.size != image.size or image.size != (1200, 675):
             raise ValueError("3D badge source/target dimensions must match the approved 1200x675 template")
-        # Exact badge body crop from the approved 068V sample; mask only its
-        # rounded silhouette, so none of the 068V photograph is transferred.
         box = (1075, 29, 1168, 106)
         badge = ref.crop(box)
         mask = Image.new("L", badge.size, 0)
@@ -187,18 +207,18 @@ def render_approved_cover(
         "location": location,
         "font": "Arial regular",
         "font_px": font_size,
-        "text_px": round(draw.textlength(location, font=location_font)),
-        "text_available_px": text_right - text_left - 6,
-        "text_left": text_left,
-        "clear_text_left": clear_text_left,
+        "text_px": text_px,
+        "text_available_px": text_available_px,
+        "text_left": None if update_price else (129 if code != "066V" else 129),
+        "clear_text_left": None if update_price else (96 if code == "066V" else 129),
         "size": image.size,
         "band_y": band_y,
         "price_preserved": not update_price,
         "price_text": price_text,
+        "price_box": price_box,
         "added_3d_badge": badge_added,
         "360_badge_added": False,
     }
-
 
 def protected_pixel_report(before_bytes: bytes, after_bytes: bytes, code: str,
                            added_3d_badge: bool = False) -> dict:
