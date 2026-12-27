@@ -74,6 +74,9 @@
       doc.querySelectorAll("#propertyTitle .ref").forEach(node => {
         node.textContent = node.textContent.replace(/^\s*Ref\s*:?\s*/i, "").trim().toUpperCase();
       });
+      let titleStyle = doc.getElementById("approved066TitleAlignment");
+      if (!titleStyle) { titleStyle = doc.createElement("style"); titleStyle.id = "approved066TitleAlignment"; doc.head.appendChild(titleStyle); }
+      titleStyle.textContent = "#propertyTitle{box-sizing:border-box!important;width:100vw!important;max-width:100vw!important;margin-left:auto!important;margin-right:auto!important;padding-left:14px!important;padding-right:14px!important;text-align:center!important}#propertyTitle .ref{display:flex!important;width:fit-content!important;margin:0 auto 9px!important}#propertyTitle .location-line,#propertyTitle .details-line,#propertyTitle .property-type-line{margin-left:auto!important;margin-right:auto!important;text-align:center!important}";
       const infoButton = doc.querySelector("#portfolioInfoButton");
       if (infoButton) { infoButton.hidden = true; infoButton.setAttribute("aria-hidden", "true"); }
       doc.querySelectorAll("#infoOpen,#infoDialog").forEach(node => node.remove());
