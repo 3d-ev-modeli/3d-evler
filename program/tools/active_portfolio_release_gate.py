@@ -9,6 +9,7 @@ from pathlib import Path
 from PIL import Image
 from cover_protection import compare_preserved_regions, verify_badges, verify_location_label, verify_panorama_o_asset
 from approved_cover_renderer import cover_location
+from release_contracts import verify_cancelled_pilot_isolated, verify_price_record, verify_same_active_scope, verify_ticker_groups
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "program/config/active-portfolios.json"
@@ -34,13 +35,18 @@ try:
     base_prices = json.loads(subprocess.check_output(
         ["git", "show", f"{base_ref}:program/config/portfolio-prices.json"],
         cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8"))
+    base_manifest = json.loads(subprocess.check_output(
+        ["git", "show", f"{base_ref}:program/config/active-portfolios.json"],
+        cwd=ROOT, stderr=subprocess.DEVNULL).decode("utf-8"))
 except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
-    fail(f"cannot read baseline price manifest from {base_ref}: {exc}")
+    fail(f"cannot read baseline portfolio/price manifest from {base_ref}: {exc}")
 
 portfolios = manifest.get("portfolios", [])
 codes = [item.get("code") for item in portfolios]
-if len(codes) != 13 or len(set(codes)) != len(codes):
-    fail(f"expected 13 unique active portfolios, found {len(codes)}")
+try:
+    verify_same_active_scope(base_manifest.get("portfolios", []), portfolios)
+except ValueError as exc:
+    fail(str(exc))
 if set(prices.get("prices", {})) != set(codes):
     fail("price keys do not match active portfolio codes")
 if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" not in viewer:
@@ -94,13 +100,20 @@ for item in portfolios:
         fail(f"{code}: obsolete UI dependency remains")
     if "infoTicker" not in page:
         fail(f"{code}: existing ticker is missing")
+    try:
+        verify_ticker_groups(page, item)
+        verify_cancelled_pilot_isolated(item.get("sharePath", ""), page)
+    except ValueError as exc:
+        fail(str(exc))
     if int(prices["prices"].get(code, 0)) <= 0:
         fail(f"{code}: invalid current price")
     currency = prices.get("currencies", {}).get(code)
     if currency not in {"TRY", "USD"}:
         fail(f"{code}: invalid price currency")
-    if code == "080D" and (int(prices["prices"].get(code, 0)) != 260000 or currency != "USD"):
-        fail("080D must remain 260,000 USD")
+    try:
+        verify_price_record(code, int(prices["prices"].get(code, 0)), currency)
+    except ValueError as exc:
+        fail(str(exc))
     old_amount = int(base_prices.get("prices", {}).get(code, 0))
     old_currency = base_prices.get("currencies", {}).get(code)
     price_changed = (old_amount != int(prices["prices"].get(code, 0))
