@@ -21,6 +21,36 @@
     @media(max-width:600px){#portfolioPriceBadge{font-size:16px;min-height:40px;padding:7px 10px}#infoTicker .infoTickerIcon img{width:23px;height:23px}}
   `;
   document.head.appendChild(style);
+  const locationStyle = document.createElement("style");
+  locationStyle.id = "approvedLocationButtonStyles";
+  locationStyle.textContent = "#approvedLocationButton{position:fixed;z-index:15;left:max(12px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom,0px) + 118px);display:grid;place-items:center;width:48px;height:48px;box-sizing:border-box;padding:0;border:1px solid #9da4ab;border-radius:50%;background:#fff;color:#c51b24;box-shadow:0 3px 12px rgba(24,31,38,.22);text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#approvedLocationButton svg{display:block;width:24px;height:24px}#approvedLocationButton:focus-visible{outline:3px solid #c51b24;outline-offset:3px}@media(max-width:600px){#approvedLocationButton{left:max(10px,env(safe-area-inset-left));bottom:calc(env(safe-area-inset-bottom,0px) + 108px)}}";
+  document.head.appendChild(locationStyle);
+  const validCoordinate = value => {
+    if (typeof value !== "string") return null;
+    const match = value.trim().match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*,\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))$/);
+    if (!match) return null;
+    const lat = Number(match[1]), lon = Number(match[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180 || (lat === 0 && lon === 0)) return null;
+    return String(lat) + ", " + String(lon);
+  };
+  const syncLocation = async () => {
+    let button = document.getElementById("approvedLocationButton") || document.getElementById("locationButtonPilot");
+    try {
+      const response = await fetch(new URL("../config/active-portfolios.json", location.href), { cache: "no-store" });
+      if (!response.ok) throw new Error("portfolio config unavailable");
+      const data = await response.json();
+      const coordinate = validCoordinate(data?.portfolios?.find(item => item?.code === code)?.coordinate);
+      if (!coordinate) { button?.remove(); return; }
+      if (!button) { button = document.createElement("a"); document.body.appendChild(button); }
+      button.id = "approvedLocationButton";
+      button.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(coordinate.replace(", ", ","));
+      button.target = "_blank"; button.rel = "noopener noreferrer"; button.referrerPolicy = "no-referrer";
+      button.setAttribute("aria-label", code + " konumunu Google Maps’te aç");
+      button.title = "Google Maps’te konumu aç"; button.hidden = false;
+      if (!button.querySelector("svg")) button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22s8-5.25 8-12a8 8 0 1 0-16 0c0 6.75 8 12 8 12Zm0-8.4a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>';
+    } catch (error) { if (button) button.hidden = true; console.warn("Validated portfolio coordinate unavailable", error); }
+  };
+  syncLocation();
 
   document.title = phrase;
   document.querySelectorAll('meta[property="og:title"],meta[name="twitter:title"]').forEach(meta => meta.content = phrase);
@@ -121,4 +151,5 @@
   }, true);
   document.addEventListener("keydown", event => { if (event.key === "Escape" && expanded) setExpanded(false); });
 })();
+
 
