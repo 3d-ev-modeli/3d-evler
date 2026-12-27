@@ -59,6 +59,27 @@ class CoverProtectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_panorama_o_asset(bad.getvalue())
 
+    def test_future_panorama_o_asset_rejects_outer_red_trace_even_inside_center_zone(self):
+        asset = Path(__file__).resolve().parents[1] / "media" / "panorama-o-nunito-approved.png"
+        image = Image.open(asset).convert("RGBA")
+        # This detached red mark remains inside the old broad center bounding box,
+        # so a bounding-box-only test would miss the extra/halo component.
+        image.putpixel((140, 90), (197, 27, 36, 255))
+        bad = BytesIO()
+        image.save(bad, "PNG")
+        with self.assertRaisesRegex(ValueError, "one red center-dot component"):
+            verify_panorama_o_asset(bad.getvalue())
+
+    def test_future_panorama_o_asset_rejects_connected_outer_red_trace(self):
+        asset = Path(__file__).resolve().parents[1] / "media" / "panorama-o-nunito-approved.png"
+        image = Image.open(asset).convert("RGBA")
+        for x in range(124, 151):
+            image.putpixel((x, 91), (197, 27, 36, 255))
+        bad = BytesIO()
+        image.save(bad, "PNG")
+        with self.assertRaisesRegex(ValueError, "oversized or has an outer trace"):
+            verify_panorama_o_asset(bad.getvalue())
+
     def test_approved_badge_states(self):
         verify_badges(sample(), "024V")
         verify_badges(sample("067V", with_360=False), "067V")
