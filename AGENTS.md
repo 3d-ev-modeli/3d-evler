@@ -28,3 +28,11 @@
 - WhatsApp başlığı kalın gösterip uzun URL alanını ayrı gösterebilir; bu istemcinin davranışıdır. Başlığı veya tıklanabilir linki bozarak bu biçimi saklama. Gönderilmiş kart önbelleği geriye dönük yenilenmez.
 - Gerçek WhatsApp Web’de 024V mevcut kartı masaüstünde yedi kaynak satırı, mevcut kapak ve tıklanabilir URL ile görüldü. PR #21 metadata/manifest eşitlemesi merge edildi; Pages CI başarılı. Bu, yeni her portföy mesajının taze WhatsApp önizlemesinin sınırlarını veya fiziksel iPhone görünümünü kanıtlamaz. Bu görev için yeni mesaj gönderilmedi.
 - Kapak, logolar, fiyat, medya ve müşteri rotasına metadata işi sırasında dokunma. Source files/elements test edilirken kendi mevcut eşleşmelerini koru. Eski yeşil başlık kuralı ve beyaz/kompozit panel pilotları geçersizdir.
+
+
+## 28.12.2026 güncel geçiş kararı
+
+- PR #21 ve #22 onaylı temeli koru. PR #23: 024V mobil ortak UI’de kod-başlık aralığı 9 px, katlar arası aralık 2 px ve kat grubu ortalıdır. Fiyat-video hizası ve 066V değişmez. Bu 390 CSS px Chromium kontrolüdür, fiziksel iPhone kanıtı değildir.
+- PR #24 024V paylaşım rotası `program/share/ref-024v-wa-20261228.html` olarak günceldir. Doğal WhatsApp yeşil kart hedefini koru; beyaz açıklama paneli yok. Kapakta 3D/360° işaretleri ve sarı şerit vardır. Yeni linkin gerçek WhatsApp Web mesajı kapak resmi göstermedi; URL tıklaması doğru 024V maketini açtı. Kapak tıklaması, iPhone WhatsApp görünümü ve diğer 12 portföyün taze WhatsApp kartları doğrulanmadı. WhatsApp istemci sınırını/önbelleğini meta etiketleri garanti edemez. Mevcut 066V için yeni WhatsApp gönderme.
+- Masaüstü `Fiyatları Güncelle` kısayolu salt-okunur Excel/Drive okur, yalnız değişen aktif portföy çıktısını hazırlar ve sıfır değişiklikte PR/yayın yapmaz. Değişiklik halinde PR kontrolleri başarılı olmadan yayın yoktur. 080D 260.000 USD korunur. Bu turda gerçek kaynak değerleri değişmedi: 13 eşleşme okundu, fiyat/meta değişikliği ve hazırlanmış dosya 0; hiçbir yayın yapılmadı. Değişiklikli PR→CI→merge→Pages senaryosu çalıştırılmadı, dolayısıyla onu kanıtlanmış sayma.
+- 12 diğer portföyün canlı Chromium URL/portföy kodu/GLB kontrolleri WhatsApp tıklanabilir kapak testi yerine geçmez. Sonuçları ve kapsamı `PROJE_KARARLARI.md` içindeki 28.12.2026 kaydında tut.
