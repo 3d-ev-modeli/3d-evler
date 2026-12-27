@@ -64,9 +64,13 @@ for item in portfolios:
         fail(f"{code}: description differs from normalized manifest metadata")
     if code == "070V" and "mimar sinan" in (title_value + "\n" + description_values[0]).casefold():
         fail("070V: stale Mimar Sinan location leaked into share metadata")
-    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js"
+    expected_ui = "./approved-share-ui-066.js" if code == "066V" else "./approved-share-ui-v2.js"
     if expected_ui not in page:
         fail(f"{code}: expected shared UI asset is not loaded")
+    if code == "066V":
+        legacy_ui = ROOT / "program/share/approved-share-ui-066.js"
+        if not legacy_ui.is_file() or "approvedLocationButton" not in legacy_ui.read_text(encoding="utf-8"):
+            fail("066V: published legacy UI lacks the validated Excel-coordinate Maps button")
     if code != "066V" and "../tools/approved-share-ui.js" in page:
         fail(f"{code}: obsolete UI dependency remains")
     if "infoTicker" not in page:
