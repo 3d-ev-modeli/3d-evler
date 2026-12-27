@@ -42,3 +42,13 @@
 - Ham dal CDN önizlemesi ortak betik isteğini istemci tarafından engellediğinden aday arayüzü göstermedi. Bu önizleme hatası canlı Pages uygulamasının işlevi hakkında kanıt sayılmaz.
 - Canlı müşteri URL'leri, ana dal, fiyat Excel'i, Drive belgeleri ve özgün medya bu geçişte değiştirilmedi. Henüz başka portföy yayımlanmadı.
 - Tam uçtan uca yayın kapısı açık: 12 diğer aktif müşteri sayfasında desktop/mobil, gerçek GLB kat yükleme, 360, video ve birleşik Excel+Drive güncelleme aracı doğrulanmadı. Bunlar gerçek güvenli aday önizlemede geçmeden o portföy yayımlanmayacak; PR #14 draft kalacak.
+
+
+## 27.12.2026 — WhatsApp doğal önizleme ve Drive metni (PR #21)
+
+- Güncel karar, önceki “tanıtım başlığını kaldır” ve birleşik açıklama görseli denemelerinin yerine geçer: mevcut portföy müşteri URL'siyle doğal WhatsApp/Open Graph kartı kullanılır. Kapak ve müşteri bağlantısı çalışır/tıklanabilir kalır. Beyaz açıklama panelli birleşik görsel kullanılmaz; başlıksız meta varyantı eklenmez.
+- Her aktif portföyün başlık metası, güncel eşleşen Drive detay belgesinin ilk satırı; açıklama metası kalan satırları aynı sırada ve aynı metinle taşır. Manifestteki `shareTitle` / `shareDescription` ile sayfadaki HTML, OG, Twitter ve düz açıklama alanları birlikte eşlenir. Satırlar eklenmez, çıkarılmaz veya yeniden sıralanmaz.
+- WhatsApp kartında meta başlığını kalın göstermesi ve yeşil müşteri URL'sini ayrıca göstermesi istemci davranışıdır. Başlığı kaldırarak veya URL'yi bozarak bunu gizlemeye çalışmayın. Eski gönderilerin önbelleği değişmez; yeni paylaşımda oluşan sonuç ayrıca kontrol edilir.
+- Gerçek WhatsApp Web / “Kendim” konuşmasında mevcut 024V 08:27 örneği doğal kartı gösterdi: portföy kapak görseli, 3D/360° işaretleri, sarı şerit/Panorama O, yedi güncel Drive satırı ve tıklanabilir mevcut müşteri bağlantısı. Bu PR için yeni WhatsApp mesajı gönderilmedi. Bu kanıt masaüstü WhatsApp Web içindir; iPhone’da yeni paylaşımın görünümü ayrıca doğrulanmış sayılmaz.
+- PR #21 (`f82eb092`, manifest hizalama ek commit’i `f9c0aa7a`) güncel Drive metinlerini 024V, 066V, 067V, 068V, 080D ve 081D sayfa metasına/manifestine eşitledi. Diğer yedi aktif sayfanın metası kaynakla zaten eşleşiyordu. Yalnız yedi kaynak metni/manifest dosyası değişti; hiçbir müşteri URL yolu, kapak varlığı, fiyat, model, video, 360° dosyası veya sayfa gövdesi değiştirilmedi.
+- Son birleştirme: `eec7d98e68e928b7d195795d512311091a23b06e`; Portfolio validation CI `52067232367` başarılı; Pages yayını `52067405642` başarılı. Gerçek 024V WhatsApp kartı görüldü; diğer on iki portföy için tek tek yeni mesaj gönderimi veya taze WhatsApp önbellek doğrulaması yapılmadı.
