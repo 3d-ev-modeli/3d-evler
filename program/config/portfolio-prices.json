@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "source": "C:\\Users\\msi\\Desktop\\portfoy katalog\\portfoyler.xlsx",
-  "sourceModified": "2026-12-26T01:54:44+03:00",
+  "sourceModified": "2026-12-27T16:19:22+03:00",
   "prices": {
     "024V": 21000000,
     "065V": 23500000,
     "066V": 11200000,
-    "067V": 11200000,
+    "067V": 11175000,
     "068V": 25000000,
     "070V": 17500000,
     "071V": 37000000,
