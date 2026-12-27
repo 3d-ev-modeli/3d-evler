@@ -76,6 +76,59 @@ def verify_badges(image_bytes: bytes, code: str) -> None:
         raise ValueError(f"{code}: badge state {(three_d, panorama)} != expected {expected}")
 
 
+def verify_location_label(image_bytes: bytes, code: str, expected_location: str) -> None:
+    """Catch the known 066V leftover-prefix defect and require one text area."""
+    if code != "066V":
+        return
+    if expected_location != "Silivri · Selimpaşa":
+        raise ValueError(f"066V: unexpected approved location label {expected_location!r}")
+    image = Image.open(BytesIO(image_bytes)).convert("RGB")
+    top = banner_top(image)
+    price_left = red_price_left(image, top)
+    pixels = image.load()
+    # The original 066V label began before the common 068V-aligned x=129
+    # start. This clearance band must remain plain yellow after replacement.
+    stray = 0
+    ink = 0
+    for y in range(top, image.height):
+        for x in range(96, 129):
+            r, g, b = pixels[x, y]
+            if max(r, g, b) < 145:
+                stray += 1
+        for x in range(130, price_left):
+            r, g, b = pixels[x, y]
+            if max(r, g, b) < 145:
+                ink += 1
+    if stray:
+        raise ValueError(f"066V: old/duplicate label pixels remain before x=129 ({stray})")
+    if ink < 100:
+        raise ValueError("066V: location label area is empty")
+
+
+def verify_panorama_o_asset(image_bytes: bytes) -> None:
+    """Reject the geometric/halo mark for future makets; accept only centered red."""
+    image = Image.open(BytesIO(image_bytes)).convert("RGBA")
+    width, height = image.size
+    if image.size != (200, 182):
+        raise ValueError(f"Panorama O asset has unexpected size {image.size}")
+    if any(image.getpixel(point)[3] != 0 for point in ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))):
+        raise ValueError("Panorama O asset outer corners must be transparent")
+    red = []
+    black = 0
+    for y in range(height):
+        for x in range(width):
+            r, g, b, a = image.getpixel((x, y))
+            if a > 128 and r > 130 and g < 90 and b < 150:
+                red.append((x, y))
+            if a > 128 and max(r, g, b) < 35:
+                black += 1
+    if len(red) < 500 or black < 1000:
+        raise ValueError("Panorama O asset is missing the approved black O or centered red dot")
+    bounds = (min(x for x, _ in red), min(y for _, y in red), max(x for x, _ in red), max(y for _, y in red))
+    if bounds[0] < round(width * .25) or bounds[2] > round(width * .75) or bounds[1] < round(height * .25) or bounds[3] > round(height * .75):
+        raise ValueError(f"Panorama O asset has red pixels outside its center dot: {bounds}")
+
+
 def _region_stats(before: Image.Image, after: Image.Image, box: tuple[int, int, int, int]) -> tuple[float, float]:
     a = before.crop(box).convert("RGB")
     b = after.crop(box).convert("RGB")
@@ -99,16 +152,17 @@ def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str
     # Only the yellow strip's text area may change. Logo, code, photo, badges,
     # red price box and their positions remain protected. 067V alone gains the
     # real 3D badge because its model has GLB floors; it has no 360 source.
+    strip_protected_left = 96 if code == "066V" else 129
     if allow_strip_update:
-        boxes = [(0, 0, width, top), (0, top, 129, height)]
+        boxes = [(0, 0, width, top), (0, top, strip_protected_left, height)]
     else:
-        boxes = [(0, 0, width, top), (0, top, 120, height), (120, top, 129, height),
+        boxes = [(0, 0, width, top), (0, top, strip_protected_left, height),
                  (price_left, top, width, height)]
         if code == "067V":
             # The initial batch adds the verified 3D mark only; omit only that
             # approved 067V badge region from the photo comparison.
             boxes = [(0, 0, round(width * .89), top), (round(width * .98), 0, width, top),
-                     (0, top, 120, height), (120, top, 129, height), (price_left, top, width, height)]
+                     (0, top, 129, height), (price_left, top, width, height)]
     details = [_region_stats(old, new, box) for box in boxes]
     mean = sum(item[0] for item in details) / len(details)
     high = max(item[1] for item in details)
@@ -122,3 +176,4 @@ def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str
             raise ValueError(f"066V: unexpected dimensions {img.size}")
     return {"code": code, "protected_mean": round(mean, 4), "max_high_fraction": round(high, 6),
             "size": old.size, "badges": badge_state(Image.open(BytesIO(after_bytes)))}
+
