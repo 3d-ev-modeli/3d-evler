@@ -28,13 +28,11 @@
   document.querySelectorAll("#infoOpen,#infoDialog").forEach(node => node.remove());
 
   document.querySelectorAll("#infoTicker .infoTickerIcon").forEach(icon => {
-    if (icon.querySelector("img")) return;
-    icon.replaceChildren();
-    const image = document.createElement("img");
+    const image = icon.querySelector("img") || document.createElement("img");
     image.src = "../media/panorama-o-nunito-approved.png";
     image.alt = "";
     image.setAttribute("aria-hidden", "true");
-    icon.appendChild(image);
+    if (!image.parentElement) icon.replaceChildren(image);
   });
 
   const formatPrice = (value, currency) => `${new Intl.NumberFormat("tr-TR").format(value)} ${currency === "USD" ? "USD" : "TL"}`;
