@@ -21,7 +21,7 @@
 - The existing 13 ticker-logo appearance has a temporary accepted outer-red-trace exception. Do not edit those active pages in this regression task. New output must use the approved Nunito O asset and reject detached or connected outer-red traces.
 - PR #49's separate 068V information-drum test route was rejected and cancelled. Do not develop, apply, or roll it out. The noindex route is isolated from all customer links and remains only as historical test output unless a later cleanup request is made.
 - PR #14 transitional notes below are historical and superseded by PR #15 and later accepted releases; their draft/pending language is not the current release status.
-- The current root-cause regression branch is test/docs-only and must remain unmerged until its checks finish. It must never trigger GitHub Pages deployment or change customer paths.
+- The current root-cause regression branch is release-gate/test/docs-only and must remain unmerged unless explicitly approved after checks. It must never trigger GitHub Pages deployment or change customer paths.
 
 
 ## 27.12.2026 güncel geçiş sonucu
