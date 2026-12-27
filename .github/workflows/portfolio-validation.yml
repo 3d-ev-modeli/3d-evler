@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r program/tools/requirements.txt
       - run: python -m unittest discover -s program/tests -v
-      - run: python -m py_compile program/tools/drive_import.py program/tools/active_portfolio_release_gate.py program/tools/cover_protection.py program/tools/approved_cover_renderer.py
+      - run: python -m py_compile program/tools/drive_import.py program/tools/active_portfolio_release_gate.py program/tools/cover_protection.py program/tools/approved_cover_renderer.py program/tools/release_contracts.py
       - run: python program/tools/active_portfolio_release_gate.py
       - run: node --check program/tools/approved-share-ui.js
       - name: Check viewer and editor JavaScript syntax
