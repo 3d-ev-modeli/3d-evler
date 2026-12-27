@@ -48,6 +48,27 @@ def red_price_left(image: Image.Image, top: int) -> int:
     return max(candidates, key=lambda item: item[1] - item[0])[0]
 
 
+def _price_box_bounds(image: Image.Image) -> tuple[int, int, int, int]:
+    """Locate the existing red price-box silhouette, excluding unrelated cover art."""
+    rgb = image.convert("RGB")
+    top = banner_top(rgb)
+    pixels = rgb.load()
+    xs: list[int] = []
+    ys: list[int] = []
+    for y in range(top + 2, rgb.height):
+        for x in range(round(rgb.width * 0.65), rgb.width):
+            r, g, b = pixels[x, y]
+            if r > 135 and g < 120 and b < 145:
+                xs.append(x)
+                ys.append(y)
+    if not xs:
+        raise ValueError("red price box missing from yellow banner")
+    bounds = (min(xs), min(ys), max(xs) + 1, max(ys) + 1)
+    if bounds[2] - bounds[0] < 120 or bounds[3] - bounds[1] < 24:
+        raise ValueError(f"red price box bounds are implausible: {bounds}")
+    return bounds
+
+
 def _badge_pixels(image: Image.Image) -> tuple[int, int]:
     rgb = image.convert("RGB")
     x0, x1 = round(rgb.width * .89), round(rgb.width * .985)
@@ -140,30 +161,61 @@ def _region_stats(before: Image.Image, after: Image.Image, box: tuple[int, int, 
     return mean, count / max(1, a.width * a.height)
 
 
-def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str, *, allow_strip_update: bool = False) -> dict:
+def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str, *,
+                             allow_strip_update: bool = False,
+                             allow_price_text_update: bool = False) -> dict:
+    """Compare protected regions; optionally permit only price glyph changes.
+
+    Price text changes are permitted only when the release gate has already
+    proven that this portfolio's amount or currency changed in the current
+    source-derived price manifest. The red box silhouette, border, fill,
+    placement, photo, logo, code, badges and the rest of the strip stay
+    protected by pixel comparison.
+    """
+    if allow_strip_update and allow_price_text_update:
+        raise ValueError("strip and price-only update allowances cannot be combined")
     with Image.open(BytesIO(before_bytes)) as old_source, Image.open(BytesIO(after_bytes)) as new_source:
         old = old_source.convert("RGB")
         new = new_source.convert("RGB")
     if old.size != new.size:
         raise ValueError(f"{code}: cover dimensions changed {old.size} -> {new.size}")
     top = banner_top(old)
-    price_left = red_price_left(old, top)
     width, height = old.size
-    # Only the yellow strip's text area may change. Logo, code, photo, badges,
-    # red price box and their positions remain protected. 067V alone gains the
-    # real 3D badge because its model has GLB floors; it has no 360 source.
-    strip_protected_left = 96 if code == "066V" else 129
-    if allow_strip_update:
-        boxes = [(0, 0, width, top), (0, top, strip_protected_left, height)]
+
+    if allow_price_text_update:
+        old_box = _price_box_bounds(old)
+        new_box = _price_box_bounds(new)
+        if any(abs(a - b) > 2 for a, b in zip(old_box, new_box)):
+            raise ValueError(f"{code}: price box geometry changed {old_box} -> {new_box}")
+        # Mask only the interior where the white price glyphs are drawn.
+        # The 8px inset retains the red fill and rounded outline as protected.
+        x0, y0, x1, y1 = old_box
+        roi = (x0 + 8, y0 + 8, x1 - 8, y1 - 8)
+        if roi[2] <= roi[0] or roi[3] <= roi[1]:
+            raise ValueError(f"{code}: price box is too small for a text-only update")
+        boxes = [
+            (0, 0, width, roi[1]),
+            (0, roi[1], roi[0], roi[3]),
+            (roi[2], roi[1], width, roi[3]),
+            (0, roi[3], width, height),
+        ]
     else:
-        boxes = [(0, 0, width, top), (0, top, strip_protected_left, height),
-                 (price_left, top, width, height)]
-        if code == "067V":
-            # The initial batch adds the verified 3D mark only; omit only that
-            # approved 067V badge region from the photo comparison.
-            boxes = [(0, 0, round(width * .89), top), (round(width * .98), 0, width, top),
-                     (0, top, 129, height), (price_left, top, width, height)]
-    details = [_region_stats(old, new, box) for box in boxes]
+        # Only the yellow strip's text area may change. Logo, code, photo,
+        # badges, red price box and their positions remain protected.
+        strip_protected_left = 96 if code == "066V" else 129
+        if allow_strip_update:
+            boxes = [(0, 0, width, top), (0, top, strip_protected_left, height)]
+        else:
+            price_left = red_price_left(old, top)
+            boxes = [(0, 0, width, top), (0, top, strip_protected_left, height),
+                     (price_left, top, width, height)]
+            if code == "067V":
+                # The initial batch adds the verified 3D mark only; omit only that
+                # approved 067V badge region from the photo comparison.
+                boxes = [(0, 0, round(width * .89), top), (round(width * .98), 0, width, top),
+                         (0, top, 129, height), (price_left, top, width, height)]
+
+    details = [_region_stats(old, new, box) for box in boxes if box[2] > box[0] and box[3] > box[1]]
     mean = sum(item[0] for item in details) / len(details)
     high = max(item[1] for item in details)
     if mean > 2.5 or high > .015:
@@ -175,5 +227,7 @@ def compare_preserved_regions(before_bytes: bytes, after_bytes: bytes, code: str
         if code == "066V" and img.size != (1200, 779):
             raise ValueError(f"066V: unexpected dimensions {img.size}")
     return {"code": code, "protected_mean": round(mean, 4), "max_high_fraction": round(high, 6),
-            "size": old.size, "badges": badge_state(Image.open(BytesIO(after_bytes)))}
+            "size": old.size, "badges": badge_state(Image.open(BytesIO(after_bytes))),
+            "price_text_only": allow_price_text_update}
+
 
