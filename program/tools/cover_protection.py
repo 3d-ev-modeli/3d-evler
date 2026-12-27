@@ -134,18 +134,50 @@ def verify_panorama_o_asset(image_bytes: bytes) -> None:
         raise ValueError(f"Panorama O asset has unexpected size {image.size}")
     if any(image.getpixel(point)[3] != 0 for point in ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))):
         raise ValueError("Panorama O asset outer corners must be transparent")
-    red = []
+    red: set[tuple[int, int]] = set()
     black = 0
     for y in range(height):
         for x in range(width):
             r, g, b, a = image.getpixel((x, y))
             if a > 128 and r > 130 and g < 90 and b < 150:
-                red.append((x, y))
+                red.add((x, y))
             if a > 128 and max(r, g, b) < 35:
                 black += 1
     if len(red) < 500 or black < 1000:
         raise ValueError("Panorama O asset is missing the approved black O or centered red dot")
-    bounds = (min(x for x, _ in red), min(y for _, y in red), max(x for x, _ in red), max(y for _, y in red))
+
+    # The authentic center dot is a single compact red connected component.
+    # This catches both a disconnected halo and an outer trace attached to the dot.
+    unvisited = set(red)
+    components: list[list[tuple[int, int]]] = []
+    while unvisited:
+        seed = unvisited.pop()
+        stack = [seed]
+        component = [seed]
+        while stack:
+            x, y = stack.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    if not dx and not dy:
+                        continue
+                    neighbor = (x + dx, y + dy)
+                    if neighbor in unvisited:
+                        unvisited.remove(neighbor)
+                        component.append(neighbor)
+                        stack.append(neighbor)
+        components.append(component)
+    if len(components) != 1:
+        raise ValueError(f"Panorama O asset must contain one red center-dot component, found {len(components)}")
+    dot = components[0]
+    bounds = (min(x for x, _ in dot), min(y for _, y in dot), max(x for x, _ in dot), max(y for _, y in dot))
+    dot_width = bounds[2] - bounds[0] + 1
+    dot_height = bounds[3] - bounds[1] + 1
+    if len(dot) > 3000 or dot_width > 56 or dot_height > 56:
+        raise ValueError(f"Panorama O asset red center dot is oversized or has an outer trace: {bounds}")
+    dot_center = ((bounds[0] + bounds[2]) / 2, (bounds[1] + bounds[3]) / 2)
+    image_center = (width / 2, height / 2)
+    if abs(dot_center[0] - image_center[0]) > 6 or abs(dot_center[1] - image_center[1]) > 6:
+        raise ValueError(f"Panorama O asset red dot is not centered: {bounds}")
     if bounds[0] < round(width * .25) or bounds[2] > round(width * .75) or bounds[1] < round(height * .25) or bounds[3] > round(height * .75):
         raise ValueError(f"Panorama O asset has red pixels outside its center dot: {bounds}")
 
