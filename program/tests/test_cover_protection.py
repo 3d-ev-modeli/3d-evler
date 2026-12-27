@@ -6,8 +6,8 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from cover_protection import badge_state, compare_preserved_regions, verify_badges
-from approved_cover_renderer import render_approved_cover
+from cover_protection import badge_state, compare_preserved_regions, verify_badges, verify_location_label, verify_panorama_o_asset
+from approved_cover_renderer import cover_location, render_approved_cover
 
 
 def sample(code="024V", with_360=True, with_3d=True):
@@ -27,6 +27,38 @@ def sample(code="024V", with_360=True, with_3d=True):
 
 
 class CoverProtectionTests(unittest.TestCase):
+    def test_066v_renderer_clears_legacy_prefix_before_replacing_label(self):
+        before = sample("066V")
+        with Image.open(BytesIO(before)) as source:
+            image = source.convert("RGB")
+        ImageDraw.Draw(image).text((99, 620), "Si", fill="#111111")
+        legacy = BytesIO()
+        image.save(legacy, "JPEG", quality=100, subsampling=0)
+        after, metrics = render_approved_cover(
+            legacy.getvalue(), "066V", "Silivri · Selimpaşa · 3+2 Satılık Villa")
+        self.assertEqual(metrics["location"], "Silivri · Selimpaşa")
+        self.assertEqual(metrics["clear_text_left"], 96)
+        self.assertEqual(metrics["text_left"], 129)
+        verify_location_label(after, "066V", metrics["location"])
+
+        with Image.open(BytesIO(after)) as source:
+            duplicate = source.convert("RGB")
+        ImageDraw.Draw(duplicate).text((99, 620), "Si", fill="#111111")
+        bad = BytesIO()
+        duplicate.save(bad, "JPEG", quality=100, subsampling=0)
+        with self.assertRaises(ValueError):
+            verify_location_label(bad.getvalue(), "066V", "Silivri · Selimpaşa")
+
+    def test_future_panorama_o_asset_has_center_dot_without_outer_red_trace(self):
+        asset = Path(__file__).resolve().parents[1] / "media" / "panorama-o-nunito-approved.png"
+        verify_panorama_o_asset(asset.read_bytes())
+        image = Image.open(asset).convert("RGBA")
+        image.putpixel((4, 4), (197, 27, 36, 255))
+        bad = BytesIO()
+        image.save(bad, "PNG")
+        with self.assertRaises(ValueError):
+            verify_panorama_o_asset(bad.getvalue())
+
     def test_approved_badge_states(self):
         verify_badges(sample(), "024V")
         verify_badges(sample("067V", with_360=False), "067V")
@@ -86,3 +118,4 @@ class CoverProtectionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

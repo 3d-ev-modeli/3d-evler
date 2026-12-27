@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 from PIL import Image
-from cover_protection import compare_preserved_regions, verify_badges
+from cover_protection import compare_preserved_regions, verify_badges, verify_location_label, verify_panorama_o_asset
+from approved_cover_renderer import cover_location
 
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = ROOT / "program/config/active-portfolios.json"
@@ -38,8 +39,15 @@ if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" no
     fail("shared viewer floor selection is missing the approved red underline")
 if "Ref:" in viewer or "replace(" not in share_ui:
     fail("shared viewer code badge must omit the Ref prefix")
-if not any(mark in share_ui for mark in ("panorama-o-transparent.png", "panorama-o-nunito-approved.png")) or "portfolioVideoExpand" not in share_ui:
+if "panorama-o-nunito-approved.png" not in share_ui or "replaceChildren(im)" not in share_ui or "panorama-o-transparent.png" in share_ui or "portfolioVideoExpand" not in share_ui:
     fail("shared approved shell lacks the O mark or video expand control")
+o_asset_path = ROOT / "program/media/panorama-o-nunito-approved.png"
+if not o_asset_path.is_file():
+    fail("approved Nunito O+center-dot source asset is missing")
+try:
+    verify_panorama_o_asset(o_asset_path.read_bytes())
+except ValueError as exc:
+    fail(str(exc))
 
 for item in portfolios:
     code = item["code"]
@@ -105,6 +113,13 @@ for item in portfolios:
             fail(f"{code}: cover is {cover.size}, expected 1200x675")
     try:
         verify_badges(cover_path.read_bytes(), code)
+        if code == "066V":
+            expected_location = cover_location(item.get("caption", ""))
+            image_alt = re.search(r'<meta\s+property=["\']og:image:alt["\']\s+content=["\']([^"\']+)', page, re.I)
+            alt_value = html.unescape(image_alt.group(1)).strip() if image_alt else ""
+            if alt_value != item.get("caption", ""):
+                fail("066V: cover alt text does not match the exact manifest caption")
+            verify_location_label(cover_path.read_bytes(), code, expected_location)
     except ValueError as exc:
         fail(str(exc))
 
@@ -140,4 +155,5 @@ for item in portfolios:
         fail(f"{code}: no floor GLBs registered")
 
 print(f"PASS: {len(portfolios)} active portfolio pages, detail metadata, prices/currencies, covers, shared UI and floor records")
+
 

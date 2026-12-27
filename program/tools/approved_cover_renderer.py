@@ -26,7 +26,7 @@ def _font(path: str, size: int, *, bold: bool = False):
     except OSError:
         if os.name == "nt":
             raise
-        # GitHub Ubuntu runners include DejaVu Sans. The production desktop
+        # GitHub's Ubuntu runners include DejaVu Sans. The production desktop
         # updater runs on Windows and always resolves the approved Arial files.
         fallback = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
         return ImageFont.truetype(fallback, size)
@@ -117,9 +117,13 @@ def render_approved_cover(
     # Use the approved 068V layout consistently. Keep the existing O logo and
     # red price box outside the painted location-text area.
     text_left = 129
+    # Older 066V banner had its label start at x≈100. Clear that entire legacy
+    # text area while leaving the original O (ending before x=96) untouched.
+    # Draw the replacement at the shared 068V-aligned x=129 start.
+    clear_text_left = 96 if code == "066V" else text_left
     right_edge = price_right if update_price else price_left - 12
     draw = ImageDraw.Draw(image)
-    draw.rectangle((text_left, band_y, right_edge, height - 1), fill=YELLOW)
+    draw.rectangle((clear_text_left, band_y, right_edge, height - 1), fill=YELLOW)
 
     price_text = None
     if update_price:
@@ -185,6 +189,8 @@ def render_approved_cover(
         "font_px": font_size,
         "text_px": round(draw.textlength(location, font=location_font)),
         "text_available_px": text_right - text_left - 6,
+        "text_left": text_left,
+        "clear_text_left": clear_text_left,
         "size": image.size,
         "band_y": band_y,
         "price_preserved": not update_price,
@@ -224,3 +230,4 @@ def protected_pixel_report(before_bytes: bytes, after_bytes: bytes, code: str,
     if mae > 2.5 or changed > 0.015:
         raise ValueError(f"{code}: unexpected protected-image change: {result}")
     return result
+
