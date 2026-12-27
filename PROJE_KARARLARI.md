@@ -19,8 +19,8 @@ This section is the current repository rule set and supersedes conflicting earli
 | Area | Required durable control | Status |
 |---|---|---|
 | Current vs historical decisions | One current summary, superseded history clearly marked; preserve the canceled drum state | Recorded here and in AGENTS.md; local detail log sync pending this turn |
-| Portfolio scope | Normal data-update PR must preserve the baseline REF set; additions/removals require a separate reviewed scope-change path | Safe-branch gate/test prepared; PR validation pending |
-| Metadata and ticker | Both duplicated ticker groups must equal `caption + shareTitle + shareDescription lines` from the active manifest, preserving visible line order and rejecting stale deleted text | Safe-branch contract/test prepared; PR validation pending |
+| Portfolio scope | Normal data-update PR must preserve the baseline REF set; additions/removals require a separate reviewed scope-change path | Safe-branch gate/test prepared; PR #50 Portfolio validation CI `52167809141` passed; draft remains unmerged |
+| Metadata and ticker | Both duplicated ticker groups must equal `caption + shareTitle + shareDescription lines` from the active manifest, preserving visible line order and rejecting stale deleted text | Safe-branch contract/test prepared; PR #50 Portfolio validation CI `52167809141` passed; draft remains unmerged |
 | Cover safety | Allow only the source-verified changed area; retain photo, price-box geometry/fill, code, logo, badges and format | Existing gate retained; price-only tests cover text, box and photo |
 | Panorama logo | Validate the actual approved asset's black O and one compact centered red-dot component; reject detached and connected outer red traces | Safe-branch regression tests prepared; current 13 live visuals remain unchanged |
 | Price/currency | Validate positive TRY/USD source record; preserve 080D USD while allowing a legitimate future USD amount from the updater; price-text mask stays limited to glyph area | Safe-branch policy/test prepared; no workbook or live price changed |
@@ -110,7 +110,10 @@ The detailed 25–27 December root-cause report was read from the user's supplie
 
 ## 2026-12-27 — Root-cause regression implementation update
 
-- Local isolated test suite: `python -m unittest discover -s work/review-root-cause/program/tests -v` completed **21/21 passing**. The suite includes the new release-contract tests and expanded cover-protection tests. This is local evidence only; remote PR CI remains the next gate.
+- Local isolated test suite: `python -m unittest discover -s work/review-root-cause/program/tests -v` completed **21/21 passing**. The suite includes the new release-contract tests and expanded cover-protection tests. This is local evidence only; draft PR #50 validation run `52167809141` passed on head `32a37b3e4b2a256e051bafe2b0a93548731d2865`; no merge or Pages publish occurred.
 - Safe branch scope is release-gate/test/docs-only. It changes the release validator, a small shared contract module, tests, the workflow compile list and rule documentation. It does not change any customer HTML/route, price record, cover output, model/media, Excel or Drive document.
 - The active set is compared to the base manifest rather than hard-coded as thirteen. Both ticker groups are checked against current manifest text/order, price currency is validated without freezing 080D's amount, the canceled information-drum route is blocked from active links, and future approved Panorama O assets reject detached or extended red traces.
 - No merge or Pages publish has occurred. Keep PR draft/unmerged until CI and changed-file scope are reviewed; the existing 13 customer portfolios remain untouched.
+
+
+- Remote PR #50 check result: Portfolio validation run `52167809141` completed successfully; check `validate` passed. One non-blocking GitHub Actions warning reports actions/checkout@v4, setup-node@v4 and setup-python@v5 currently forced from Node.js 20 to Node.js 24. The PR remains draft and unmerged, so no Pages deployment was triggered.
