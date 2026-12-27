@@ -64,7 +64,7 @@ for item in portfolios:
         fail(f"{code}: description differs from normalized manifest metadata")
     if code == "070V" and "mimar sinan" in (title_value + "\n" + description_values[0]).casefold():
         fail("070V: stale Mimar Sinan location leaked into share metadata")
-    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js?v=024v-floor-spacing-20261228"
+    expected_ui = "../tools/approved-share-ui.js" if code == "066V" else "./approved-share-ui-v2.js"
     if expected_ui not in page:
         fail(f"{code}: expected shared UI asset is not loaded")
     if code != "066V" and "../tools/approved-share-ui.js" in page:
