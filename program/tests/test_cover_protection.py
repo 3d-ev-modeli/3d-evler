@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from cover_protection import badge_state, compare_preserved_regions, verify_badges, verify_location_label, verify_panorama_o_asset
-from approved_cover_renderer import cover_location, render_approved_cover
+from approved_cover_renderer import _band_top, _price_box_bounds, cover_location, render_approved_cover
 
 
 def sample(code="024V", with_360=True, with_3d=True):
@@ -165,8 +165,15 @@ class CoverProtectionTests(unittest.TestCase):
         after, metrics = render_approved_cover(
             before, "080D", "Beylikdüzü · Adnan Kahveci · Kalekent 2 · 3+1 Satılık Daire",
             260000, "USD", update_price=True)
-        report = compare_preserved_regions(before, after, "080D", allow_strip_update=True)
+        report = compare_preserved_regions(before, after, "080D", allow_price_text_update=True)
+        before_image = Image.open(BytesIO(before)).convert("RGB")
+        after_image = Image.open(BytesIO(after)).convert("RGB")
         self.assertEqual(metrics["price_text"], "260.000 USD")
+        self.assertEqual(metrics["price_box"], _price_box_bounds(
+            before_image, _band_top(before_image)))
+        self.assertEqual(metrics["price_box"], _price_box_bounds(
+            after_image, _band_top(after_image)))
+        self.assertTrue(report["price_text_only"])
         self.assertEqual(report["badges"], (True, True))
 
     def test_067v_updates_do_not_invent_360_badge(self):
