@@ -106,3 +106,11 @@ The detailed 25–27 December root-cause report was read from the user's supplie
 - Prepared controls: read the baseline active manifest and reject REF additions/removals during a normal data update; compare both duplicated ticker groups with the current manifest caption/title/detail lines; reject references to the cancelled 068V drum route; validate 080D as USD without permanently freezing its amount; strengthen the approved Panorama O asset check to require exactly one compact centered red component, rejecting detached or connected red traces.
 - Tests cover active-scope equality/changes, exact duplicated ticker content and stale removed lines, the cancelled route isolation, current and changed USD examples, plus separated/connected logo traces. The existing cover box, badge and price-only protection checks are preserved. CI runs the new tests through unittest discovery and compiles the new contract module.
 - This is a prepared candidate, not a live release. The PR/CI result will be recorded here after checks finish. No merge or Pages publication is authorized by the root-cause review.
+
+
+## 2026-12-27 — Root-cause regression implementation update
+
+- Local isolated test suite: `python -m unittest discover -s work/review-root-cause/program/tests -v` completed **21/21 passing**. The suite includes the new release-contract tests and expanded cover-protection tests. This is local evidence only; remote PR CI remains the next gate.
+- Safe branch scope is release-gate/test/docs-only. It changes the release validator, a small shared contract module, tests, the workflow compile list and rule documentation. It does not change any customer HTML/route, price record, cover output, model/media, Excel or Drive document.
+- The active set is compared to the base manifest rather than hard-coded as thirteen. Both ticker groups are checked against current manifest text/order, price currency is validated without freezing 080D's amount, the canceled information-drum route is blocked from active links, and future approved Panorama O assets reject detached or extended red traces.
+- No merge or Pages publish has occurred. Keep PR draft/unmerged until CI and changed-file scope are reviewed; the existing 13 customer portfolios remain untouched.
