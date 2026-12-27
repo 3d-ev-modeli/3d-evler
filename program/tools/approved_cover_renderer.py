@@ -8,6 +8,7 @@ adds a 360 mark without a verified panorama source.
 from __future__ import annotations
 
 from io import BytesIO
+import os
 import re
 
 from PIL import Image, ImageDraw, ImageFont
@@ -16,6 +17,19 @@ YELLOW = (254, 218, 36)  # JPEG-safe rendering of approved #FEDA24
 RED = (197, 27, 36)
 FONT_REGULAR = r"C:\Windows\Fonts\arial.ttf"
 FONT_BOLD = r"C:\Windows\Fonts\arialbd.ttf"
+
+
+def _font(path: str, size: int, *, bold: bool = False):
+    """Use Arial on Windows; use a metric-compatible system sans in CI."""
+    try:
+        return ImageFont.truetype(path, size)
+    except OSError:
+        if os.name == "nt":
+            raise
+        # GitHub Ubuntu runners include DejaVu Sans. The production desktop
+        # updater runs on Windows and always resolves the approved Arial files.
+        fallback = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+        return ImageFont.truetype(fallback, size)
 
 
 def cover_location(caption: str) -> str:
@@ -114,7 +128,7 @@ def render_approved_cover(
         price_text = _fmt_price(amount, currency)
         price_font_size = 32
         while price_font_size >= 20:
-            price_font = ImageFont.truetype(FONT_BOLD, price_font_size)
+            price_font = _font(FONT_BOLD, price_font_size, bold=True)
             if draw.textlength(price_text, font=price_font) + 32 <= right_edge - text_left - 80:
                 break
             price_font_size -= 1
@@ -134,7 +148,7 @@ def render_approved_cover(
 
     font_size = 36
     while font_size >= 28:
-        location_font = ImageFont.truetype(FONT_REGULAR, font_size)
+        location_font = _font(FONT_REGULAR, font_size)
         if draw.textlength(location, font=location_font) <= text_right - text_left - 6:
             break
         font_size -= 1
