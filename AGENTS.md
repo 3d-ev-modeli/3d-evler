@@ -36,3 +36,11 @@
 - PR #24 024V paylaşım rotası `program/share/ref-024v-wa-20261228.html` olarak günceldir. Doğal WhatsApp yeşil kart hedefini koru; beyaz açıklama paneli yok. Kapakta 3D/360° işaretleri ve sarı şerit vardır. Yeni linkin gerçek WhatsApp Web mesajı kapak resmi göstermedi; URL tıklaması doğru 024V maketini açtı. Kapak tıklaması, iPhone WhatsApp görünümü ve diğer 12 portföyün taze WhatsApp kartları doğrulanmadı. WhatsApp istemci sınırını/önbelleğini meta etiketleri garanti edemez. Mevcut 066V için yeni WhatsApp gönderme.
 - Masaüstü `Fiyatları Güncelle` kısayolu salt-okunur Excel/Drive okur, yalnız değişen aktif portföy çıktısını hazırlar ve sıfır değişiklikte PR/yayın yapmaz. Değişiklik halinde PR kontrolleri başarılı olmadan yayın yoktur. 080D 260.000 USD korunur. Bu turda gerçek kaynak değerleri değişmedi: 13 eşleşme okundu, fiyat/meta değişikliği ve hazırlanmış dosya 0; hiçbir yayın yapılmadı. Değişiklikli PR→CI→merge→Pages senaryosu çalıştırılmadı, dolayısıyla onu kanıtlanmış sayma.
 - 12 diğer portföyün canlı Chromium URL/portföy kodu/GLB kontrolleri WhatsApp tıklanabilir kapak testi yerine geçmez. Sonuçları ve kapsamı `PROJE_KARARLARI.md` içindeki 28.12.2026 kaydında tut.
+
+
+## 076V 360° source and cover-only change rule
+
+- The original 076V 360° photos are on the user's Desktop at `C:\\Users\\msi\\Desktop\\portfoy katalog\\portföy glb 360 kapak\\Villa\\076v\\360 fotoğraflar`, in the `bodrum`, `zemin`, `1. kat`, and `2. kat` subfolders. This is the source-of-truth; do not attribute the photos to Drive.
+- The 076V panorama system is already installed and working. A missing 360° WhatsApp cover badge is a cover-only change. Do not edit, move, regenerate, or re-link source photos, panorama config/data, GLB/model, or customer route.
+- Use the approved 360° badge art and placement from the 066V cover. Preserve all other 076V cover elements, photo crop, price, title, 3D badge, yellow banner, Panorama O, and the existing customer URL. If cache freshness requires it, add a versioned image and update only its existing cover image references.
+- This source clarification supersedes earlier notes that 076V's panorama source was unknown; it does not authorize changes to its working panorama system.
