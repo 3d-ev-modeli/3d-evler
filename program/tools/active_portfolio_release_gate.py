@@ -35,7 +35,7 @@ if ".floor-button.active" not in viewer or "border-bottom: 3px solid #c51b24" no
     fail("shared viewer floor selection is missing the approved red underline")
 if "Ref:" in viewer or "replace(" not in share_ui:
     fail("shared viewer code badge must omit the Ref prefix")
-if "panorama-o-transparent.png" not in share_ui or "portfolioVideoExpand" not in share_ui:
+if not any(mark in share_ui for mark in ("panorama-o-transparent.png", "panorama-o-nunito-approved.png")) or "portfolioVideoExpand" not in share_ui:
     fail("shared approved shell lacks the O mark or video expand control")
 
 for item in portfolios:
