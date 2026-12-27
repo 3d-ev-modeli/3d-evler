@@ -13,7 +13,8 @@
       "shareTitle": "SATILIK 5+1 İKİZ VİLLA",
       "shareDescription": "425m2 arsa alanı, 320m2 kapalı alan\n3 katlı, özel olarak dizayn edilmiş\nÖzel bahçe\nKat mülkiyetli tapu \nVatandaşlığa ve oturma iznine uygun",
       "priceCell": "Villalar!D25",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "40.970325248557074, 28.628009165186917"
     },
     {
       "code": "065V",
@@ -26,7 +27,8 @@
       "shareTitle": "SATILIK 5+2 MÜSTAKİL VİLLA",
       "shareDescription": "3 katlı, denize yürüme mesafesi\n453 m2 arsa alanı\n350m2 brüt, 300m2 net\n20 yaşında\n3 banyo, açık otopark",
       "priceCell": "Villalar!D66",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "40.97852021808175, 28.601236083225125"
     },
     {
       "code": "066V",
@@ -39,7 +41,8 @@
       "shareTitle": "SATILIK 3+2 İKİZ VİLLA",
       "shareDescription": "Panoramik deniz manzaralı\n220m2 brüt, 200m2 net\n4 katlı, yerden ısıtma, 6 banyo\nKat mülkiyetli tapu, boş ve oturuma hazır\nDenize yürüme mesafesi, krediye uygun",
       "priceCell": "Villalar!D67",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.06234835940068, 28.313029632760507"
     },
     {
       "code": "067V",
@@ -52,7 +55,8 @@
       "shareTitle": "SATILIK SIFIR 5+2 İKİZ VİLLA",
       "shareDescription": "234m2 brüt\n126m2 net\n4 katlı\nKat mülkiyetli tapu\nKrediye uygun",
       "priceCell": "Villalar!D68",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.06513283412606, 28.362050996721404"
     },
     {
       "code": "068V",
@@ -65,7 +69,8 @@
       "shareTitle": "SATILIK 5+1 NATAMAM MÜSTAKİL VİLLA",
       "shareDescription": "3 katlı, 300m2 brüt, 280m2 net\nÖn ve arkada 2 bahçe\nGüvenlik, açık otopark, deniz manzarası\nGüzelşehir sitesinin arkasında\nVatandaşlığa ve oturma iznine uygun",
       "priceCell": "Villalar!D69",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.024196216702734, 28.489115185791352"
     },
     {
       "code": "070V",
@@ -78,7 +83,8 @@
       "shareTitle": "SATILIK 4+2 İKİZ VİLLA",
       "shareDescription": "250m2 kapalı alan\n175m2 arsa payı\nKöşe villa, 4 katlı\n3 banyo\nİskanlı",
       "priceCell": "Villalar!D71",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.067635625943495, 28.270016684154847"
     },
     {
       "code": "071V",
@@ -117,7 +123,8 @@
       "shareTitle": "SATILIK 4+1 MÜSTAKİL VİLLA",
       "shareDescription": "2 katlı, 355m2 arsa payı, 200m2 kullanım alanı\n3 banyo, 2 balkon, 1 veranda\nDenize, plaja 2 dakika yürüme mesafesi\nSite havuzu, kat mülkiyetli tapu\nBoş ve oturuma hazır\nHer villanın otopark girişi ayrı\nTelmelde fore kazık sistemi\nVatandaşlığa ve oturma iznine uygun değil",
       "priceCell": "Villalar!D75",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.079123238705066, 28.230822512066954"
     },
     {
       "code": "075V",
@@ -143,7 +150,8 @@
       "shareTitle": "SATILIK 7+1 İKİZ VİLLA",
       "shareDescription": "300m2 kapalı alan, 4 katlı\nÖzel havuz, asansör\nÇatıda güneş panelleri, yerden ısıtma\nGüvenlik, açık otopark alanı\nKat mülkiyetli tapu, geniş teras\nNot: Video örnek villaya aittir. Satılık olan villa boştur.",
       "priceCell": "Villalar!D77",
-      "currency": "TRY"
+      "currency": "TRY",
+      "coordinate": "41.07596464002862, 28.350331623369897"
     },
     {
       "code": "080D",
@@ -173,3 +181,4 @@
     }
   ]
 }
+
