@@ -1,0 +1,56 @@
+'use strict';
+let videoUrl=null,externalVideoUrl=null;
+function canonicalRef(value){const m=String(value||'').toLowerCase().match(/^0*(\d+)([vd])$/);return m?String(Number(m[1]))+m[2]:'';}
+function matchRecord(obj,ref){
+ if(!obj||typeof obj!=='object')return undefined;
+ const key=Object.keys(obj).find(k=>canonicalRef(k)===ref);
+ return key===undefined?undefined:obj[key];
+}
+const programBase=new URL('../../',location.href);
+async function jsonConfig(filename){
+ const r=await fetch(new URL('config/'+filename,programBase),{cache:'no-store'});
+ if(!r.ok)throw new Error('config '+r.status);
+ return r.json();
+}
+function validCoordinateLink(raw){
+ try{
+  const u=new URL(raw);
+  if(u.protocol!=='https:'||!['www.google.com','maps.google.com'].includes(u.hostname))return null;
+  const q=u.searchParams.get('query')||u.searchParams.get('q')||'';
+  const m=q.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);
+  if(!m||Math.abs(Number(m[1]))>90||Math.abs(Number(m[2]))>180)return null;
+  return u.href;
+ }catch{return null}
+}
+function validExternalVideo(raw){
+ try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='drive.google.com'?u.href:null}catch{return null}
+}
+async function loadListing(){
+ const state=$('listingState'),canonical=canonicalRef(listingData.ref);
+ try{
+  if(!canonical)throw new Error('ref');
+  const [pc,links]=await Promise.all([jsonConfig('portfolio-prices.json'),jsonConfig('video-links.json')]);
+  if(!pc.prices||!pc.currencies||!links.statuses)throw new Error('config schema');
+  if(String(matchRecord(links.statuses,canonical)||'').trim()){
+   state.textContent='Bu portföy artık aktif değil.';return;
+  }
+  const price=Number(matchRecord(pc.prices,canonical)),currency=matchRecord(pc.currencies,canonical),unit={TRY:'TL',USD:'USD',EUR:'EUR'}[currency];
+  if(!Number.isFinite(price)||price<=0||!unit)throw new Error('price');
+  const priceEl=$('listingPrice');priceEl.replaceChildren(document.createTextNode(new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(price)+' '));const span=document.createElement('span');span.textContent=unit;priceEl.append(span);
+  const webVideo=matchRecord(links.webVideos,canonical),external=validExternalVideo(matchRecord(links.videos,canonical));
+  if(typeof webVideo==='string'&&/^\.?\/?media\/[a-zA-Z0-9_.-]+\.mp4$/.test(webVideo))videoUrl=new URL(webVideo,programBase).href;
+  externalVideoUrl=external;
+  if(typeof listingData.fullVideo==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(listingData.fullVideo))videoUrl=new URL('media/'+listingData.fullVideo,location.href).href;
+  if(videoUrl){$('video').src=videoUrl;$('videoSection').hidden=false;}
+  if(videoUrl||external)$('videoBtn').hidden=false;
+  const loc=validCoordinateLink(matchRecord(links.locations,canonical))||validCoordinateLink(listingData.verifiedLocation);
+  if(loc){const a=$('locationBtn');a.href=loc;a.hidden=false;}
+  state.hidden=true;$('listing').hidden=false;refreshGallery();
+ }catch(error){state.textContent='Portföy bilgileri şu anda doğrulanamıyor.';console.warn(error);}
+}
+$('videoBtn').onclick=()=>{
+ if(!videoUrl){if(externalVideoUrl)window.open(externalVideoUrl,'_blank','noopener');return;}
+ $('videoSection').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
+ $('video').play().catch(()=>{});
+};
+loadListing();
