@@ -1,5 +1,8 @@
 "use strict";
 const listingData=JSON.parse(document.getElementById('portfolio-data').textContent);
+const expectedMediaBase='../'+String(listingData.ref).toLowerCase()+'/media/';
+const sharedMediaBase=/^\.\.\/[0-9]+[vd]\/media\/$/.test(expectedMediaBase)&&listingData.mediaBase===expectedMediaBase?expectedMediaBase:'./media/';
+const mediaUrl=file=>new URL(sharedMediaBase+file,location.href).href;
 const photos=listingData.photos,$=id=>document.getElementById(id);
 const track=$('track'),fullTrack=$('fullTrack'),galleryDialog=$('galleryDialog');
 let active=0,fullscreenIndex=0;
@@ -10,7 +13,7 @@ function createSlide(p,i,full){
  slide.className='slide';if(!full){slide.type='button';slide.setAttribute('aria-label',p[1]+', fotoğrafı büyüt');}
  else {slide.setAttribute('role','group');slide.setAttribute('aria-label',p[1]);}
  const picture=document.createElement('div');picture.className='picture';
- const img=document.createElement('img');img.src='./media/'+p[0];img.alt=p[1]+(p[2]?' · gerçek çekim değildir':'');img.decoding='async';img.loading=i===0?'eager':'lazy';img.draggable=false;img.width=1080;img.height=1920;picture.append(img);
+ const img=document.createElement('img');img.src=mediaUrl(p[0]);img.alt=p[1]+(p[2]?' · gerçek çekim değildir':'');img.decoding='async';img.loading=i===0?'eager':'lazy';img.draggable=false;img.width=1080;img.height=1920;picture.append(img);
  if(p[2]){const label=document.createElement('span');label.className='simulation-label';label.textContent='Akşam atmosferi canlandırması';picture.append(label);}
  slide.append(picture);
  if(!full)slide.addEventListener('click',e=>{if(e.detail===0||!mainStrip.blockClick())openGallery(i);});

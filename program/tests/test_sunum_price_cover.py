@@ -36,3 +36,9 @@ class PriceCoverTest(unittest.TestCase):
             page.write_text(body,encoding="utf-8"); prices.write_text('{"prices":{},"currencies":{}}')
             self.assertEqual(prepare_price_covers(root),0)
             self.assertEqual(page.read_text(encoding="utf-8"),body)
+            variant=root/"program/sunum/075v-firdevs/index.html"
+            variant.parent.mkdir(parents=True)
+            variant.write_text(body,encoding="utf-8")
+            prices.write_text(json.dumps({"prices":{"075V":22000000},"currencies":{"075V":"TRY"}}))
+            self.assertEqual(prepare_price_covers(root),2)
+            self.assertEqual(page.read_text(encoding="utf-8"),variant.read_text(encoding="utf-8"))

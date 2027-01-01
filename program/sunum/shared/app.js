@@ -41,12 +41,12 @@ async function loadListing(){
   const webVideo=matchRecord(links.webVideos,canonical),external=validExternalVideo(matchRecord(links.videos,canonical));
   if(typeof webVideo==='string'&&/^\.?\/?media\/[a-zA-Z0-9_.-]+\.mp4$/.test(webVideo))videoUrl=new URL(webVideo,programBase).href;
   externalVideoUrl=external;
-  if(typeof listingData.fullVideo==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(listingData.fullVideo))videoUrl=new URL('media/'+listingData.fullVideo,location.href).href;
+  if(typeof listingData.fullVideo==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(listingData.fullVideo))videoUrl=mediaUrl(listingData.fullVideo);
   if(videoUrl){
    const video=$('video');
    const hdrFile=listingData.fullVideoHDR;
    const hdrSupported=typeof hdrFile==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(hdrFile)&&matchMedia('(dynamic-range: high)').matches&&(video.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"')||video.canPlayType('video/mp4; codecs="hvc1"'));
-   const hdrUrl=hdrSupported?new URL('media/'+hdrFile,location.href).href:null;
+   const hdrUrl=hdrSupported?mediaUrl(hdrFile):null;
    video.src=hdrUrl||videoUrl;
    if(hdrUrl)video.addEventListener('error',()=>{const wasPlaying=!video.paused;video.src=videoUrl;if(wasPlaying)video.play().catch(()=>{});},{once:true});
 
@@ -70,7 +70,8 @@ $('videoDialog').addEventListener('close',()=>{
 });
 function recordMobileVisit(ref){
  if(ref!=='75v')return; // only the authorized mobile pilot
- const key='propex-mobil-sunum-'+ref;
+ const variant=listingData.variant==='firdevs'?'firdevs':'murat';
+ const key='propex-mobil-sunum-'+ref+'-'+variant;
  let sent=false;
  const send=async()=>{
   if(sent||document.visibilityState!=='visible')return;

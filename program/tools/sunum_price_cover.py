@@ -32,7 +32,7 @@ def prepare_price_covers(site):
             continue
         data = json.loads(re.search(r'<script id="portfolio-data" type="application/json">(.*?)</script>', body, re.S).group(1))
         ref = data["ref"]
-        if canonical(ref) != canonical(page.parent.name):
+        if canonical(ref) != canonical(re.sub(r"-(?:murat|firdevs)$", "", page.parent.name.lower())):
             raise ValueError(f"Preview ref mismatch: {ref}")
         if str(lookup(links.get("statuses", {}), ref) or "").strip():
             continue
