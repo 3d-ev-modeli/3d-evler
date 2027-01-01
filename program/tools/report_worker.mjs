@@ -1,4 +1,4 @@
-const VERSION = '2026-12-13-v2';
+const VERSION = '2027-01-01-v2-mobil-sunum';
 const CATALOGS = {
   "villa_yesil": "https://drive.google.com/file/d/1OYSTe2xPhCDhqceYgX4a-LHa8b7ecWDz/view?usp=drivesdk",
   "villa_mavi": "https://drive.google.com/file/d/1DC_GyGerOt17JNnqK-ZrN8tXrqITlYeR/view?usp=drivesdk",
@@ -73,10 +73,11 @@ export default {
     ref=kind+'_katalog_'+color;source='pdf_katalog';action='giris';
     if(catalog) { target=CATALOGS[kind+'_'+color]; if(!target) return response('Catalog unavailable',503); }
   } else {
-    if(!/^[0-9]{3,8}[vd]$/.test(ref)||!['pdf','maket'].includes(source)||!ACTIONS.includes(action)) return response('Invalid parameters',400);
+    if(!/^[0-9]{3,8}[vd]$/.test(ref)||!['pdf','maket','mobil_sunum'].includes(source)||!ACTIONS.includes(action)) return response('Invalid parameters',400);
     if(color&&!['yesil','mavi'].includes(color)) return response('Invalid color',400);
     if(pdf) {target=destination(p.get('url'));if(!target)return response('Invalid destination',400);}
     if(source==='maket' && action!=='goruntulenme') return response('Ignored');
+    if(source==='mobil_sunum' && (!post || action!=='goruntulenme' || color))return response('Invalid parameters',400);
   }
   let cookie='';
   let visitor=(request.headers.get('Cookie')||'').match(/(?:^|;[ ]*)portfoy_ziyaretci=([a-f0-9-]{36})(?:;|$)/i)?.[1];
@@ -101,7 +102,9 @@ export default {
       // Legacy PDFs have no catalog color and cannot produce the new metric.
       await env.DB.prepare(UPSERT).bind(day,ref,'pdf_eski','ham_tiklama','').run();
     } else {
-      await env.DB.prepare(UPSERT).bind(day,ref,source,action,color).run();
+      if(source==='mobil_sunum') {
+        await env.DB.batch([env.DB.prepare('INSERT OR IGNORE INTO rapor_v2_bilgi (anahtar,deger) VALUES (?,?)').bind('mobil_sunum_baslangic',new Date(now).toISOString()),env.DB.prepare(UPSERT).bind(day,ref,source,action,color)]);
+      } else await env.DB.prepare(UPSERT).bind(day,ref,source,action,color).run();
     }
     return finish();
   } catch {

@@ -48,11 +48,11 @@ function createStrip(el,onIndex,mouseTap){
 function updateGallery(i=active){
  active=clamp(i);$('count').textContent=(active+1)+' / '+photos.length;$('caption').textContent=photos[active][1];$('prev').disabled=active===0;$('next').disabled=active===photos.length-1;
 }
-const mainStrip=createStrip(track,updateGallery,openGallery),fullStrip=createStrip(fullTrack,i=>{fullscreenIndex=i});
+const mainStrip=createStrip(track,updateGallery,openGallery),fullStrip=createStrip(fullTrack,i=>{fullscreenIndex=i;$('fullCounter').textContent=(i+1)+' / '+photos.length;});
 photos.forEach((p,i)=>{track.append(createSlide(p,i,false));fullTrack.append(createSlide(p,i,true));});
 function openGallery(i){
  if(galleryDialog.open)return;
- fullscreenIndex=clamp(i);galleryDialog.showModal();document.body.style.overflow='hidden';fullStrip.refresh(fullscreenIndex);$('closeGallery').focus({preventScroll:true});
+ fullscreenIndex=clamp(i);$('fullCounter').textContent=(fullscreenIndex+1)+' / '+photos.length;galleryDialog.showModal();document.body.style.overflow='hidden';fullStrip.refresh(fullscreenIndex);$('closeGallery').focus({preventScroll:true});
 }
 $('closeGallery').onclick=()=>galleryDialog.close();
 galleryDialog.addEventListener('close',()=>{

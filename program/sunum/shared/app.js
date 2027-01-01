@@ -36,6 +36,7 @@ async function loadListing(){
   }
   const price=Number(matchRecord(pc.prices,canonical)),currency=matchRecord(pc.currencies,canonical),unit={TRY:'TL',USD:'USD',EUR:'EUR'}[currency];
   if(!Number.isFinite(price)||price<=0||!unit)throw new Error('price');
+  const rawCit=matchRecord(pc.citizenship,canonical);const cit=String(rawCit??'').trim().toLocaleLowerCase('tr');const citEl=$('citizenshipValue');if(citEl)citEl.textContent=['var','uygun','evet'].includes(cit)?'Uygun':['yok','uygun değil','hayır'].includes(cit)?'Uygun değil':'Teyit edilecek';
   const priceEl=$('listingPrice');priceEl.replaceChildren(document.createTextNode(new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2}).format(price)+' '));const span=document.createElement('span');span.textContent=unit;priceEl.append(span);
   const webVideo=matchRecord(links.webVideos,canonical),external=validExternalVideo(matchRecord(links.videos,canonical));
   if(typeof webVideo==='string'&&/^\.?\/?media\/[a-zA-Z0-9_.-]+\.mp4$/.test(webVideo))videoUrl=new URL(webVideo,programBase).href;
@@ -48,17 +49,37 @@ async function loadListing(){
    const hdrUrl=hdrSupported?new URL('media/'+hdrFile,location.href).href:null;
    video.src=hdrUrl||videoUrl;
    if(hdrUrl)video.addEventListener('error',()=>{const wasPlaying=!video.paused;video.src=videoUrl;if(wasPlaying)video.play().catch(()=>{});},{once:true});
-   $('videoSection').hidden=false;
+
   }
   if(videoUrl||external)$('videoBtn').hidden=false;
   const loc=validCoordinateLink(matchRecord(links.locations,canonical))||validCoordinateLink(listingData.verifiedLocation);
   if(loc){const a=$('locationBtn');a.href=loc;a.hidden=false;}
-  state.hidden=true;$('listing').hidden=false;refreshGallery();
+  state.hidden=true;$('listing').hidden=false;refreshGallery();recordMobileVisit(canonical);
  }catch(error){state.textContent='Portföy bilgileri şu anda doğrulanamıyor.';console.warn(error);}
 }
+
+let videoScrollY=0;
 $('videoBtn').onclick=()=>{
  if(!videoUrl){if(externalVideoUrl)window.open(externalVideoUrl,'_blank','noopener');return;}
- $('videoSection').scrollIntoView({behavior:reduce()?'auto':'smooth',block:'start'});
- $('video').play().catch(()=>{});
+ videoScrollY=window.scrollY;$('videoDialog').showModal();document.body.style.overflow='hidden';
+ $('closeVideo').focus({preventScroll:true});$('video').play().catch(()=>{});
 };
+$('closeVideo').onclick=()=>$('videoDialog').close();
+$('videoDialog').addEventListener('close',()=>{
+ $('video').pause();document.body.style.overflow='';window.scrollTo({top:videoScrollY,behavior:'instant'});$('videoBtn').focus({preventScroll:true});
+});
+function recordMobileVisit(ref){
+ if(ref!=='75v')return; // only the authorized mobile pilot
+ const key='propex-mobil-sunum-'+ref;
+ let sent=false;
+ const send=async()=>{
+  if(sent||document.visibilityState!=='visible')return;
+  sent=true;
+  try{const prev=Number(sessionStorage.getItem(key)||0);if(Date.now()-prev<300000)return;}catch{}
+  const url=new URL('https://portfoy-rapor.muratkahveci73.workers.dev/kaydet');
+  url.searchParams.set('ref','075v');url.searchParams.set('kaynak','mobil_sunum');url.searchParams.set('islem','goruntulenme');
+  try{const response=await fetch(url,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});if(response.ok)try{sessionStorage.setItem(key,String(Date.now()))}catch{};}catch{}
+ };
+ if(document.visibilityState==='visible')send();else document.addEventListener('visibilitychange',send,{once:true});
+}
 loadListing();

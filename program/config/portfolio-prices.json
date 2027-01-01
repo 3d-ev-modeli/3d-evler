@@ -31,5 +31,8 @@
     "076V": "TRY",
     "080D": "USD",
     "081D": "TRY"
+  },
+  "citizenship": {
+    "075V": "Yok"
   }
 }

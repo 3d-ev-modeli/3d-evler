@@ -111,3 +111,8 @@ dialog[open].video-dialog{display:flex;flex-direction:column}
 .listing-video{margin:24px auto 0;width:min(100%,500px);aspect-ratio:9/16;background:#0a0b0b;overflow:hidden;border-radius:16px;scroll-margin-top:0}
 .listing-video video{display:block;width:100%;height:100%;object-fit:contain;background:#0a0b0b}
 @media(max-width:759px){.listing-video{width:calc(100% + 34px);max-width:none;margin:24px -17px 0;border-radius:0;aspect-ratio:9/16}}
+
+.full-counter{position:absolute;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2;color:#fff;background:#101311b9;border-radius:20px;font-size:12px;font-weight:600;padding:4px 9px;pointer-events:none}
+dialog[open].video-dialog{display:grid;place-items:center}
+.video-dialog video{width:min(100vw,calc(100dvh * 9 / 16));height:auto;max-height:100dvh;aspect-ratio:9/16;object-fit:contain;background:#0a0b0b}
+.video-close{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;z-index:3;border:1px solid #ffffff4a;border-radius:20px;background:#101311da;color:white;min-height:40px;padding:7px 13px;font-size:14px;font-weight:700}
