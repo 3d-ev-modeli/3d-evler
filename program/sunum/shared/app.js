@@ -41,7 +41,15 @@ async function loadListing(){
   if(typeof webVideo==='string'&&/^\.?\/?media\/[a-zA-Z0-9_.-]+\.mp4$/.test(webVideo))videoUrl=new URL(webVideo,programBase).href;
   externalVideoUrl=external;
   if(typeof listingData.fullVideo==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(listingData.fullVideo))videoUrl=new URL('media/'+listingData.fullVideo,location.href).href;
-  if(videoUrl){$('video').src=videoUrl;$('videoSection').hidden=false;}
+  if(videoUrl){
+   const video=$('video');
+   const hdrFile=listingData.fullVideoHDR;
+   const hdrSupported=typeof hdrFile==='string'&&/^[a-zA-Z0-9_.-]+\.mp4$/.test(hdrFile)&&matchMedia('(dynamic-range: high)').matches&&(video.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"')||video.canPlayType('video/mp4; codecs="hvc1"'));
+   const hdrUrl=hdrSupported?new URL('media/'+hdrFile,location.href).href:null;
+   video.src=hdrUrl||videoUrl;
+   if(hdrUrl)video.addEventListener('error',()=>{const wasPlaying=!video.paused;video.src=videoUrl;if(wasPlaying)video.play().catch(()=>{});},{once:true});
+   $('videoSection').hidden=false;
+  }
   if(videoUrl||external)$('videoBtn').hidden=false;
   const loc=validCoordinateLink(matchRecord(links.locations,canonical))||validCoordinateLink(listingData.verifiedLocation);
   if(loc){const a=$('locationBtn');a.href=loc;a.hidden=false;}
