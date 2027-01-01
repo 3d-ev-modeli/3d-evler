@@ -117,6 +117,9 @@ def ignore_files(directory, names):
 shutil.copytree(root / "program", site / "program", dirs_exist_ok=True,
                 ignore=ignore_files)
 
+from sunum_price_cover import prepare_price_covers
+prepare_price_covers(site)
+
 # Download and compress the 080d MP4 before adding it to Pages.
 import subprocess
 import urllib.request
