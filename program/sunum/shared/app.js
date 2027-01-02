@@ -69,7 +69,7 @@ $('videoDialog').addEventListener('close',()=>{
  $('video').pause();document.body.style.overflow='';window.scrollTo({top:videoScrollY,behavior:'instant'});$('videoBtn').focus({preventScroll:true});
 });
 function recordMobileVisit(ref){
- if(!['75v','18d'].includes(ref))return; // only explicitly authorized mobile presentations
+ if(!['75v','18d','76d'].includes(ref))return; // only explicitly authorized mobile presentations
  const variant=listingData.variant==='firdevs'?'firdevs':'murat';
  const key='propex-mobil-sunum-'+ref+'-'+variant;
  let sent=false;

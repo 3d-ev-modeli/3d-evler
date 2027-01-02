@@ -6,16 +6,24 @@
       "code": "018D",
       "sheet": "Daireler",
       "no": 18
+    },
+    {
+      "code": "076D",
+      "sheet": "Daireler",
+      "no": 76
     }
   ],
   "prices": {
-    "018D": 9000000
+    "018D": 9000000,
+    "076D": 4500000
   },
   "currencies": {
-    "018D": "TRY"
+    "018D": "TRY",
+    "076D": "TRY"
   },
   "citizenship": {
-    "018D": "Yok"
+    "018D": "Yok",
+    "076D": "Yok"
   },
   "locations": {}
 }
