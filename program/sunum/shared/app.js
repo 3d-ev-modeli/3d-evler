@@ -29,7 +29,7 @@ async function loadListing(){
  const state=$('listingState'),canonical=canonicalRef(listingData.ref);
  try{
   if(!canonical)throw new Error('ref');
-  const [pc,links]=await Promise.all([jsonConfig('portfolio-prices.json'),jsonConfig('video-links.json')]);
+  const [pc,links]=await Promise.all([jsonConfig(listingData.priceSource==='mobile'?'mobile-prices.json':'portfolio-prices.json'),jsonConfig('video-links.json')]);
   if(!pc.prices||!pc.currencies||!links.statuses)throw new Error('config schema');
   if(String(matchRecord(links.statuses,canonical)||'').trim()){
    state.textContent='Bu portföy artık aktif değil.';return;
@@ -52,7 +52,7 @@ async function loadListing(){
 
   }
   if(videoUrl||external)$('videoBtn').hidden=false;
-  const loc=validCoordinateLink(matchRecord(links.locations,canonical))||validCoordinateLink(listingData.verifiedLocation);
+  const loc=validCoordinateLink(matchRecord(pc.locations,canonical))||validCoordinateLink(matchRecord(links.locations,canonical))||validCoordinateLink(listingData.verifiedLocation);
   if(loc){const a=$('locationBtn');a.href=loc;a.hidden=false;}
   state.hidden=true;$('listing').hidden=false;refreshGallery();recordMobileVisit(canonical);
  }catch(error){state.textContent='Portföy bilgileri şu anda doğrulanamıyor.';console.warn(error);}
@@ -69,7 +69,7 @@ $('videoDialog').addEventListener('close',()=>{
  $('video').pause();document.body.style.overflow='';window.scrollTo({top:videoScrollY,behavior:'instant'});$('videoBtn').focus({preventScroll:true});
 });
 function recordMobileVisit(ref){
- if(ref!=='75v')return; // only the authorized mobile pilot
+ if(!['75v','18d'].includes(ref))return; // only explicitly authorized mobile presentations
  const variant=listingData.variant==='firdevs'?'firdevs':'murat';
  const key='propex-mobil-sunum-'+ref+'-'+variant;
  let sent=false;
@@ -78,7 +78,7 @@ function recordMobileVisit(ref){
   sent=true;
   try{const prev=Number(sessionStorage.getItem(key)||0);if(Date.now()-prev<300000)return;}catch{}
   const url=new URL('https://portfoy-rapor.muratkahveci73.workers.dev/kaydet');
-  url.searchParams.set('ref','075v');url.searchParams.set('kaynak','mobil_sunum');url.searchParams.set('islem','goruntulenme');
+  url.searchParams.set('ref',String(listingData.ref).toLowerCase());url.searchParams.set('kaynak','mobil_sunum');url.searchParams.set('islem','goruntulenme');
   try{const response=await fetch(url,{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'});if(response.ok)try{sessionStorage.setItem(key,String(Date.now()))}catch{};}catch{}
  };
  if(document.visibilityState==='visible')send();else document.addEventListener('visibilitychange',send,{once:true});

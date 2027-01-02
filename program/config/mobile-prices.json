@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "source": "PROPEX portfoyler.xlsx / Daireler",
+  "rows": [
+    {
+      "code": "018D",
+      "sheet": "Daireler",
+      "no": 18
+    }
+  ],
+  "prices": {
+    "018D": 9000000
+  },
+  "currencies": {
+    "018D": "TRY"
+  },
+  "citizenship": {
+    "018D": "Yok"
+  },
+  "locations": {}
+}

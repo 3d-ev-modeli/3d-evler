@@ -24,6 +24,8 @@ def price_text(price, currency):
 def prepare_price_covers(site):
     program = Path(site) / "program"
     manifest = json.loads((program/"config"/"portfolio-prices.json").read_text(encoding="utf-8"))
+    mobile_path = program/"config"/"mobile-prices.json"
+    mobile_manifest = json.loads(mobile_path.read_text(encoding="utf-8")) if mobile_path.is_file() else {}
     links = json.loads((program/"config"/"video-links.json").read_text(encoding="utf-8"))
     count = 0
     for page in sorted((program/"sunum").glob("*/index.html")):
@@ -36,8 +38,9 @@ def prepare_price_covers(site):
             raise ValueError(f"Preview ref mismatch: {ref}")
         if str(lookup(links.get("statuses", {}), ref) or "").strip():
             continue
+        chosen = mobile_manifest if data.get("priceSource") == "mobile" else manifest
         try:
-            label = price_text(lookup(manifest.get("prices", {}), ref),lookup(manifest.get("currencies", {}), ref))
+            label = price_text(lookup(chosen.get("prices", {}), ref),lookup(chosen.get("currencies", {}), ref))
         except (ValueError, OverflowError, TypeError):
             print(f"{ref}: No valid price; original preview title retained.")
             continue

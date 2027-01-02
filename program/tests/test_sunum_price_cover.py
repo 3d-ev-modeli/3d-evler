@@ -42,3 +42,28 @@ class PriceCoverTest(unittest.TestCase):
             prices.write_text(json.dumps({"prices":{"075V":22000000},"currencies":{"075V":"TRY"}}))
             self.assertEqual(prepare_price_covers(root),2)
             self.assertEqual(page.read_text(encoding="utf-8"),variant.read_text(encoding="utf-8"))
+
+    def test_mobile_only_price_isolated(self):
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            config=root/"program/config"
+            config.mkdir(parents=True)
+            (config/"portfolio-prices.json").write_text(json.dumps({"prices":{"075V":22000000},"currencies":{"075V":"TRY"}}))
+            mobile=config/"mobile-prices.json"
+            (config/"video-links.json").write_text('{"statuses":{}}')
+            pages=[]
+            for slug,ref,source in (("075v","075V",None),("018d","018D","mobile"),("018d-firdevs","018D","mobile")):
+                p=root/"program/sunum"/slug/"index.html"
+                p.parent.mkdir(parents=True)
+                title=ref+" Property"
+                data={"ref":ref}
+                if source:data["priceSource"]=source
+                p.write_text(MARKER+'\n<title>'+title+'</title>\n<meta property="og:title" content="'+title+'">\n<meta name="twitter:title" content="'+title+'">\n<script id="portfolio-data" type="application/json">'+json.dumps(data)+'</script>',encoding="utf8")
+                pages.append(p)
+            for price in (9000000,9100000):
+                mobile.write_text(json.dumps({"prices":{"018D":price},"currencies":{"018D":"TRY"}}))
+                self.assertEqual(prepare_price_covers(root),3)
+                self.assertIn("22.000.000 TL",pages[0].read_text(encoding="utf8"))
+                for p in pages[1:]:
+                    self.assertIn(price_text(price,"TRY"),p.read_text(encoding="utf8"))
+                    self.assertNotIn("22.000.000 TL",p.read_text(encoding="utf8"))
